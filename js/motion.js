@@ -166,6 +166,19 @@
         ['.ad-advisor-actions > *', 'up', 110, 300]
       ]
     },
+    'fuel-solutions.html': {              // the product range: tiles pop in one by one, photos rise, ticks check off, the stations count up
+      count: '.fs-stat-num',                                      // 3,000+ fuel stations
+      items: [
+        ['.fs-facts li', 'pop', 110, 500],
+        ['.fs-tile', 'up', 110, 150],                              // Fuel Cards → AdBlue → Additives → Bulk Fuel
+        ['.fs-product-photo img', 'wipe'],                         // each product photo rises into view from the bottom
+        ['.fs-product-photo figcaption', 'pop', 0, 900],
+        ['.fs-chips li', 'pop', 80, 250],
+        ['.fs-ticks li', 'tick', 100, 250],
+        ['.fs-actions > *', 'up', 110, 300],
+        ['.fs-advisor-actions > *', 'up', 110, 300]
+      ]
+    },
     'bulk-fuels.html': {                  // tanks filling up
       items: [['.bf-photo', 'fill'], ['.bf-trust li', 'pop', 110, 500], ['.bf-rdco-card', 'up']]
     },
@@ -199,6 +212,9 @@
         ['.go-ind-list li', 'tick', 70],
         ['.go-help', 'up']
       ]
+    },
+    'rdco-forms.html': {                  // rebated fuel paperwork: the HMRC card's forms slide in, the rules and forms rise, usage codes tick off in order
+      items: [['.rd-hmrc', 'right', 0, 350], ['.rd-hmrc-list li', 'up', 120, 650], ['.rd-asks li', 'tick', 70, 200], ['.rd-actions > *', 'up', 110, 250], ['.rd-code', 'pop', 60, 0]]
     },
     'kerosene.html': {                    // heating oil: uses light up one by one, the distillation steps fill in, kerosene drawn off
       items: [
@@ -275,6 +291,15 @@
       items: [['.af-trust li', 'pop', 110, 450], ['.fbf-side > *', 'up', 110, 300]]
     },
     'apply-other-services.html': {
+      items: [['.af-trust li', 'pop', 110, 450], ['.fbf-side > *', 'up', 110, 300]]
+    },
+    'bulk-fuel-quote.html': {
+      items: [['.af-trust li', 'pop', 110, 450], ['.fbf-side > *', 'up', 110, 300]]
+    },
+    'rdco-kerosene-form.html': {
+      items: [['.af-trust li', 'pop', 110, 450], ['.fbf-side > *', 'up', 110, 300]]
+    },
+    'rdco-gas-oil-form.html': {
       items: [['.af-trust li', 'pop', 110, 450], ['.fbf-side > *', 'up', 110, 300]]
     }
   };

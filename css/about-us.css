@@ -92,10 +92,32 @@
 .ceo-tag span { display: block; margin-top: 1px; font-size: 11.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--green); }
 .story .sec-title { margin: 8px 0 18px; }
 .story .body-copy p + p { margin-top: 14px; }
-.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
-.fact { padding: 20px 22px; border: 1px solid #e5eaf2; border-radius: 16px; background: #fafbfd; }
-.fact strong { display: block; font-family: var(--font-display); font-weight: 600; font-size: 34px; line-height: 1; color: var(--navy); }
-.fact span { display: block; margin-top: 8px; font-size: 15.5px; font-weight: 700; color: #5b6680; }
+/* Key facts: navy brand cards with big figures (the figures count up via js/motion.js) */
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 32px; }
+.fact {
+  position: relative; overflow: hidden; isolation: isolate;
+  padding: 28px 30px 26px; border-radius: 20px; color: #fff;
+  background:
+    radial-gradient(120% 140% at 100% 0%, rgba(18, 214, 153, .2), transparent 55%),
+    linear-gradient(135deg, var(--navy-hero-1) 0%, var(--navy-hero-2) 60%, var(--navy-hero-3) 100%);
+  box-shadow: 0 1px 2px rgba(8, 39, 95, .08), 0 20px 44px -20px rgba(1, 34, 77, .6);
+}
+.fact::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: linear-gradient(90deg, #1642fd, #12d699); }
+.fact::after {    /* soft ring in the corner */
+  content: ""; position: absolute; z-index: -1; right: -70px; bottom: -80px; width: 210px; height: 210px;
+  border-radius: 50%; border: 30px solid rgba(255, 255, 255, .05);
+}
+.fact-ico {
+  display: grid; place-items: center; width: 46px; height: 46px; margin-bottom: 20px; border-radius: 13px;
+  background: rgba(18, 214, 153, .14); border: 1px solid rgba(18, 214, 153, .38); color: #12d699;
+}
+.fact-ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.fact-num {
+  display: flex; align-items: baseline; gap: 10px;
+  font-family: var(--font-display); font-weight: 700; font-size: 68px; line-height: .95; letter-spacing: -.03em; color: #fff;
+}
+.fact-num small { font-size: 26px; font-weight: 600; letter-spacing: 0; color: #12d699; }
+.fact-label { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, .14); font-size: 16.5px; font-weight: 700; line-height: 1.4; color: rgba(255, 255, 255, .82); }
 
 /* ---------- Philosophy band ---------- */
 .philosophy { background: var(--navy-band); color: #fff; }
@@ -253,7 +275,12 @@
   .leo-intro { font-size: 16.5px; }
   .leo-roles { grid-template-columns: 1fr; gap: 12px; }
   .leo-foot { padding: 14px; }
-  .fact strong { font-size: 28px; }
+  .fact { padding: 20px 18px 18px; border-radius: 16px; }
+  .fact-ico { width: 38px; height: 38px; margin-bottom: 14px; border-radius: 11px; }
+  .fact-ico svg { width: 19px; height: 19px; }
+  .fact-num { font-size: 44px; gap: 6px; }
+  .fact-num small { font-size: 18px; }
+  .fact-label { margin-top: 10px; padding-top: 10px; font-size: 14.5px; }
   .pv-grid { grid-template-columns: 1fr; gap: 28px; }
   .pv + .pv { border-left: 0; }
   .partners { padding: 28px 20px; }

@@ -11,7 +11,8 @@
      - fuel cards: rows from <template id="card-row-tpl">, up to 20; "choose my cards later" switches them off;
                    ?network=<option value> (from a fuel card page's Apply now button) preselects card 1's network
      - signature:  draw with mouse/finger/pen on the canvas, or tick "use my typed name"
-     - other services: ?service=<option value> preselects the service
+     - from the link: <select data-param="x"> is preselected from ?x=<option value> (other services: ?service=,
+                   bulk fuel quote: ?fuel=); data-check="future" dates can't be before today
 
    SENDING: a form with data-endpoint posts its answers as JSON there. The fuel card form posts to
    /api/apply-fuel-card (serve.ps1 + server/fuel-card-mail.ps1) and the bulk fuel form to /api/apply-bulk-fuel
@@ -67,7 +68,9 @@
     return (l ? l.textContent : el.getAttribute('aria-label') || 'this box').replace(/\*/g, '').replace(/\s+/g, ' ').trim();
   };
   const lower = s => s.replace(/^(?!VAT|UK)([A-Z])(?![A-Z])/, c => c.toLowerCase());
+  const todayISO = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
   const RULES = {
+    future: v => !/^\d{4}-\d{2}-\d{2}$/.test(v) ? 'Please choose a date.' : (v >= todayISO() ? '' : 'Please choose a date from today onwards.'),
     email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? '' : 'Please enter a valid email address, e.g. name@company.co.uk.',
     tel: v => (v.replace(/\D/g, '').length >= 10 && /^[+\d][\d\s()-]*$/.test(v)) ? '' : 'Please enter a valid phone number, e.g. 01376 574 410.',
     postcode: v => /^[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$/i.test(v) ? '' : 'Please enter a valid UK postcode, e.g. CO5 9AB.',
@@ -293,10 +296,14 @@
     dateBox.value = d.toISOString().slice(0, 10);
   }
 
-  // Other services: apply-other-services.html?service=tanks picks that service
-  const svc = params.get('service');
-  const svcBox = document.getElementById('o-service');
-  if (svc && svcBox && [...svcBox.options].some(o => o.value === svc)) svcBox.value = svc;
+  // A choice picked from the link: <select data-param="service"> + apply-other-services.html?service=tanks,
+  // <select data-param="fuel"> + bulk-fuel-quote.html?fuel=kerosene
+  form.querySelectorAll('select[data-param]').forEach(sel => {
+    const want = params.get(sel.dataset.param);
+    if (want && [...sel.options].some(o => o.value === want)) sel.value = want;
+  });
+  // Dates that can't be in the past (data-check="future", e.g. the delivery date on the bulk fuel quote)
+  form.querySelectorAll('input[data-check="future"]').forEach(inp => { inp.min = todayISO(); });
 
   /* ---------- Moving between steps ---------- */
   const show = (n, focus = true) => {

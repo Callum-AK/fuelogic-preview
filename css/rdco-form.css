@@ -1,0 +1,16 @@
+/* Fuelogic — Kerosene and Gas Oil RDCO forms (rdco-kerosene-form.html, rdco-gas-oil-form.html). Prefix: rf-.
+   The form itself uses css/fuel-bill-analysis-form.css + css/apply-form.css, and the sidebar's photo panel
+   css/bulk-fuel-quote.css (all loaded first); this file only adds the RDCO notes and the sidebar text. */
+
+.rf-notes { display: grid; gap: 10px; margin-top: 14px; }
+.rf-note { display: flex; align-items: flex-start; gap: 10px; padding: 12px 16px; border-radius: 14px; background: #f3f7fd; border: 1px dashed #c9d6ea; font-size: 15px; line-height: 1.55; color: #34405a; }
+.rf-note svg { flex-shrink: 0; width: 20px; height: 20px; margin-top: 1px; color: #0d55a5; }
+.rf-note strong { color: var(--navy); }
+.rf-notes + .fbf-fields { margin-top: 18px; }
+
+.af-hint a { font-weight: 700; color: #0d55a5; text-decoration: underline; text-underline-offset: 2px; }
+.af-hint a:hover { color: #00936f; }
+
+.rf-side-text { margin-top: 8px; font-size: 15.5px; line-height: 1.55; color: #5a6680; }
+
+#r-code { text-overflow: ellipsis; }

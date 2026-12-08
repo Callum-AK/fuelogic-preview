@@ -15,7 +15,7 @@
 .hwh-head .sec-title { margin-top: 6px; }
 .hwh-head > p { max-width: 560px; font-size: 18px; line-height: 1.6; color: #4a5672; }
 html { scroll-padding-top: 190px; }   /* in-page links land below the sticky header and tabs */
-.cause-grid, .done-list, .green-list { margin: 0; padding: 0; }
+.cause-grid, .done-list { margin: 0; padding: 0; }
 
 /* Gradient-bordered photo, matching the CEO and team portraits */
 .photo-frame { position: relative; margin: 0; padding: 4px; border-radius: 24px; background: linear-gradient(135deg, #1642fd, #12d699); box-shadow: 0 24px 50px -18px rgba(8, 39, 95, .35); }
@@ -23,7 +23,8 @@ html { scroll-padding-top: 190px; }   /* in-page links land below the sticky hea
 
 /* ---------- Causes ---------- */
 .causes { padding-bottom: 40px; }
-.cause-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px; list-style: none; }
+.cause-grid { --cols: 5; --gap: 20px; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap); list-style: none; }
+.cause-grid > li { flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols)); }   /* flex, so a short last row sits centred */
 .cause-grid .logo-box { height: 128px; }
 .cause-grid .logo-box:hover { transform: translateY(-4px); border-color: transparent; box-shadow: 0 16px 36px rgba(8, 39, 95, .12); }
 .cause-grid .logo-box.wide img { max-height: 40px; }
@@ -38,28 +39,14 @@ html { scroll-padding-top: 190px; }   /* in-page links land below the sticky hea
 .done-intro h2 span { color: #12d699; }
 .raised-total { margin-top: 22px; max-width: 460px; font-weight: 300; font-size: 19px; line-height: 1.5; color: #d6e2ff; }
 .raised-total strong { display: block; margin-bottom: 4px; font-family: var(--font-display); font-weight: 600; font-size: 46px; line-height: 1.1; color: #fff; }
-.done-list { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; list-style: none; }
+.done-list { --cols: 3; --gap: 16px; position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap); list-style: none; }
+.done-list > li { flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols)); }
 .done-list li > a, .done-list li:not(:has(a)) { display: flex; flex-direction: column; align-items: center; gap: 12px; height: 100%; padding: 22px 12px 18px; border: 1px solid rgba(255, 255, 255, .16); border-radius: 18px; background: rgba(255, 255, 255, .06); font-weight: 700; font-size: 16.5px; text-align: center; color: #fff; transition: background-color .25s, border-color .25s, transform .25s; }
 .done-list li > a:hover { transform: translateY(-3px); border-color: rgba(18, 214, 153, .7); background: rgba(255, 255, 255, .12); }
 .done-ico { display: grid; place-items: center; width: 84px; height: 84px; border-radius: 50%; background: #fff; }
 .done-ico img { width: 66px; height: 66px; object-fit: contain; }
 .done-ico svg { width: 44px; height: 44px; color: #333; }
 
-/* ---------- Earth Day ---------- */
-.earth { background: #f5f8fc; }
-.earth-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 64px; align-items: center; }
-.earth-copy .sec-title { margin-top: 6px; }
-.earth-lead { margin-top: 20px; font-size: 18px; line-height: 1.6; color: #4a5672; }
-.green-list { display: grid; gap: 12px; margin-top: 24px; list-style: none; }
-.green-list li { display: grid; grid-template-columns: 48px 1fr; gap: 16px; align-items: center; padding: 14px 18px; border: 1px solid #e5eaf2; border-radius: 16px; background: #fff; box-shadow: 0 6px 18px rgba(8, 39, 95, .05); }
-.green-list .ico { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; background: #e9f9f4; color: var(--green); }
-.green-list .ico svg { width: 24px; height: 24px; }
-.green-list p { font-size: 16.5px; line-height: 1.5; color: #2d3a58; }
-.green-list strong { color: var(--navy); }
-.donate-note { display: flex; align-items: center; gap: 18px; margin-top: 24px; padding-top: 22px; border-top: 1px solid #dde4ef; }
-.donate-note img { flex: 0 0 auto; width: 92px; height: auto; }
-.donate-note p { font-size: 15.5px; line-height: 1.55; color: #4a5672; }
-.donate-note a { font-weight: 700; color: var(--blue-link); text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---------- Fundraising stories ---------- */
 .story-row { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 64px; align-items: center; }
@@ -76,29 +63,28 @@ html { scroll-padding-top: 190px; }   /* in-page links land below the sticky hea
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1400px) {
-  .cause-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cause-grid { --cols: 3; }
   .done-panel { grid-template-columns: 1fr; gap: 36px; }
 }
 @media (max-width: 1100px) {
   .hwh-sec { padding: 64px 0; }
-  .earth-grid, .story-row { grid-template-columns: 1fr; gap: 32px; }
+  .story-row { grid-template-columns: 1fr; gap: 32px; }
   .story-row.flip .photo-frame { order: 0; }
   .story-row + .story-row { margin-top: 56px; }
   .photo-frame { max-width: 720px; }
 }
 @media (max-width: 760px) {
   html { scroll-padding-top: 140px; }
-  .cause-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .cause-grid { --cols: 2; --gap: 12px; }
   .cause-grid .logo-box { height: 104px; padding: 16px; }
   .done-panel { padding: 36px 22px; border-radius: 22px; }
   .done-intro h2 { font-size: 30px; }
   .raised-total strong { font-size: 38px; }
-  .done-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .done-list { --cols: 2; --gap: 12px; }
   .done-ico { width: 70px; height: 70px; }
   .done-ico img { width: 56px; height: 56px; }
-  .hwh-head > p, .earth-lead { font-size: 16.5px; }
+  .hwh-head > p { font-size: 16.5px; }
   .story-copy h3 { font-size: 26px; }
   .story-copy p { font-size: 16.5px; }
-  .donate-note { align-items: flex-start; }
   .page-hero .btn-glow, .hero-actions .btn-ghost-light { width: 100%; justify-content: center; }
 }

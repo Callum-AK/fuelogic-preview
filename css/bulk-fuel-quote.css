@@ -1,0 +1,18 @@
+/* Fuelogic — Bulk fuel quote (bulk-fuel-quote.html). Prefix: bq-.
+   The form itself uses css/fuel-bill-analysis-form.css + css/apply-form.css (loaded first); this file only adds
+   the sidebar's photo panel and the "Contact us today" details from the Wix page. */
+
+.bq-fuels { padding-top: 0; overflow: hidden; }
+.bq-photo { position: relative; margin: 0 -28px 22px; aspect-ratio: 3 / 2; overflow: hidden; background: #0b2e64; }
+.bq-photo img { width: 100%; height: 100%; object-fit: cover; transition: scale .7s cubic-bezier(.22, .61, .36, 1); }
+.bq-fuels:hover .bq-photo img { scale: 1.04; }
+.bq-photo::after { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(180deg, rgba(1, 34, 77, 0), rgba(1, 34, 77, .45)); pointer-events: none; }
+
+.bq-contact address { margin: 8px 0 14px; font-style: normal; font-size: 15.5px; line-height: 1.55; color: rgba(255, 255, 255, .8); }
+.bq-hours { display: flex; align-items: center; gap: 10px; margin: 14px 0 0; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, .16); font-weight: 700; font-size: 15px; color: rgba(255, 255, 255, .85); }
+.bq-hours svg { flex-shrink: 0; width: 19px; height: 19px; color: #12d699; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bq-photo img { transition: none; }
+  .bq-fuels:hover .bq-photo img { scale: none; }
+}
