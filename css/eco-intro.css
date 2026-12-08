@@ -1,0 +1,100 @@
+/* Greener Fuels intro — a seedling grows into the Fuelogic pin rings (~3.3s, click/key/scroll skips).
+   Greener Fuels page only. Control: js/eco-intro.js. The page's own intro, separate from the homepage
+   handshake (css/intro.css), but built the same way: #intro overlay, page fades in underneath.
+
+   Timeline: ground line 0.1s · seed 0.25s · stem grows 0.45s · leaves unfurl 0.9s / 1.1s · veins 1.3s
+             · one pulse as the leaves open 1.55s · rings draw 1.6s · words 1.9s · opens 2.75s */
+
+.eco-intro {
+  position: fixed; inset: 0; z-index: 2000; display: grid; place-items: center; overflow: hidden;
+  background: radial-gradient(circle at 50% 44%, #0b7a55 0%, #055038 42%, #02281c 100%);
+  animation: ecoOut .6s cubic-bezier(.65, 0, .35, 1) 2.75s forwards;
+}
+.eco-stage { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; animation: ecoStageOut .6s cubic-bezier(.65, 0, .35, 1) 2.75s forwards; }
+
+/* ---------- Background: soft glows, slow light rays, floating leaves ---------- */
+.eco-bg { position: absolute; inset: 0; pointer-events: none; }
+.eco-glow { position: absolute; border-radius: 50%; filter: blur(60px); opacity: .55; }
+.eco-glow.g1 { width: 520px; height: 520px; left: 50%; top: 44%; margin: -260px 0 0 -260px; background: radial-gradient(circle, rgba(143, 240, 200, .45), rgba(143, 240, 200, 0) 70%); animation: ecoBreathe 3.2s ease-in-out both; }
+.eco-glow.g2 { width: 420px; height: 420px; left: -80px; bottom: -120px; background: rgba(18, 214, 153, .25); }
+.eco-glow.g3 { width: 380px; height: 380px; right: -60px; top: -100px; background: rgba(53, 199, 146, .22); }
+.eco-rays { position: absolute; left: 50%; top: 44%; width: 1400px; height: 1400px; margin: -700px 0 0 -700px; opacity: .07;
+  background: repeating-conic-gradient(from 0deg, rgba(255, 255, 255, .9) 0deg 4deg, rgba(255, 255, 255, 0) 4deg 18deg);
+  -webkit-mask: radial-gradient(circle, #000 0%, transparent 60%); mask: radial-gradient(circle, #000 0%, transparent 60%);
+  animation: ecoSpin 24s linear infinite; }
+.eco-float { position: absolute; bottom: -40px; width: 22px; height: 22px; color: #8ff0c8; opacity: 0; animation: ecoFloat 3.4s ease-in both; }
+.eco-float svg { width: 100%; height: 100%; }
+.eco-float.f1 { left: 12%; animation-delay: .1s; }
+.eco-float.f2 { left: 24%; width: 14px; height: 14px; animation-delay: .5s; animation-duration: 3s; }
+.eco-float.f3 { left: 38%; width: 18px; height: 18px; animation-delay: .9s; }
+.eco-float.f4 { left: 63%; width: 16px; height: 16px; animation-delay: .3s; animation-duration: 3.1s; }
+.eco-float.f5 { left: 76%; animation-delay: .7s; }
+.eco-float.f6 { left: 88%; width: 13px; height: 13px; animation-delay: .2s; }
+/* the one pulse, as the leaves open */
+.eco-ripple { position: absolute; left: 50%; top: 44%; width: 200px; height: 200px; margin: -100px 0 0 -100px; border-radius: 50%; border: 2px solid rgba(143, 240, 200, .6); opacity: 0; animation: ecoRipple 1.3s cubic-bezier(.2, .7, .3, 1) 1.55s both; }
+.eco-ripple.r2 { animation-delay: 1.72s; border-color: rgba(143, 240, 200, .35); }
+
+/* ---------- The seedling ---------- */
+.eco-mark { width: 300px; height: 300px; overflow: visible; }
+.eco-mark .draw { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.eco-mark .ground { stroke: rgba(207, 255, 233, .55); stroke-width: 3; animation: ecoDraw .45s ease-out .1s forwards; }
+.eco-mark .seed { fill: #c8ffe8; transform-box: fill-box; transform-origin: center; transform: scale(0); animation: ecoPop .35s cubic-bezier(.3, 1.6, .5, 1) .25s forwards; }
+.eco-mark .stem { stroke: url(#ecoStem); stroke-width: 6; animation: ecoDraw .55s cubic-bezier(.5, 0, .3, 1) .45s forwards; }
+.eco-mark .leaf { fill: url(#ecoLeaf); transform-box: view-box; transform: scale(0) rotate(30deg); }
+.eco-mark .leaf-l { transform-origin: 120px 150px; animation: ecoUnfurlL .6s cubic-bezier(.25, 1.35, .45, 1) .9s forwards; }
+.eco-mark .leaf-r { transform-origin: 121px 118px; transform: scale(0) rotate(-30deg); animation: ecoUnfurlR .65s cubic-bezier(.25, 1.35, .45, 1) 1.1s forwards; }
+.eco-mark .leaf-t { transform-origin: 121px 96px; animation: ecoPop .45s cubic-bezier(.3, 1.5, .5, 1) 1.3s forwards; }
+.eco-mark .vein { stroke: rgba(2, 40, 28, .45); stroke-width: 2.2; }
+.eco-mark .vein-l { animation: ecoDraw .35s ease-out 1.3s forwards; }
+.eco-mark .vein-r { animation: ecoDraw .35s ease-out 1.45s forwards; }
+.eco-mark .plant { transform-box: view-box; transform-origin: 120px 196px; animation: ecoSway 1.1s ease-in-out 1.5s both; }
+.eco-mark .ring { stroke-width: 5; stroke: url(#ecoRing); transform-box: view-box; transform-origin: 120px 128px; transform: rotate(-90deg); }
+.eco-mark .ring-1 { animation: ecoDraw .7s cubic-bezier(.5, 0, .25, 1) 1.6s forwards; }
+.eco-mark .ring-2 { stroke-width: 3.5; opacity: .7; animation: ecoDraw .7s cubic-bezier(.5, 0, .25, 1) 1.74s forwards; }
+
+.eco-words { margin-top: 6px; text-align: center; color: #fff; opacity: 0; animation: ecoWords .6s cubic-bezier(.2, .8, .2, 1) 1.9s forwards; }
+.eco-words strong { display: block; font-family: var(--font-display, "Poppins", sans-serif); font-weight: 600; font-size: 30px; letter-spacing: .02em; }
+.eco-words strong span { color: #8ff0c8; }
+.eco-words small { display: block; margin-top: 6px; font-family: var(--font-body, "Nunito Sans", sans-serif); font-weight: 700; font-size: 13px; letter-spacing: .28em; text-transform: uppercase; color: #b5dccb; }
+
+/* ---------- Keyframes ---------- */
+@keyframes ecoDraw { to { stroke-dashoffset: 0; } }
+@keyframes ecoPop { to { transform: scale(1); } }
+@keyframes ecoUnfurlL { to { transform: scale(1) rotate(0deg); } }
+@keyframes ecoUnfurlR { to { transform: scale(1) rotate(0deg); } }
+@keyframes ecoSway { 0%, 100% { transform: rotate(0deg); } 35% { transform: rotate(-2.5deg); } 70% { transform: rotate(1.5deg); } }
+@keyframes ecoRipple { 0% { opacity: 0; transform: scale(.55); } 8% { opacity: .9; } 100% { opacity: 0; transform: scale(2.4); } }
+@keyframes ecoWords { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes ecoFloat { 0% { opacity: 0; transform: translateY(0) rotate(0deg); } 15% { opacity: .7; } 85% { opacity: .5; } 100% { opacity: 0; transform: translateY(-75vh) rotate(160deg); } }
+@keyframes ecoBreathe { 0% { transform: scale(.7); opacity: .3; } 55% { transform: scale(1.08); opacity: .7; } 100% { transform: scale(1); opacity: .55; } }
+@keyframes ecoSpin { to { transform: rotate(360deg); } }
+@keyframes ecoOut { to { opacity: 0; visibility: hidden; } }
+@keyframes ecoStageOut { to { transform: scale(1.12); } }
+
+/* ---------- Page underneath fades in as the intro opens ---------- */
+.has-eco-intro .site-header, .has-eco-intro main { animation: ecoPageIn .9s cubic-bezier(.2, .8, .2, 1) 2.8s both; }
+@keyframes ecoPageIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.eco-lock, .eco-lock body { overflow: hidden; }
+.eco-done .site-header, .eco-done main { animation: none !important; opacity: 1; transform: none; }
+
+/* skipped (click / key / scroll) */
+.eco-intro.is-skipped { animation: ecoOut .3s ease forwards; }
+.eco-intro.is-skipped .eco-stage { animation: ecoStageOut .3s ease forwards; }
+.has-eco-intro.eco-skipped .site-header, .has-eco-intro.eco-skipped main { animation: ecoPageIn .45s ease both; }
+
+/* reduced motion: the finished seedling, briefly, then a plain fade */
+@media (prefers-reduced-motion: reduce) {
+  .eco-intro { animation: ecoOut .4s ease .9s forwards; }
+  .eco-stage, .eco-rays, .eco-glow, .eco-mark .plant { animation: none; }
+  .eco-float, .eco-ripple { display: none; }
+  .eco-mark .draw { animation: none; stroke-dashoffset: 0; }
+  .eco-mark .seed, .eco-mark .leaf { animation: none; transform: none; }
+  .eco-mark .ring { animation: none; stroke-dashoffset: 0; transform: rotate(-90deg); }
+  .eco-words { animation: none; opacity: 1; }
+  .has-eco-intro .site-header, .has-eco-intro main { animation: none; }
+}
+@media (max-width: 640px) {
+  .eco-mark { width: 200px; height: 200px; }
+  .eco-words strong { font-size: 24px; }
+  .eco-words small { font-size: 11px; }
+}

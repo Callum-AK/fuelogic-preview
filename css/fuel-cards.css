@@ -1,0 +1,110 @@
+/* Fuelogic — Fuel Cards page.
+   Uses css/homepage-new-design.css (header, footer, buttons, CTA band) and the inner-page parts in
+   css/about-us.css (page hero, breadcrumb, section titles, partner logo row, scroll reveal).
+   Only the Fuel Cards-specific pieces are here. */
+
+/* ---------- Hero: fan of three cards on the right ---------- */
+.fc-hero .wrap { padding-bottom: 96px; }
+.fc-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 36px; }
+.fc-hero-actions .btn-glow { width: auto; padding: 0 34px; margin: 0; }
+.fc-ghost { display: inline-flex; align-items: center; height: 50px; padding: 0 26px; border: 1px solid rgba(255, 255, 255, .45); border-radius: 20px; color: #fff; font-weight: 700; font-size: 17px; transition: background-color .2s, border-color .2s; }
+.fc-ghost:hover { background: rgba(255, 255, 255, .1); border-color: #fff; }
+.fc-fan { position: absolute; z-index: 1; right: max(40px, calc(50% - 860px)); top: 50%; width: 560px; height: 380px; transform: translateY(-50%); pointer-events: none; }
+.fc-fan img { position: absolute; width: 360px; border-radius: 16px; box-shadow: 0 30px 60px rgba(0, 0, 0, .35), 0 6px 14px rgba(0, 0, 0, .2); }
+.fc-fan .c1 { left: 0; top: 70px; transform: rotate(-14deg); }
+.fc-fan .c2 { left: 110px; top: 30px; transform: rotate(-4deg); }
+.fc-fan .c3 { left: 210px; top: 6px; transform: rotate(7deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .fc-fan img { animation: fanIn .9s cubic-bezier(.2, .8, .2, 1) both; }
+  .fc-fan .c2 { animation-delay: .12s; }
+  .fc-fan .c3 { animation-delay: .24s; }
+}
+@keyframes fanIn { from { opacity: 0; translate: 40px 30px; } to { opacity: 1; translate: 0 0; } }
+
+/* ---------- Intro ---------- */
+.fc-intro-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 72px; align-items: start; }
+.fc-intro .sec-title { margin-top: 10px; }
+.fc-intro .partners { margin-top: 64px; }
+
+/* ---------- Card grid ---------- */
+.fc-list { background: var(--bg-soft); }
+.fc-list-intro { max-width: 640px; margin: 20px auto 0; text-align: center; font-size: 19px; line-height: 1.55; color: #4a5672; }
+/* 10 cards: 5 per row on wide screens (two full rows), 4 on laptops (last row centred), then 2, then 1 */
+.fc-grid { --cols: 5; --gap: 24px; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap); max-width: 1728px; margin: 52px auto 0; }
+.fc-card { flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols)); min-width: 0; display: flex; flex-direction: column; overflow: hidden; background: #fff; border: 1px solid #e3e9f2; border-radius: 20px; box-shadow: 0 1px 2px rgba(8, 39, 95, .04), 0 12px 32px rgba(8, 39, 95, .06); transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.fc-card:hover { transform: translateY(-6px); border-color: #d6e0ee; box-shadow: 0 2px 4px rgba(8, 39, 95, .05), 0 24px 48px rgba(8, 39, 95, .13); }
+.fc-art { position: relative; display: grid; place-items: center; padding: 30px 28px 26px; background: radial-gradient(120% 90% at 50% 0%, #eef4ff 0%, #f7f9fc 60%, #fff 100%); border-bottom: 1px solid #edf1f7; }
+.fc-art img { width: 100%; max-width: 330px; aspect-ratio: 1.585; object-fit: contain; filter: drop-shadow(0 14px 22px rgba(8, 39, 95, .22)); transition: transform .35s ease; }
+.fc-card:hover .fc-art img { transform: translateY(-4px) rotate(-2deg) scale(1.02); }
+.fc-badge { position: absolute; top: 16px; right: 16px; z-index: 1; padding: 6px 12px; border-radius: 999px; font: 800 11.5px/1 var(--font-body); letter-spacing: .08em; text-transform: uppercase; }
+.fc-badge.new { background: var(--green); color: #fff; box-shadow: 0 6px 14px rgba(0, 182, 138, .35); }
+.fc-badge.both { background: var(--navy); color: #fff; }
+.fc-body { display: flex; flex-direction: column; gap: 16px; padding: 20px 20px 22px; flex: 1; }
+.fc-body h3 { font-family: var(--font-display); font-weight: 600; font-size: 20px; line-height: 1.25; color: var(--navy); }
+.fc-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: auto; }
+
+/* Buttons used on this page */
+.fc-btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; height: 44px; padding: 0 12px; border-radius: 12px; font-weight: 800; font-size: 14.5px; letter-spacing: .02em; white-space: nowrap; transition: background-color .2s, border-color .2s, color .2s, box-shadow .2s; }
+.fc-btn svg { width: 17px; height: 17px; }
+.fc-btn.ghost { border: 1.5px solid #cfd9ea; color: var(--navy); background: #fff; }
+.fc-btn.ghost:hover { border-color: var(--navy); background: #f4f7fc; }
+.fc-btn.solid { border: 1.5px solid #00b68a; background: #00b68a; color: #fff; box-shadow: 0 6px 14px rgba(0, 182, 138, .25); }
+.fc-btn.solid:hover { background: #009f79; border-color: #009f79; box-shadow: 0 10px 20px rgba(0, 182, 138, .32); }
+.fc-btn.lg { height: 52px; padding: 0 24px; font-size: 16px; border-radius: 14px; }
+.fc-btn.ghost.lg svg { color: #25d366; }
+
+/* Help choosing */
+.fc-help { display: grid; grid-template-columns: auto 1fr auto; gap: 28px; align-items: center; max-width: 1728px; margin: 48px auto 0; padding: 30px 34px; border-radius: 22px; background: linear-gradient(110deg, #08275f 0%, #0b3a86 100%); color: #fff; }
+.fc-help-ico { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 18px; background: rgba(18, 214, 153, .15); color: #12d699; }
+.fc-help-ico svg { width: 30px; height: 30px; }
+.fc-help h3 { font-family: var(--font-display); font-weight: 600; font-size: 24px; line-height: 1.2; }
+.fc-help p { margin-top: 6px; font-size: 17px; line-height: 1.5; color: #c9d6f2; }
+.fc-help-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.fc-help .fc-btn.ghost { background: transparent; border-color: rgba(255, 255, 255, .4); color: #fff; }
+.fc-help .fc-btn.ghost:hover { background: rgba(255, 255, 255, .1); border-color: #fff; }
+
+/* ---------- Save money: three steps ---------- */
+.eyebrow-blue.center { text-align: center; }
+.fc-steps .sec-title { margin-top: 10px; }
+.fc-step-grid { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; max-width: 1200px; margin: 56px auto 0; padding: 0; list-style: none; counter-reset: none; }
+.fc-step-grid::before { content: ""; position: absolute; left: 16%; right: 16%; top: 98px; height: 2px; background: repeating-linear-gradient(90deg, #b9c7e0 0 8px, transparent 8px 16px); }
+.fc-step { position: relative; padding: 30px 28px 32px; text-align: center; background: #fff; border: 1px solid #e3e9f2; border-radius: 20px; box-shadow: 0 12px 32px rgba(8, 39, 95, .06); }
+.fc-step-num { display: inline-block; padding: 6px 14px; border-radius: 999px; background: #e9f9f4; color: #00936f; font: 800 12.5px/1 var(--font-body); letter-spacing: .1em; text-transform: uppercase; }
+.fc-step-ico { position: relative; display: grid; place-items: center; width: 92px; height: 92px; margin: 20px auto 18px; border-radius: 50%; background: #fff; border: 2px solid #e3e9f2; box-shadow: 0 10px 24px rgba(8, 39, 95, .08); }
+.fc-step-ico img { width: 58px; height: auto; }
+.fc-step h3 { font-family: var(--font-display); font-weight: 600; font-size: 22px; color: var(--navy); }
+.fc-step p { margin-top: 8px; font-size: 17px; line-height: 1.5; color: #4a5672; }
+.fc-steps-cta { margin-top: 44px; text-align: center; }
+.fc-steps-cta .btn-glow { width: auto; display: inline-flex; padding: 0 40px; margin: 0; }
+.fc-steps-cta p { margin-top: 12px; font-size: 16px; color: #5b6680; }
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 1600px) {
+  .fc-grid { --cols: 4; max-width: 1400px; }
+  .fc-help { max-width: 1400px; }
+}
+@media (max-width: 1500px) {
+  .fc-fan { width: 470px; height: 320px; right: 24px; }
+  .fc-fan img { width: 300px; }
+  .fc-fan .c2 { left: 90px; }
+  .fc-fan .c3 { left: 170px; }
+}
+@media (max-width: 1280px) {
+  .fc-fan { display: none; }
+  .fc-grid { --cols: 2; max-width: 900px; }
+  .fc-help { grid-template-columns: auto 1fr; }
+  .fc-help-actions { grid-column: 1 / -1; }
+}
+@media (max-width: 1100px) {
+  .fc-intro-grid { grid-template-columns: 1fr; gap: 24px; }
+  .fc-step-grid { grid-template-columns: 1fr; max-width: 560px; }
+  .fc-step-grid::before { display: none; }
+}
+@media (max-width: 640px) {
+  .fc-hero-actions .btn-glow, .fc-ghost { width: 100%; justify-content: center; }
+  .fc-grid { --cols: 1; --gap: 20px; margin-top: 36px; }
+  .fc-art { padding: 26px 30px 22px; }
+  .fc-help { grid-template-columns: 1fr; text-align: left; padding: 26px 22px; }
+  .fc-help-actions .fc-btn { flex: 1 1 100%; }
+  .fc-steps-cta .btn-glow { width: 100%; justify-content: center; padding: 0 20px; }
+}

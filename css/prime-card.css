@@ -1,0 +1,231 @@
+/* Fuelogic — Prime Card page.
+   Uses the single-card layout from css/uk-fuels.css (which builds on css/shell-card.css), like the
+   Keyfuels and Esso Card Connect pages. Only the differences for this card are here. */
+
+/* Site breakdown: 143 Prime + 867 Core + 2,244 Non Core = 3,254 sites */
+.pc-split { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 22px; }
+.pc-split-item { position: relative; padding: 16px 18px 14px; border: 1px solid #e3e9f2; border-radius: 14px; background: #fafbfd; }
+.pc-split-item::before { content: ""; position: absolute; left: 18px; top: 0; width: 34px; height: 4px; border-radius: 0 0 4px 4px; background: var(--pc-c); }
+.pc-split-item strong { display: block; font-family: var(--font-display); font-weight: 600; font-size: 28px; line-height: 1.1; color: var(--navy); }
+.pc-split-item > span { display: block; margin-top: 4px; font-size: 14.5px; font-weight: 700; color: #5b6680; }
+.pc-split-item.prime, .pc-bar .prime { --pc-c: #1642fd; }
+.pc-split-item.core, .pc-bar .core { --pc-c: #0590e2; }
+.pc-split-item.noncore, .pc-bar .noncore { --pc-c: #12d699; }
+
+/* Proportional bar: each segment's width is its share of the 3,254 sites */
+.pc-bar { display: flex; gap: 3px; height: 12px; margin-top: 14px; overflow: hidden; border-radius: 999px; background: #eef2f8; }
+.pc-bar i { flex: 0 0 var(--w); background: var(--pc-c); }
+.pc-bar i:first-child { border-radius: 999px 0 0 999px; }
+.pc-bar i:last-child { flex: 1 1 auto; border-radius: 0 999px 999px 0; }
+
+/* 12 site brands fill three even rows of the 4-column brand grid */
+.pc-brands .sc-brands li.wide img { max-height: 32px; }
+
+/* Features: five short points, same as UK Fuels / Keyfuels */
+.pc-panel .uf-features .sc-features li { line-height: 1.4; }
+
+/* =====================================================================================================
+   Premium finish (this page only): checklist perks in the banner, the card with a moving shine, a glass
+   highlights strip overlapping the banner, a dark navy card header, gradient borders and finer details.
+   Same navy / blue / green palette as the rest of the site.
+   ===================================================================================================== */
+:root { --pc-navy-deep: #04163a; --pc-grad: linear-gradient(135deg, #1642fd, #12d699); }
+
+/* ---------- Banner ---------- */
+@media (min-width: 1101px) { .pc-hero .wrap { padding-bottom: 150px; } }
+.pc-perks { display: flex; flex-wrap: wrap; gap: 10px 26px; margin: 30px 0 0; padding: 0; list-style: none; }
+.pc-perks li { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15.5px; color: #d9e4ff; }
+.pc-perks li::before {
+  content: ""; flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(18, 214, 153, .55);
+  background: rgba(18, 214, 153, .16) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2312d699' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 12px no-repeat;
+}
+
+/* The card itself: true rounded corners so the shine stays on the card */
+.pc-card { position: relative; display: block; overflow: hidden; isolation: isolate; border-radius: 4% / 6.2%; }
+.pc-card img { display: block; width: 100%; height: auto; }
+.pc-stack .pc-card { box-shadow: 0 0 0 1px rgba(255, 255, 255, .3), 0 40px 80px rgba(0, 0, 0, .5), 0 10px 24px rgba(0, 0, 0, .3), 0 0 70px rgba(18, 214, 153, .2); }
+.pc-sheen { position: absolute; inset: 0; z-index: 1; overflow: hidden; border-radius: inherit; pointer-events: none; }
+.pc-sheen::before {
+  content: ""; position: absolute; top: -30%; bottom: -30%; left: -50%; width: 38%;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .32) 50%, rgba(255, 255, 255, 0));
+  transform: skewX(-20deg) translateX(0); opacity: 0;
+}
+.pc-sheen::after {   /* fine light edge along the top of the card */
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, 0) 28%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pc-sheen::before { animation: pcSheen 7s cubic-bezier(.45, 0, .2, 1) 1.6s infinite; }
+  .pc-head .pc-sheen::before { animation-delay: 3.4s; }
+  /* Smooth hover: the whole stack drifts on the GPU (translate + a slight sway, no layout changes),
+     on a long sine-like curve; the glow behind breathes in time with it */
+  .pc-stack { animation: pcFloat 9s cubic-bezier(.37, 0, .63, 1) 1.1s infinite; will-change: translate, rotate; }
+  .pc-stack::before { animation: pcGlow 9s cubic-bezier(.37, 0, .63, 1) 1.1s infinite; }
+}
+.pc-stack .pc-card { will-change: transform; backface-visibility: hidden; }
+@keyframes pcSheen { 0% { transform: skewX(-20deg) translateX(0); opacity: 1; } 26% { transform: skewX(-20deg) translateX(460%); opacity: 1; } 27%, 100% { transform: skewX(-20deg) translateX(460%); opacity: 0; } }
+@keyframes pcFloat {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  25%      { translate: 0 -7px; rotate: .5deg; }
+  50%      { translate: 0 -14px; rotate: 0deg; }
+  75%      { translate: 0 -7px; rotate: -.5deg; }
+}
+@keyframes pcGlow { 0%, 100% { opacity: 1; } 50% { opacity: .7; } }
+
+/* ---------- Signature Prime look: holographic accents taken from the card's own colours ---------- */
+@property --pc-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+:root {
+  --pc-holo-light: linear-gradient(100deg, #8fb8ff 0%, #4fd2ff 22%, #12d699 45%, #a6f8da 58%, #4fd2ff 78%, #8fb8ff 100%);
+  --pc-holo-dark: linear-gradient(100deg, #1642fd 0%, #0590e2 25%, #00b68a 50%, #0590e2 75%, #1642fd 100%);
+}
+.pc-hero h1 span,
+.pc-section .sec-title > span:not(.m-mask), .pc-section .sec-title .m-mask-in > span {
+  background: var(--pc-holo-light); background-size: 200% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+}
+.pc-section .sec-title > span:not(.m-mask), .pc-section .sec-title .m-mask-in > span { background-image: var(--pc-holo-dark); }
+.pc-hero .ph-kicker { letter-spacing: .08em; }
+.pc-hero .ph-kicker::before, .pc-section .sec-title::after { background: var(--pc-holo-light); background-size: 200% 100%; }
+.pc-section .sec-title::after { background-image: var(--pc-holo-dark); }
+.pc-head .sc-tag { background: var(--pc-holo-light); background-size: 200% 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  .pc-hero h1 span, .pc-section .sec-title > span:not(.m-mask), .pc-section .sec-title .m-mask-in > span,
+  .pc-hero .ph-kicker::before, .pc-head .sc-tag { animation: pcHolo 8s linear infinite; }
+  .pc-highlights { animation: pcSpin 12s linear infinite; }
+}
+@keyframes pcHolo { to { background-position: -200% 0; } }
+@keyframes pcSpin { to { --pc-a: 360deg; } }
+
+/* Low-poly facets (like the pattern on the card) across the left of the banner and the card header */
+.pc-hero::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: url("../assets/images/prime-facets.svg") center / cover no-repeat;
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 35%, transparent 62%);
+  mask-image: linear-gradient(90deg, #000 0%, #000 35%, transparent 62%);
+}
+
+/* ---------- Highlights strip (overlaps the bottom of the banner) ---------- */
+.pc-section {
+  padding-top: 0;
+  background:
+    radial-gradient(55% 35% at 8% 18%, rgba(22, 66, 253, .06), rgba(22, 66, 253, 0) 70%),
+    radial-gradient(45% 35% at 95% 55%, rgba(18, 214, 153, .08), rgba(18, 214, 153, 0) 70%),
+    var(--bg-soft);
+}
+.pc-highlights {
+  position: relative; z-index: 3; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: 1500px; margin: -62px auto 76px; padding: 0; list-style: none;
+  border: 1.5px solid transparent; border-radius: 22px;
+  /* holographic edge that slowly travels round the strip */
+  background: linear-gradient(#fff, #fff) padding-box,
+    conic-gradient(from var(--pc-a), #1642fd, #e3e9f2 16%, #e3e9f2 34%, #12d699 50%, #e3e9f2 66%, #e3e9f2 84%, #1642fd) border-box;
+  box-shadow: 0 34px 70px -26px rgba(8, 39, 95, .35), 0 10px 26px rgba(8, 39, 95, .08);
+}
+.pc-highlights li { display: flex; align-items: center; gap: 16px; min-width: 0; padding: 24px 28px; }
+.pc-highlights li + li { border-left: 1px solid #edf1f7; }
+.pc-highlights .ico {
+  display: grid; place-items: center; flex-shrink: 0; width: 50px; height: 50px; border-radius: 15px; color: #12d699;
+  background: linear-gradient(140deg, var(--pc-navy-deep), #0b3f86 60%, #1642fd);
+  box-shadow: 0 10px 20px rgba(22, 66, 253, .22), inset 0 1px 0 rgba(255, 255, 255, .18);
+}
+.pc-highlights .ico svg { width: 23px; height: 23px; }
+.pc-highlights strong { display: block; font-family: var(--font-display); font-weight: 600; font-size: 28px; line-height: 1.05; color: var(--navy); }
+.pc-highlights strong .m-count { font: inherit; color: inherit; }
+.pc-highlights div > span { display: block; margin-top: 5px; font-size: 14px; font-weight: 700; line-height: 1.3; color: #5b6680; }
+
+/* ---------- Card panel: gradient edge and deeper shadow ---------- */
+.pc-panel {
+  border: 1px solid transparent; border-radius: 28px;
+  background: linear-gradient(#fff, #fff) padding-box, linear-gradient(135deg, rgba(22, 66, 253, .4), #e3e9f2 30%, #e3e9f2 70%, rgba(18, 214, 153, .5)) border-box;
+  box-shadow: 0 1px 2px rgba(8, 39, 95, .05), 0 50px 90px -40px rgba(8, 39, 95, .35), 0 16px 40px rgba(8, 39, 95, .06);
+}
+
+/* Dark navy header with soft blue / green light and a fine line texture */
+.pc-head {
+  position: relative; isolation: isolate; overflow: hidden; color: #fff; padding-top: 42px; padding-bottom: 40px;
+  background:
+    radial-gradient(55% 95% at 0% 0%, rgba(22, 66, 253, .55), rgba(22, 66, 253, 0) 62%),
+    radial-gradient(45% 90% at 100% 100%, rgba(18, 214, 153, .26), rgba(18, 214, 153, 0) 62%),
+    linear-gradient(135deg, var(--pc-navy-deep) 0%, #08275f 50%, #0b3f86 100%);
+}
+.pc-head::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: url("../assets/images/prime-facets.svg") center / cover no-repeat;
+  -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, .35) 0%, #000 40%, #000 70%, rgba(0, 0, 0, .3));
+  mask-image: linear-gradient(90deg, rgba(0, 0, 0, .35) 0%, #000 40%, #000 70%, rgba(0, 0, 0, .3));
+}
+.pc-head::after {   /* outlined PRIME watermark behind the header */
+  content: "PRIME"; position: absolute; z-index: -1; right: 28px; bottom: -.2em; pointer-events: none;
+  font-family: var(--font-display); font-weight: 700; font-size: clamp(120px, 13vw, 220px); line-height: 1; letter-spacing: .04em;
+  color: transparent; -webkit-text-stroke: 1.5px rgba(255, 255, 255, .08);
+}
+/* a holographic hairline along the top of the dark header */
+.pc-panel { position: relative; overflow: hidden; }
+.pc-panel .pc-head { border-top: 0; }
+.pc-panel::before {
+  content: ""; position: absolute; z-index: 2; left: 0; right: 0; top: 0; height: 3px; pointer-events: none;
+  background: var(--pc-holo-light); background-size: 200% 100%;
+}
+@media (prefers-reduced-motion: no-preference) { .pc-panel::before { animation: pcHolo 8s linear infinite; } }
+.pc-panel .pc-head .sc-art img, .pc-panel:hover .pc-head .sc-art img { transform: none; filter: none; }
+.pc-head .sc-art .pc-card {
+  transform: rotate(-4deg); transition: transform .4s cubic-bezier(.2, .8, .2, 1);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .25), 0 30px 50px rgba(0, 0, 0, .45), 0 0 60px rgba(18, 214, 153, .2);
+}
+.pc-panel:hover .pc-head .sc-art .pc-card { transform: rotate(0) translateY(-5px); }
+.pc-head .sc-tag { background: linear-gradient(90deg, #12d699, #0bc8c4); color: var(--pc-navy-deep); box-shadow: 0 6px 18px rgba(18, 214, 153, .35); }
+.pc-head .sc-meta h2 { color: #fff; font-size: 34px; }
+.pc-head .sc-facts li { color: #dbe5fb; }
+.pc-head .sc-facts .ico { background: rgba(255, 255, 255, .08); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16); }
+.pc-head .fc-btn.ghost { background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .35); color: #fff; }
+.pc-head .fc-btn.ghost:hover { background: rgba(255, 255, 255, .14); border-color: #fff; }
+.pc-head .fc-btn.solid { border-color: transparent; background: linear-gradient(90deg, #12d699, #00b68a); box-shadow: 0 10px 24px rgba(18, 214, 153, .32); }
+.pc-head .fc-btn.solid:hover { background: linear-gradient(90deg, #10c48c, #009f79); box-shadow: 0 14px 30px rgba(18, 214, 153, .4); }
+.pc-head .uf-stats > div {
+  background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .14);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08);
+}
+.pc-head .uf-stats span { color: #c9d6f2; }
+.pc-head .uf-stats .uf-stat-alt { background: rgba(18, 214, 153, .1); border-color: rgba(18, 214, 153, .38); }
+.pc-head .uf-stat-alt .ico { background: #12d699; color: var(--pc-navy-deep); }
+.pc-head .uf-stat-alt span:last-child { color: #fff; }
+
+/* ---------- Detail blocks ---------- */
+.pc-panel .sc-block h3 { display: flex; align-items: center; gap: 10px; }
+.pc-panel .sc-block h3::before { content: ""; width: 20px; height: 3px; border-radius: 3px; background: var(--pc-grad); }
+.pc-split-item { background: #fff; box-shadow: 0 10px 24px -12px rgba(8, 39, 95, .18); }
+.pc-brands .sc-brands li { border-color: #e8edf5; background: linear-gradient(180deg, #fff, #f8faff); transition: transform .2s, box-shadow .2s, border-color .2s; }
+.pc-brands .sc-brands li:hover { border-color: transparent; box-shadow: 0 0 0 1.5px rgba(22, 66, 253, .35), 0 14px 28px rgba(8, 39, 95, .12); }
+.pc-panel .sc-features li::before { box-shadow: 0 0 0 4px rgba(18, 214, 153, .14); }
+.pc-panel .sc-further dl > div { position: relative; padding-left: 24px; border: 1px solid #e8edf5; background: linear-gradient(180deg, #f8faff, #f2f6fc); }
+.pc-panel .sc-further dl > div::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 3px; border-radius: 0 3px 3px 0; background: linear-gradient(180deg, #1642fd, #12d699); }
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 1280px) {
+  .pc-highlights li { padding: 20px 20px; gap: 13px; }
+  .pc-highlights .ico { width: 44px; height: 44px; border-radius: 13px; }
+  .pc-highlights strong { font-size: 24px; }
+}
+@media (max-width: 1100px) {
+  .pc-highlights { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 760px; margin-top: -48px; margin-bottom: 60px; }
+  .pc-highlights li + li { border-left: 0; }
+  .pc-highlights li:nth-child(even) { border-left: 1px solid #edf1f7; }
+  .pc-highlights li:nth-child(n + 3) { border-top: 1px solid #edf1f7; }
+}
+
+@media (max-width: 640px) {
+  .pc-perks { gap: 8px 18px; margin-top: 24px; }
+  .pc-perks li { font-size: 14.5px; }
+  .pc-highlights { margin-top: -36px; margin-bottom: 44px; border-radius: 18px; }
+  .pc-highlights li { flex-direction: column; align-items: flex-start; gap: 10px; padding: 16px; }
+  .pc-highlights .ico { width: 38px; height: 38px; border-radius: 11px; }
+  .pc-highlights .ico svg { width: 19px; height: 19px; }
+  .pc-highlights strong { font-size: 22px; }
+  .pc-highlights div > span { font-size: 13px; }
+  .pc-head .sc-meta h2 { font-size: 28px; }
+  .pc-head::after { font-size: 84px; right: 16px; }
+  .pc-split { grid-template-columns: 1fr; gap: 8px; }
+  .pc-split-item { display: flex; align-items: baseline; gap: 10px; padding: 14px 16px 12px; }
+  .pc-split-item > span { margin-top: 0; }
+  .pc-split-item strong { font-size: 24px; }
+}

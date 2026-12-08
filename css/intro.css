@@ -1,0 +1,103 @@
+/* Homepage intro: the Fuelogic pin fades in and its bottom "shakes hands" — the left hand's
+   fingers and the right hand slide together, the right hand's thumb (the long diagonal strand)
+   sweeps across over the fingers to close the grip, the hands pump once, then the rings draw
+   closed into the full pin and the intro opens onto the homepage.  Total ≈ 3.5s; click / any
+   key skips it.
+
+   Timeline
+   0.05s  pin fades + scales in
+   0.20s  left fingers slide in from the left, right hand from the right
+   0.80s  thumb sweeps across the fingers (grip closes)
+   1.20s  handshake "pump" (up / down / settle) — two rings pulse out in the background
+   1.65s  rings draw from the strands up to the top, inner ring first
+   2.90s  intro fades away, pin lifts out, homepage eases in
+   The whole thing is pure CSS, so it still clears itself if JavaScript fails.               */
+
+.intro {
+  position: fixed; inset: 0; z-index: 3000;
+  display: grid; place-items: center;
+  background: #fff;
+  animation: introOut .65s cubic-bezier(.65, 0, .35, 1) 2.9s forwards;
+}
+.intro-stage { position: relative; z-index: 1; animation: stageOut .65s cubic-bezier(.65, 0, .35, 1) 2.9s forwards; }
+
+/* ---- Background: brand glows, a fine dot grid, and rings that ripple out from the pin ---- */
+.intro-bg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; background: linear-gradient(180deg, #ffffff 0%, #f6f9ff 100%); }
+.ib-glow { position: absolute; border-radius: 50%; filter: blur(60px); opacity: 0; }
+.ib-glow-blue  { width: 62vmax; height: 62vmax; left: -18vmax; top: -24vmax; background: radial-gradient(circle, rgba(16, 82, 247, .22), rgba(16, 82, 247, 0) 65%); animation: glowIn 1.2s ease .05s forwards, glowDriftA 6s ease-in-out .05s infinite alternate; }
+.ib-glow-green { width: 58vmax; height: 58vmax; right: -20vmax; bottom: -26vmax; background: radial-gradient(circle, rgba(18, 216, 154, .26), rgba(18, 216, 154, 0) 65%); animation: glowIn 1.2s ease .25s forwards, glowDriftB 6s ease-in-out .25s infinite alternate; }
+.ib-grid {
+  position: absolute; inset: -40px; opacity: 0;
+  background-image: radial-gradient(rgba(8, 39, 95, .13) 1.2px, transparent 1.4px);
+  background-size: 26px 26px;
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 0, rgba(0, 0, 0, .55) 28%, transparent 62%);
+          mask-image: radial-gradient(circle at 50% 50%, #000 0, rgba(0, 0, 0, .55) 28%, transparent 62%);
+  animation: gridIn .9s ease .1s forwards, gridDrift 8s linear .1s infinite;
+}
+.ib-ripple {
+  position: absolute; left: 50%; top: 50%; width: 220px; height: 220px; margin: -110px 0 0 -110px;
+  border-radius: 50%; border: 2px solid rgba(5, 144, 226, .35); opacity: 0; transform: scale(.5);
+}
+/* the only pulse: rings ripple out as the hands shake */
+.ib-r1 { animation: ripple 1.6s cubic-bezier(.2, .7, .3, 1) 1.2s; }
+.ib-r2 { animation: ripple 1.6s cubic-bezier(.2, .7, .3, 1) 1.38s; border-color: rgba(18, 216, 154, .32); }
+
+@keyframes glowIn     { to { opacity: 1; } }
+@keyframes glowDriftA { from { transform: translate(0, 0) scale(1); } to { transform: translate(6vmax, 4vmax) scale(1.08); } }
+@keyframes glowDriftB { from { transform: translate(0, 0) scale(1); } to { transform: translate(-6vmax, -3vmax) scale(1.1); } }
+@keyframes gridIn     { to { opacity: 1; } }
+@keyframes gridDrift  { to { transform: translate(26px, 26px); } }
+@keyframes ripple     { 0% { opacity: 0; transform: scale(.5); } 15% { opacity: 1; } 100% { opacity: 0; transform: scale(4.2); } }
+
+.intro-pin {
+  display: block; width: clamp(110px, 11vw, 168px); height: auto; overflow: visible;
+  animation: pinIn .55s cubic-bezier(.2, .8, .2, 1) .05s both;
+}
+.intro-pin .strand, .intro-pin .ring { fill: none; stroke: url(#pinGrad); stroke-width: 9.6; stroke-linecap: butt; }
+.intro-pin .tip { fill: url(#pinGrad); }
+
+/* The handshake: hands slide together, the thumb closes over the fingers, then a pump */
+.intro-pin .hand-left  { animation: handLeft  .65s cubic-bezier(.2, .85, .25, 1) .2s both; }
+.intro-pin .hand-right { animation: handRight .65s cubic-bezier(.2, .85, .25, 1) .2s both; }
+.intro-pin .thumb      { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); animation: ringDraw .4s cubic-bezier(.5, 0, .25, 1) .8s forwards; }
+.intro-pin .thumb-tip  { opacity: 0; transform-box: fill-box; transform-origin: center; animation: tipPop .2s ease-out 1.15s forwards; }
+.intro-pin .pin-hands  { animation: pump .5s ease-in-out 1.2s both; }
+
+/* The rings close up into the full pin */
+.intro-pin .ring {
+  stroke-dasharray: var(--len); stroke-dashoffset: var(--len);
+  animation: ringDraw .6s cubic-bezier(.45, 0, .2, 1) calc(1.65s + var(--n) * .07s) forwards;
+}
+
+@keyframes pinIn     { from { opacity: 0; transform: scale(.86); } to { opacity: 1; transform: none; } }
+@keyframes handLeft  { from { opacity: 0; transform: translate(-40px, 16px); } 55% { opacity: 1; } to { opacity: 1; transform: none; } }
+@keyframes handRight { from { opacity: 0; transform: translate(40px, 16px); }  55% { opacity: 1; } to { opacity: 1; transform: none; } }
+@keyframes pump      { 0% { transform: none; } 25% { transform: translateY(-7px); } 50% { transform: translateY(5px); } 75% { transform: translateY(-2px); } 100% { transform: none; } }
+@keyframes ringDraw  { to { stroke-dashoffset: 0; } }
+@keyframes tipPop    { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
+@keyframes pinPulse  { 0%, 100% { transform: none; filter: none; } 45% { transform: scale(1.06); filter: drop-shadow(0 10px 26px rgba(18, 216, 154, .38)); } }
+@keyframes introOut  { to { opacity: 0; visibility: hidden; } }
+@keyframes stageOut  { to { opacity: 0; transform: scale(1.14) translateY(-8px); } }
+
+/* Homepage eases in underneath as the intro opens (only when the intro script is running) */
+.has-intro .site-header, .has-intro main { animation: pageIn .9s cubic-bezier(.2, .8, .2, 1) 2.95s both; }
+@keyframes pageIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.intro-lock, .intro-lock body { overflow: hidden; }
+.no-intro .intro { display: none; }   /* arrived from the menu's "Home" link: no intro */
+.intro-done .site-header, .intro-done main { animation: none !important; opacity: 1; transform: none; }
+
+/* Skipped (click / key / scroll): fade out quickly */
+.intro.is-skipped { animation: introOut .3s ease forwards; }
+.intro.is-skipped .intro-stage { animation: stageOut .3s ease forwards; }
+.has-intro.intro-skipped .site-header, .has-intro.intro-skipped main { animation: pageIn .45s ease both; }
+
+/* Reduced motion: just show the finished pin briefly and fade */
+@media (prefers-reduced-motion: reduce) {
+  .intro { animation: introOut .4s ease .9s forwards; }
+  .intro-stage, .intro-pin, .intro-pin .hand-left, .intro-pin .hand-right, .intro-pin .pin-hands { animation: none; }
+  .ib-glow, .ib-grid { animation: none; opacity: 1; }
+  .ib-ripple { display: none; }
+  .intro-pin .ring, .intro-pin .thumb { animation: none; stroke-dashoffset: 0; }
+  .intro-pin .thumb-tip { animation: none; opacity: 1; }
+  .has-intro .site-header, .has-intro main { animation: none; }
+}

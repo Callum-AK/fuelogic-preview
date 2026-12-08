@@ -1,0 +1,11 @@
+/* Fuelogic — Fastfuel Texaco Card page.
+   Uses the single-card layout from css/uk-fuels.css (which builds on css/shell-card.css), like the
+   Keyfuels and Esso Card Connect pages. Only the differences for this card are here. */
+
+/* 14 site brands: the two widest logos (Applegreen, Tesco) take a double tile,
+   so the 4-column grid fills four even rows with no lone tiles at the end. */
+.ff-brands .sc-brands li.span2 { grid-column: span 2; }
+.ff-brands .sc-brands li.span2 img { max-height: 40px; }
+
+/* Features: three short points, one per line (same as UK Fuels and Keyfuels) */
+.ff-panel .uf-features .sc-features li { line-height: 1.4; }

@@ -1,0 +1,57 @@
+/* Fuelogic — GTL page.
+   Shares its layout with the HVO page: loads after css/bulk-fuels.css, css/greener-fuels.css (green theme)
+   and css/hvo.css (about + at-a-glance card, drop-in band, products, more options).
+   Only the GTL-specific pieces are here: the two emissions figures, manufacturer approvals and the FAQs. */
+
+/* ---------- At-a-glance figures ---------- */
+.gt-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 22px; }
+.gt-stats div { padding: 14px 16px; border-radius: 14px; background: linear-gradient(110deg, var(--gf-deep) 0%, var(--gf-bright) 100%); color: #dff3ea; font-weight: 700; font-size: 15px; }
+.gt-stats strong { display: block; font-family: var(--font-display); font-weight: 600; font-size: 28px; line-height: 1.05; color: var(--gf-mint); }
+.gt-note { margin-top: 10px; font-size: 13.5px; color: #5b6782; }
+
+/* ---------- Drop-in band: the tractor sits on the left of the panorama ---------- */
+.gt-dropin .hv-dropin-bg { object-position: 60% 60%; }
+.gt-dropin .wrap { justify-content: flex-start; }
+.gt-dropin::after { background: linear-gradient(270deg, rgba(3, 58, 43, .1) 0%, rgba(3, 58, 43, .55) 55%, rgba(3, 58, 43, .75) 100%); }
+@media (max-width: 1100px) { .gt-dropin .wrap { justify-content: center; } }
+
+/* ---------- Manufacturer approvals ---------- */
+.gt-oem {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px; align-items: center; max-width: 1500px; margin: 32px auto 0;
+  padding: 24px 30px; border: 1px solid #cdeee2; border-radius: 22px; background: #fff; box-shadow: 0 12px 32px rgba(6, 95, 67, .07);
+}
+.gt-oem h3 { font-family: var(--font-display); font-weight: 600; font-size: 22px; color: var(--navy); }
+.gt-oem p { margin-top: 6px; max-width: 620px; font-size: 15.5px; line-height: 1.55; color: #4a5672; }
+.gt-oem-list { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.gt-oem-list li { padding: 10px 16px; border: 1px solid #d6ebe1; border-radius: 12px; background: var(--gf-soft); color: #0b4a35; font-family: var(--font-display); font-weight: 600; font-size: 16px; }
+
+/* ---------- FAQs ---------- */
+.gt-faq { padding: 64px 0; }
+.gt-faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; max-width: 1200px; margin: 32px auto 0; align-items: start; }
+.gt-faq-col { display: grid; gap: 12px; }
+.gt-faq details { border: 1px solid #e3e9f2; border-radius: 16px; background: #fff; box-shadow: 0 6px 18px rgba(8, 39, 95, .04); transition: border-color .2s ease, box-shadow .2s ease; }
+.gt-faq details[open] { border-color: #bfe8d6; box-shadow: 0 12px 28px rgba(6, 95, 67, .09); }
+.gt-faq summary { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 16px 20px; cursor: pointer; list-style: none; font-weight: 700; font-size: 16.5px; color: var(--navy); }
+.gt-faq summary::-webkit-details-marker { display: none; }
+.gt-faq summary::after { content: "+"; flex-shrink: 0; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #eef3fb; color: var(--navy); font-weight: 800; font-size: 18px; transition: transform .2s ease, background-color .2s ease; }
+.gt-faq details[open] summary::after { transform: rotate(45deg); background: #e3f8ef; color: var(--gf-ink); }
+.gt-faq summary:focus-visible { outline: 2px solid var(--gf-ink); outline-offset: -2px; border-radius: 16px; }
+.gt-faq details p { padding: 0 20px 18px; font-size: 15.5px; line-height: 1.6; color: #4a5672; }
+.gt-faq details a { color: var(--gf-ink); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 1280px) {
+  .gt-oem { max-width: 960px; grid-template-columns: 1fr; gap: 16px; }
+  .gt-oem-list { justify-content: flex-start; }
+}
+@media (max-width: 900px) {
+  .gt-faq-grid { grid-template-columns: 1fr; gap: 12px; }
+}
+@media (max-width: 640px) {
+  .gt-faq { padding: 48px 0; }
+  .gt-oem { padding: 22px; }
+  .gt-stats strong { font-size: 24px; }
+  .gt-faq summary { padding: 14px 16px; font-size: 15.5px; }
+  .gt-faq details p { padding: 0 16px 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .gt-faq details, .gt-faq summary::after { transition: none; } }

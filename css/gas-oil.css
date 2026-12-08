@@ -1,0 +1,101 @@
+/* Fuelogic — Gas Oil (red diesel) page.
+   Loads after css/homepage-new-design.css (header, footer, CTA band), css/about-us.css (page hero, section titles),
+   css/bulk-fuels.css (hero copy, key-points strip, .bf-btn, .bf-help panel, badges) and css/diesel.css
+   (fuel tabs, text + photo splits, dark "why" panel, greener-alternative links). Only Gas Oil pieces are here. */
+
+/* ---------- Hero: tractor photo + duty comparison card ---------- */
+.go-hero .dz-hero-bg img { object-position: 30% 55%; }
+.go-duty-card { position: relative; padding: 26px 26px 22px; border-radius: 26px; color: #fff;
+  background: linear-gradient(160deg, rgba(8, 39, 95, .74), rgba(0, 24, 60, .84));
+  border: 1px solid rgba(255, 255, 255, .26); box-shadow: 0 40px 80px rgba(0, 12, 40, .45);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); }
+.go-duty-kicker { font: 800 13px/1 var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: #12d699; }
+.go-bar { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 6px 12px; margin-top: 18px; }
+.go-bar .lbl { display: inline-flex; align-items: center; gap: 9px; font-weight: 700; font-size: 16px; }
+.go-bar .swatch { width: 12px; height: 12px; border-radius: 50%; }
+.go-bar.red .swatch { background: #e5383b; box-shadow: 0 0 0 3px rgba(229, 56, 59, .25); }
+.go-bar.white .swatch { background: #fff; box-shadow: 0 0 0 3px rgba(255, 255, 255, .2); }
+.go-bar b { font-family: var(--font-display); font-weight: 600; font-size: 26px; line-height: 1; }
+.go-bar .track { grid-column: 1 / -1; height: 12px; border-radius: 999px; background: rgba(255, 255, 255, .12); overflow: hidden; }
+.go-bar .track i { display: block; width: var(--w); height: 100%; border-radius: inherit; }
+.go-bar.red .track i { background: linear-gradient(90deg, #b8141c, #ff5a5f); box-shadow: 0 0 12px rgba(229, 56, 59, .55); }
+.go-bar.white .track i { background: linear-gradient(90deg, #c9d6f2, #fff); }
+.go-duty-save { margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, .16); font-size: 15.5px; color: #dbe5fb; }
+.go-duty-save strong { font-family: var(--font-display); font-weight: 600; font-size: 22px; color: #12d699; }
+.go-duty-card .dz-gauge-line { margin-top: 16px; }
+
+/* ---------- Entitlement: six permitted uses on the dark brand panel ---------- */
+.go-entitle-intro { max-width: 720px; margin: 18px auto 0; text-align: center; font-size: 18px; line-height: 1.55; color: #c9d6f2; }
+.go-entitle .dz-why-grid { margin-top: 36px; }
+
+/* ---------- Greener alternatives: compact band, copy left, two links right ---------- */
+.go-green { padding: 56px 0; background: linear-gradient(180deg, #f1fbf7 0%, #fff 100%); }
+.go-green-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 56px; align-items: center; max-width: 1500px; margin: 0 auto; }
+.go-green .dz-copy .sec-title { margin-bottom: 14px; }
+.go-alts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.go-alts .dz-alt { grid-template-columns: 96px 1fr auto; }
+.go-alts .dz-alt > img { width: 96px; height: 80px; }
+
+/* ---------- Specification: three standards over the harvest photo ---------- */
+.go-spec { position: relative; overflow: hidden; overflow: clip; padding: 76px 0; background: #08275f; color: #fff; }
+.go-spec-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 45%; }
+.go-spec::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(0, 34, 76, .88) 0%, rgba(0, 34, 76, .72) 45%, rgba(4, 79, 163, .6) 100%); }
+.go-spec .wrap { position: relative; z-index: 2; }
+.go-spec-head { max-width: 760px; margin: 0 auto; text-align: center; }
+.go-spec-head .sec-title { margin-top: 14px; color: #fff; }
+.go-spec-head > p:last-child { margin-top: 18px; font-size: 18px; line-height: 1.55; color: #dbe5fb; }
+.go-spec-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; max-width: 1200px; margin: 40px auto 0; }
+.go-spec-card { display: flex; flex-direction: column; padding: 28px 28px 26px; border-radius: 22px; background: rgba(255, 255, 255, .97); color: var(--navy); box-shadow: 0 30px 60px rgba(0, 12, 40, .3); transition: transform .25s ease; }
+.go-spec-card:hover { transform: translateY(-4px); }
+.go-spec-name { font: 800 13px/1 var(--font-body); letter-spacing: .12em; text-transform: uppercase; color: #8a96ad; }
+.go-spec-name span { color: var(--navy); }
+.go-spec-stat { margin-top: 16px; font-weight: 700; font-size: 18px; color: #00936f; }
+.go-spec-stat strong { font-family: var(--font-display); font-weight: 600; font-size: 46px; line-height: 1; }
+.go-spec-sub { margin-top: 4px; font-size: 14.5px; color: #6b7690; }
+.go-spec-card > p:last-child { margin-top: 16px; padding-top: 16px; border-top: 1px solid #e3e9f2; font-size: 16.5px; line-height: 1.55; color: #4a5672; }
+.go-spec-card.best { background: linear-gradient(160deg, #ffffff 0%, #eafaf4 100%); border: 2px solid #12d699; }
+
+/* ---------- Industries: tick list ---------- */
+.go-ind-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; margin: 20px 0 0; padding: 0; list-style: none; }
+.go-ind-list li { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; border: 1px solid #e3e9f2; border-radius: 14px; background: #fff; font-weight: 700; font-size: 15.5px; line-height: 1.35; color: var(--navy); }
+.go-ind-list svg { flex-shrink: 0; width: 20px; height: 20px; padding: 3px; border-radius: 50%; background: #e9f9f4; color: #00936f; }
+.go-industries { padding-bottom: 64px; }
+.go-help { margin-top: 56px; }
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 1280px) {
+  .go-alts { grid-template-columns: 1fr; }
+}
+@media (max-width: 1100px) {
+  .go-duty-card { max-width: 420px; }
+  .go-green-grid { grid-template-columns: 1fr; gap: 28px; max-width: 760px; }
+  .go-alts { grid-template-columns: 1fr 1fr; }
+  .go-spec-grid { grid-template-columns: 1fr; max-width: 560px; }
+}
+@media (max-width: 640px) {
+  .go-duty-card { padding: 20px 18px 18px; }
+  .go-bar b { font-size: 22px; }
+  .go-green { padding: 44px 0; }
+  .go-alts { grid-template-columns: 1fr; }
+  .go-alts .dz-alt { grid-template-columns: 84px 1fr; }
+  .go-alts .dz-alt > img { width: 84px; height: 72px; }
+  .go-spec { padding: 52px 0; }
+  .go-spec-card { padding: 22px 20px; }
+  .go-spec-stat strong { font-size: 38px; }
+  .go-ind-list { grid-template-columns: 1fr; }
+  .go-industries { padding-bottom: 48px; }
+  .go-help { margin-top: 40px; }
+}
+
+/* ---------- Ambient motion ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* duty bars fill on load: red stops short, white runs the full width */
+  .go-bar .track i { animation: goFill 1.6s cubic-bezier(.25, .8, .25, 1) .6s both; }
+  .go-bar.white .track i { animation-delay: .85s; }
+  @keyframes goFill { from { width: 0; } }
+  .go-duty-card { animation: dzCardIn .9s cubic-bezier(.2, .8, .2, 1) .15s both, dzFloat 6s ease-in-out 1.2s infinite; }
+  /* the harvest photo drifts slowly behind the specification cards */
+  .go-spec-bg { animation: goPan 26s ease-in-out infinite alternate; }
+  @keyframes goPan { from { transform: scale(1.04); object-position: 50% 45%; } to { transform: scale(1.1); object-position: 70% 45%; } }
+}
+@media (prefers-reduced-motion: reduce) { .go-spec-card { transition: none; } }

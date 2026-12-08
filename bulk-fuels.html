@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <script src="js/share-copy.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Bulk Fuels — redesigned in the style of homepage-new-design.html. Content from https://www.fuelogic.co.uk/bulkfuels -->
+  <title>Bulk Fuels | Fuelogic</title>
+  <meta name="description" content="Bulk diesel, gas oil, kerosene, AdBlue, HVO and GTL delivered nationwide. Reliable, competitive fuel so your business never runs out.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400&family=Montserrat:wght@600&family=Nunito+Sans:wght@300;400;600;700;800&family=Poppins:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/homepage-new-design.css">
+  <link rel="stylesheet" href="css/site-search.css">
+  <script src="js/site-search.js" defer></script>
+  <link rel="stylesheet" href="css/motion.css">
+  <script src="js/motion.js" defer></script>
+  <script src="js/bulk-fuels.js" defer></script>
+  <link rel="stylesheet" href="css/about-us.css">   <!-- shared inner-page parts: page hero, section titles, partner row, reveal -->
+  <link rel="stylesheet" href="css/bulk-fuels.css">
+</head>
+<body>
+<script>document.documentElement.classList.add('js');</script>
+
+<!-- Shared SVG: Wix's "nightrain" image filter (used on the hero strip) and the button chevron -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="h-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.4 1.8.7 2.7a2 2 0 01-.5 2.1L8 9.8a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.5c.9.3 1.8.6 2.7.7a2 2 0 011.7 2z"/></symbol>
+  <symbol id="h-whatsapp" viewBox="30 30 140 140" fill="currentColor"><path d="M132.7 112c-1.7-.9-10-4.9-11.5-5.4-1.6-.5-2.6-.9-3.8.9-1.1 1.8-4.4 5.4-5.3 6.6-1 1.1-1.9 1.2-3.7.4-1.7-.9-7.2-2.6-13.6-8.2-5.1-4.4-8.4-10-9.4-11.6-1-1.7-.1-2.6.8-3.4.8-.8 1.7-1.9 2.5-3 .9-1 1.1-1.7 1.7-2.8.5-1.1.3-2.1-.2-3s-3.8-9-5.2-12.4c-1.4-3.3-2.8-2.8-3.8-2.8s-2.1-.2-3.2-.2-3 .4-4.5 2.1c-1.6 1.7-5.9 5.8-5.9 13.9 0 8.2 6 16.2 6.8 17.3.9 1.1 11.6 18.5 28.8 25.3 17.2 6.7 17.2 4.5 20.2 4.2 3.1-.3 10-4 11.4-7.9 1.4-3.9 1.4-7.3 1-7.9-.3-.9-1.4-1.3-3.1-2.1z"/><path d="M101.2 30c-37.9 0-68.7 30.5-68.7 68.2 0 12.9 3.6 24.9 9.9 35.2L30 170l38.1-12.1c9.9 5.4 21.1 8.5 33.2 8.5 37.9 0 68.7-30.5 68.7-68.2-.1-37.7-30.9-68.2-68.8-68.2zm0 125.5c-11.7 0-22.7-3.5-31.8-9.4l-22.1 7.1 7.2-21.3c-6.9-9.4-11-21.1-11-33.6 0-31.7 25.9-57.3 57.8-57.3S159 66.7 159 98.2c0 31.6-25.9 57.3-57.8 57.3z"/></symbol>
+  <symbol id="h-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+  <symbol id="h-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></symbol>
+  <symbol id="h-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5L6 8l3.5-3.5"/></symbol>
+  <symbol id="h-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></symbol>
+  <symbol id="f-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="f-in" viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 8.5h-3V20h3zM5 4a1.75 1.75 0 100 3.5A1.75 1.75 0 005 4zm5 4.5H7V20h3v-6c0-1.6.6-2.8 2.2-2.8S14 12.5 14 14v6h3v-6.6c0-3.3-1.8-5.1-4.2-5.1-1.4 0-2.3.7-2.8 1.4z"/></symbol>
+  <symbol id="f-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+  <symbol id="f-up" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V3M4 7l4-4 4 4"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 60 60"><path d="M46.5 28.9L20.6 3c-.6-.6-1.6-.6-2.2 0l-4.8 4.8c-.6.6-.6 1.6 0 2.2l19.8 20-19.9 19.9c-.6.6-.6 1.6 0 2.2l4.8 4.8c.6.6 1.6.6 2.2 0l25.9-25.9c.6-.6.6-1.6.1-2.1z"/></symbol>
+  <symbol id="a-manager" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0116 0v2"/><rect x="2.5" y="13" width="4" height="6" rx="1.5"/><rect x="17.5" y="13" width="4" height="6" rx="1.5"/><path d="M19.5 19c0 1.7-1.8 3-4.5 3h-2"/></symbol>
+  <symbol id="a-portal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="19" height="13" rx="2"/><path d="M8 21h8M12 16.5V21M7 12l3-3 2.5 2.5L17 7"/></symbol>
+  <symbol id="b-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 5.5h12v10h-12zM13.5 9.5h4l3.5 3.5v2.5h-7.5"/><circle cx="6" cy="17.5" r="2"/><circle cx="17" cy="17.5" r="2"/></symbol>
+  <symbol id="b-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4l-7.2 7.2a2 2 0 01-2.8 0L2 12V2h10l8.6 8.6a2 2 0 010 2.8z"/><circle cx="7" cy="7" r="1.5"/></symbol>
+  <symbol id="b-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="b-factory" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 21h20M3 21V10l6 3.5V10l6 3.5V6l6 3v12"/><path d="M7 17h2M12 17h2M17 17h2"/></symbol>
+  <symbol id="b-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18v-6a5 5 0 0110 0v6M5 21h14v-3H5zM12 2v2M4.2 5.2l1.4 1.4M19.8 5.2l-1.4 1.4"/></symbol>
+  <symbol id="b-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2.5H6.5a2 2 0 00-2 2v15a2 2 0 002 2h11a2 2 0 002-2V8z"/><path d="M14 2.5V8h5.5M8.5 13h7M8.5 17h5"/></symbol>
+</svg>
+
+<!-- Header (redesigned). Every link and dropdown from the Wix header is kept. -->
+<header class="site-header" id="header">
+  <div class="topbar">
+    <div class="tb-inner">
+      <div class="tb-group">
+        <a class="tb-link" href="tel:01376574410"><svg aria-hidden="true"><use href="#h-phone"/></svg>Sales <strong>01376 574 410</strong></a>
+        <a class="tb-link" href="https://wa.me/message/KSLTSXOVA354H1" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#h-whatsapp"/></svg>Chat on WhatsApp</a>
+      </div>
+      <div class="tb-group">
+        <a class="tb-link" href="site-locator.html"><svg aria-hidden="true"><use href="#h-pin"/></svg>Site Locator</a>
+        <a class="tb-link tb-login" href="#"><svg aria-hidden="true"><use href="#h-user"/></svg>Mylogic login</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="mainbar">
+    <div class="mb-inner">
+      <a class="brand" href="homepage-new-design.html"><img src="assets/images/logo.png" alt="Fuelogic" width="640" height="153"></a>
+
+      <nav class="nav" id="site-menu" aria-label="Main">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="homepage-new-design.html">Home</a></li>
+
+          <li class="has-sub">
+            <a class="nav-link" href="about-us.html">About us</a>
+            <button class="sub-toggle" type="button" aria-expanded="false" aria-label="About us pages"><svg aria-hidden="true"><use href="#h-chevron"/></svg></button>
+            <div class="dropdown"><ul>
+              <li><a href="#">Meet the team</a></li>
+              <li><a href="how-we-help.html">How we help</a></li>
+            </ul><a class="dd-all" href="about-us.html">About Fuelogic <svg aria-hidden="true"><use href="#h-arrow"/></svg></a></div>
+          </li>
+
+          <li class="has-sub">
+            <a class="nav-link" href="products-and-services.html">Products &amp; Services</a>
+            <button class="sub-toggle" type="button" aria-expanded="false" aria-label="Products and Services pages"><svg aria-hidden="true"><use href="#h-chevron"/></svg></button>
+            <div class="dropdown cols-2"><ul>
+              <li><a href="fuel-bill-analysis.html">Fuel Bill Analysis</a></li>
+              <li><a href="#">Fuel Solutions</a></li>
+              <li><a href="ev-solutions.html">EV Solutions</a></li>
+              <li><a href="carbon-offsetting.html">Carbon Offsetting</a></li>
+              <li><a href="adblue.html">AdBlue</a></li>
+              <li><a href="additives.html">Additives</a></li>
+              <li><a href="#">Insurance</a></li>
+              <li><a href="monitoring-device.html">Monitoring Device</a></li>
+              <li><a href="tank-solutions.html">Tank Solutions</a></li>
+            </ul><a class="dd-all" href="products-and-services.html">All products &amp; services <svg aria-hidden="true"><use href="#h-arrow"/></svg></a></div>
+          </li>
+
+          <li class="has-sub">
+            <a class="nav-link" href="fuel-cards.html">Fuel Cards</a>
+            <button class="sub-toggle" type="button" aria-expanded="false" aria-label="Fuel Cards pages"><svg aria-hidden="true"><use href="#h-chevron"/></svg></button>
+            <div class="dropdown cols-2"><ul>
+              <li><a href="prime-card.html">Prime Card</a></li>
+              <li><a href="shell-card.html">Shell Card</a></li>
+              <li><a href="shell-electric.html">Shell Electric</a></li>
+              <li><a href="esso-card-connect.html">Esso Card Connect</a></li>
+              <li><a href="fastfuel-texaco.html">Fastfuel Texaco</a></li>
+              <li><a href="uk-fuels.html">UK Fuels</a></li>
+              <li><a href="keyfuels.html">Keyfuels</a></li>
+              <li><a href="supermarket.html">Supermarket</a></li>
+              <li><a href="pay-as-you-go.html">Pay as you GO</a></li>
+            </ul><a class="dd-all" href="fuel-cards.html">Compare all fuel cards <svg aria-hidden="true"><use href="#h-arrow"/></svg></a></div>
+          </li>
+
+          <li class="has-sub">
+            <a class="nav-link" href="bulk-fuels.html" aria-current="page">Bulk Fuels</a>
+            <button class="sub-toggle" type="button" aria-expanded="false" aria-label="Bulk Fuels pages"><svg aria-hidden="true"><use href="#h-chevron"/></svg></button>
+            <div class="dropdown"><ul>
+              <li><a href="diesel.html">Diesel</a></li>
+              <li><a href="gas-oil.html">Gas Oil</a></li>
+              <li><a href="kerosene.html">Kerosene</a></li>
+              <li><a href="adblue.html">AdBlue</a></li>
+              <li><a href="gtl.html">GTL</a></li>
+              <li><a href="hvo.html">HVO</a></li>
+              <li><a href="bulk-fuels.html#rdco-forms">RDCO Forms</a></li>
+            </ul><a class="dd-all" href="bulk-fuels.html">All bulk fuels <svg aria-hidden="true"><use href="#h-arrow"/></svg></a></div>
+          </li>
+
+          <li class="has-sub">
+            <a class="nav-link" href="greener-fuels.html">Greener Fuels</a>
+            <button class="sub-toggle" type="button" aria-expanded="false" aria-label="Greener Fuels pages"><svg aria-hidden="true"><use href="#h-chevron"/></svg></button>
+            <div class="dropdown"><ul>
+              <li><a href="hvo.html">HVO</a></li>
+              <li><a href="gtl.html">GTL</a></li>
+              <li><a href="carbon-offsetting.html">Carbon Offsetting</a></li>
+            </ul><a class="dd-all" href="greener-fuels.html">All greener fuels <svg aria-hidden="true"><use href="#h-arrow"/></svg></a></div>
+          </li>
+
+          <li class="has-sub">
+            <a class="nav-link" href="apply.html">Apply <img class="leaf" src="assets/images/icon-leaf-green.png" alt=""></a>
+            <button class="sub-toggle" type="button" aria-expanded="false" aria-label="Apply pages"><svg aria-hidden="true"><use href="#h-chevron"/></svg></button>
+            <div class="dropdown"><ul>
+              <li><a href="apply-fuel-card.html">Fuel Card</a></li>
+              <li><a href="apply-bulk-fuel.html">Bulk Fuel</a></li>
+              <li><a href="apply-other-services.html">Other Services</a></li>
+            </ul><a class="dd-all" href="apply.html">All applications <svg aria-hidden="true"><use href="#h-arrow"/></svg></a></div>
+          </li>
+
+          <li><a class="nav-link" href="careers.html">Careers</a></li>
+          <li><a class="nav-link" href="contact-us.html">Contact us</a></li>
+        </ul>
+
+        <!-- Utility links repeated inside the mobile menu (the top bar is hidden on phones) -->
+        <div class="nav-mobile-extra">
+          <a class="btn-cta" href="fuel-bill-analysis.html">Free fuel bill analysis <svg aria-hidden="true"><use href="#h-arrow"/></svg></a>
+          <a class="m-util" href="tel:01376574410"><svg aria-hidden="true"><use href="#h-phone"/></svg>01376 574 410</a>
+          <a class="m-util" href="https://wa.me/message/KSLTSXOVA354H1" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#h-whatsapp"/></svg>Chat on WhatsApp</a>
+          <a class="m-util" href="site-locator.html"><svg aria-hidden="true"><use href="#h-pin"/></svg>Site Locator</a>
+          <a class="m-util" href="#"><svg aria-hidden="true"><use href="#h-user"/></svg>Mylogic login</a>
+        </div>
+      </nav>
+
+      <a class="btn-cta nav-cta" href="fuel-bill-analysis.html">Free fuel bill analysis <svg aria-hidden="true"><use href="#h-arrow"/></svg></a>
+      <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Page hero: copy on the left, photo on the right, key points along the bottom (same gradient, bands and h1 size as the homepage) -->
+  <section class="page-hero bf-hero" id="why-bulk">
+    <span class="ph-band solid" aria-hidden="true"></span>
+    <span class="ph-band light" aria-hidden="true"></span>
+    <div class="wrap">
+      <div class="bf-hero-grid">
+        <div class="bf-hero-copy">
+          <nav class="crumbs" aria-label="Breadcrumb"><a href="homepage-new-design.html">Home</a><svg aria-hidden="true"><use href="#h-chevron"/></svg><span aria-current="page">Bulk Fuels</span></nav>
+          <p class="ph-kicker">BULK FUELS</p>
+          <h1>Reliable fuel,<span>delivered nationwide.</span></h1>
+          <p class="lead">We support all industries across the UK with reliable, competitive fuel, and with nationwide coverage we make sure your orders arrive on time.</p>
+          <div class="bf-hero-actions">
+            <a class="btn-glow" href="apply-bulk-fuel.html"><span>Request a quote</span><svg viewBox="0 0 60 60" aria-hidden="true"><use href="#i-chevron"/></svg></a>
+            <a class="bf-ghost" href="#our-fuels">View our fuels</a>
+          </div>
+        </div>
+        <figure class="bf-hero-media" aria-roledescription="carousel" aria-label="Our bulk fuels">
+          <!-- Slideshow: js/bulk-fuels.js fades through these every few seconds; the label links to each fuel's card -->
+          <div class="bf-slides">
+            <img class="is-active" src="assets/images/bulk-fuels/diesel.jpg" alt="A fleet of white vans parked outside a depot" data-name="Diesel (DERV)" data-target="#diesel">
+            <img src="assets/images/bulk-fuels/gas-oil.jpg" alt="A forestry machine loading logs" data-name="Gas Oil" data-target="#gas-oil">
+            <img src="assets/images/bulk-fuels/kerosene.jpg" alt="Heating pipes along a large indoor swimming pool" data-name="Kerosene" data-target="#kerosene">
+            <img src="assets/images/bulk-fuels/adblue.jpg" alt="A lorry on a motorway at sunrise" data-name="AdBlue" data-target="#adblue">
+            <img src="assets/images/bulk-fuels/hvo.jpg" alt="Two excavators on a construction site at sunset" data-name="HVO" data-target="#hvo">
+            <img src="assets/images/bulk-fuels/gtl.jpg" alt="A tractor spraying a green field" data-name="GTL" data-target="#gtl">
+          </div>
+          <a class="bf-slide-label" href="#diesel" aria-live="polite"><span class="dot" aria-hidden="true"></span><span class="name">Diesel (DERV)</span><svg aria-hidden="true"><use href="#h-arrow"/></svg></a>
+          <div class="bf-dots" role="group" aria-label="Choose a fuel photo"></div>
+          <a class="bf-hero-card" href="tel:01376317018">
+            <span class="ico" aria-hidden="true"><svg><use href="#b-alert"/></svg></span>
+            <span><small>Emergency fuel line</small><strong>01376 317018</strong></span>
+          </a>
+        </figure>
+      </div>
+      <ul class="bf-trust">
+        <li><span class="ico" aria-hidden="true"><svg><use href="#b-truck"/></svg></span>Nationwide coverage</li>
+        <li><span class="ico" aria-hidden="true"><svg><use href="#b-tag"/></svg></span>Reliable, competitive fuel</li>
+        <li><span class="ico" aria-hidden="true"><svg><use href="#b-clock"/></svg></span>Orders on time</li>
+        <li><span class="ico" aria-hidden="true"><svg><use href="#b-factory"/></svg></span>Supporting all industries</li>
+      </ul>
+    </div>
+  </section>
+  <!-- Our bulk fuels (the six fuels from the live page; ids let the menu jump straight to each one) -->
+  <section class="sec bf-list" id="our-fuels">
+    <div class="wrap">
+      <h2 class="sec-title center reveal">Our <span>bulk fuels</span></h2>
+      <p class="bf-list-intro reveal">From road diesel to greener alternatives, choose the fuel that keeps your business moving.</p>
+
+      <div class="bf-grid">
+        <article class="bf-card reveal" id="diesel">
+          <div class="bf-photo"><img src="assets/images/bulk-fuels/diesel.jpg" alt="A fleet of white vans parked outside a depot"><span class="bf-name">Diesel</span></div>
+          <div class="bf-body">
+            <span class="bf-tag">Powering your business</span>
+            <h3>Diesel (DERV)</h3>
+            <p>DERV is a type of fuel that is used in on-road vehicles to keep fleets moving. DERV stands for Diesel Engine Road Vehicle, but the fuel is also known as white diesel or road diesel. DERV is most commonly used to power transport &amp; passenger vehicles that have diesel engines.</p>
+            <div class="bf-actions"><a class="bf-btn ghost" href="diesel.html">Find out more</a><a class="bf-btn solid" href="apply-bulk-fuel.html">Get a quote</a></div>
+          </div>
+        </article>
+
+        <article class="bf-card reveal" id="gas-oil">
+          <div class="bf-photo"><img src="assets/images/bulk-fuels/gas-oil.jpg" alt="A forestry machine loading logs"><span class="bf-name">Gas Oil</span></div>
+          <div class="bf-body">
+            <span class="bf-tag">Your commercial solution</span>
+            <h3>Gas Oil (red diesel)</h3>
+            <p>Red diesel is a type of fuel used to power off-road vehicles and machinery. The only difference from road diesel is that it contains a red dye.</p>
+            <div class="bf-actions"><a class="bf-btn ghost" href="gas-oil.html">Find out more</a><a class="bf-btn solid" href="apply-bulk-fuel.html">Get a quote</a></div>
+          </div>
+        </article>
+
+        <article class="bf-card reveal" id="kerosene">
+          <div class="bf-photo"><img src="assets/images/bulk-fuels/kerosene.jpg" alt="Heating pipes along a large indoor swimming pool"><span class="bf-name">Kerosene</span></div>
+          <div class="bf-body">
+            <span class="bf-tag">Fuelling your business</span>
+            <h3>Kerosene</h3>
+            <p>Kerosene is a low viscosity oil that has a range of commercial uses. Also known as 28-second oil, paraffin or kero, this pale yellow or clear fuel oil has a higher flash point than gas oil (red diesel).</p>
+            <div class="bf-actions"><a class="bf-btn ghost" href="kerosene.html">Find out more</a><a class="bf-btn solid" href="apply-bulk-fuel.html">Get a quote</a></div>
+          </div>
+        </article>
+
+        <article class="bf-card reveal" id="adblue">
+          <div class="bf-photo"><img src="assets/images/bulk-fuels/adblue.jpg" alt="A lorry driving along a motorway at sunrise"><span class="bf-name">AdBlue</span></div>
+          <div class="bf-body">
+            <span class="bf-tag">Your commercial solution</span>
+            <h3>AdBlue</h3>
+            <p>Fuelogic provide a nationwide service of high quality AdBlue products to all types of commercial customers in a variety of sizes, ranging from small 20L packs and 1000L IBCs through to large bulks. We also supply AdBlue pumping equipment and storage tanks.</p>
+            <div class="bf-actions"><a class="bf-btn ghost" href="adblue.html">Find out more</a><a class="bf-btn solid" href="apply-bulk-fuel.html">Get a quote</a></div>
+          </div>
+        </article>
+
+        <article class="bf-card reveal" id="hvo">
+          <div class="bf-photo"><img src="assets/images/bulk-fuels/hvo.jpg" alt="Two excavators on a construction site at sunset"><span class="bf-badge"><img src="assets/images/icon-leaf-white.png" alt="">Greener</span><span class="bf-name">HVO</span></div>
+          <div class="bf-body">
+            <span class="bf-tag">Your fossil free solution</span>
+            <h3>HVO (Hydrotreated Vegetable Oil)</h3>
+            <p>Hydrotreated Vegetable Oil is a fossil-free, paraffinic fuel made from 100% renewable raw materials. A more sustainable, high quality diesel fuel that is suitable for all diesel-powered vehicles and industrial generators.</p>
+            <div class="bf-actions"><a class="bf-btn ghost" href="hvo.html">Find out more</a><a class="bf-btn solid" href="apply-bulk-fuel.html">Get a quote</a></div>
+          </div>
+        </article>
+
+        <article class="bf-card reveal" id="gtl">
+          <div class="bf-photo"><img src="assets/images/bulk-fuels/gtl.jpg" alt="A tractor spraying a green field"><span class="bf-badge"><img src="assets/images/icon-leaf-white.png" alt="">Greener</span><span class="bf-name">GTL</span></div>
+          <div class="bf-body">
+            <span class="bf-tag">Your greener alternative</span>
+            <h3>GTL (Gas to Liquid)</h3>
+            <p>GTL is an alternative product that can be used in all diesel engines without the need for modifications, new infrastructure, or vehicle investment. This product gives you a solution for all-season reliable operations.</p>
+            <div class="bf-actions"><a class="bf-btn ghost" href="gtl.html">Find out more</a><a class="bf-btn solid" href="apply-bulk-fuel.html">Get a quote</a></div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Need fuel urgently? -->
+      <div class="bf-help reveal">
+        <div class="bf-help-ico" aria-hidden="true"><svg><use href="#b-alert"/></svg></div>
+        <div class="bf-help-text">
+          <h3>Need fuel urgently?</h3>
+          <p>Call our emergency fuel line, or request a quote and our team will get back to you.</p>
+        </div>
+        <div class="bf-help-actions">
+          <a class="bf-btn solid lg" href="tel:01376317018"><svg aria-hidden="true"><use href="#h-phone"/></svg>Emergency line 01376 317018</a>
+          <a class="bf-btn ghost lg" href="apply-bulk-fuel.html">Request a quote</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RDCO forms (rebated fuels) -->
+  <section class="sec bf-rdco">
+    <div class="wrap">
+      <div class="bf-rdco-card reveal" id="rdco-forms">
+        <div class="bf-rdco-ico" aria-hidden="true"><svg><use href="#b-file"/></svg></div>
+        <div>
+          <h3>RDCO forms for rebated fuels</h3>
+          <p>As a supplier of partially &amp; fully rebated fuels, Fuelogic is approved by HMRC as a registered dealer in controlled oils (RDCO). Find the forms for gas oil and kerosene here.</p>
+        </div>
+        <div class="bf-rdco-actions">
+          <a class="bf-btn ghost" href="#">Gas Oil RDCO form</a>
+          <a class="bf-btn ghost" href="#">Kerosene RDCO form</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call to action — positions copied from the Wix section (same 1920px stage as the hero) -->
+  <section class="cta-band" id="cta-band">
+    <div class="cstage">
+      <p class="cta-over">READY TO TAKE CONTROL OF YOUR FUEL COSTS?</p>
+      <h2 class="cta-title">Get your free fuel bill analysis.</h2>
+      <p class="cta-text">Send us your existing fuel bills and we'll analyse your fuel spend, identify opportunities and provide clear recommendations - with no obligation.</p>
+      <a class="btn-white" href="fuel-bill-analysis-form.html"><span>Request Your Free Analysis</span><svg viewBox="0 0 60 60" aria-hidden="true"><use href="#i-chevron"/></svg></a>
+      <p class="cta-note">No obligation. Just real savings.</p>
+      <a class="pin" href="homepage-new-design.html" tabindex="-1" aria-hidden="true"><img src="assets/images/new-design/pin-outline-crop.png" alt=""></a>
+    </div>
+  </section>
+</main>
+
+<!-- Footer (redesigned). Keeps every part of the Wix footer: legal links, social links,
+     emergency fuel line, company registration number, copyright and the HMRC statement. -->
+<footer class="site-footer">
+  <div class="ft-main">
+    <div class="ft-inner ft-grid">
+      <div class="ft-brand">
+        <a href="homepage-new-design.html" class="ft-logo"><img src="assets/images/logo-white.png" alt="Fuelogic — Fuel cost management"></a>
+        <p>We analyse your fuel spend, identify opportunities to save and manage the right fuel solution for your business.</p>
+        <div class="ft-social" aria-label="Connect with us">
+          <a href="https://www.instagram.com/fuelogic__/" target="_blank" rel="noopener" aria-label="Fuelogic on Instagram"><svg aria-hidden="true"><use href="#f-ig"/></svg></a>
+          <a href="https://www.linkedin.com/company/5067185/" target="_blank" rel="noopener" aria-label="Fuelogic on LinkedIn"><svg aria-hidden="true"><use href="#f-in"/></svg></a>
+        </div>
+      </div>
+
+      <nav class="ft-col" aria-label="Services">
+        <h3>Services</h3>
+        <ul>
+          <li><a href="fuel-bill-analysis.html">Fuel Bill Analysis</a></li>
+          <li><a href="fuel-cards.html">Fuel Cards</a></li>
+          <li><a href="bulk-fuels.html">Bulk Fuels</a></li>
+          <li><a href="greener-fuels.html">Greener Fuels</a></li>
+          <li><a href="ev-solutions.html">EV Solutions</a></li>
+          <li><a href="carbon-offsetting.html">Carbon Offsetting</a></li>
+        </ul>
+      </nav>
+
+      <nav class="ft-col" aria-label="Company">
+        <h3>Company</h3>
+        <ul>
+          <li><a href="about-us.html">About us</a></li>
+          <li><a href="#">Meet the team</a></li>
+          <li><a href="how-we-help.html">How we help</a></li>
+          <li><a href="careers.html">Careers</a></li>
+          <li><a href="apply.html">Apply</a></li>
+          <li><a href="contact-us.html">Contact us</a></li>
+        </ul>
+      </nav>
+
+      <div class="ft-col ft-contact">
+        <h3>Get in touch</h3>
+        <a class="ft-emergency" href="tel:01376317018">
+          <span class="ft-emergency-label"><span class="pulse" aria-hidden="true"></span>Emergency fuel line</span>
+          <strong>01376 317018</strong>
+        </a>
+        <ul>
+          <li><a href="tel:01376574410"><svg aria-hidden="true"><use href="#h-phone"/></svg>Sales 01376 574 410</a></li>
+          <li><a href="https://wa.me/message/KSLTSXOVA354H1" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#h-whatsapp"/></svg>Chat on WhatsApp</a></li>
+          <li><a href="site-locator.html"><svg aria-hidden="true"><use href="#h-pin"/></svg>Site Locator</a></li>
+          <li><a href="#"><svg aria-hidden="true"><use href="#h-user"/></svg>Mylogic login</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ft-inner">
+      <div class="ft-hmrc">
+        <span class="ft-hmrc-icon" aria-hidden="true"><svg><use href="#f-shield"/></svg></span>
+        <p><strong>HMRC approved.</strong> As a supplier of partially &amp; fully rebated fuels, Fuelogic is approved by HMRC as a registered dealer in controlled oils.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="ft-bottom">
+    <div class="ft-inner ft-bottom-row">
+      <p>&copy; <span id="ft-year">2024</span> Fuelogic. All rights reserved. <span class="sep" aria-hidden="true">·</span> <span class="ft-reg">Company Reg No. 06809389</span></p>
+      <nav class="ft-legal" aria-label="Legal information">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Slavery Statement</a>
+      </nav>
+      <a class="ft-top" href="#header" aria-label="Back to top"><svg aria-hidden="true"><use href="#f-up"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Header: mobile menu, dropdown toggles (click/tap/keyboard), Escape to close, shadow once scrolled
+  const header = document.getElementById('header');
+  const menuBtn = header.querySelector('.menu-btn');
+  const subItems = [...header.querySelectorAll('.has-sub')];
+  const closeSubs = except => subItems.forEach(li => { if (li !== except) { li.classList.remove('open'); li.querySelector('.sub-toggle').setAttribute('aria-expanded', 'false'); } });
+  const setMenu = open => {
+    header.classList.toggle('open', open);
+    document.body.classList.toggle('menu-open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    if (!open) closeSubs();
+  };
+  menuBtn.addEventListener('click', () => setMenu(!header.classList.contains('open')));
+  subItems.forEach(li => li.querySelector('.sub-toggle').addEventListener('click', e => {
+    e.stopPropagation();
+    const open = !li.classList.contains('open');
+    if (!header.classList.contains('open')) closeSubs(li);
+    li.classList.toggle('open', open);
+    e.currentTarget.setAttribute('aria-expanded', String(open));
+  }));
+  document.addEventListener('click', e => { if (!header.contains(e.target)) closeSubs(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeSubs(); setMenu(false); } });
+  window.matchMedia('(min-width: 1101px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
+  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 4);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  // Green CTA band: same 1920px stage as the homepage, scaled down below 1800px
+  const ctaBand = document.getElementById('cta-band');
+  let lastW = 0;
+  const fitStages = () => {
+    const w = document.documentElement.clientWidth || window.innerWidth;
+    if (w <= 0 || w === lastW) return;
+    lastW = w;
+    ctaBand.style.setProperty('--s', Math.min(1, w / 1800).toFixed(4));
+  };
+  fitStages();
+  window.addEventListener('resize', fitStages);
+  if ('ResizeObserver' in window) new ResizeObserver(fitStages).observe(document.documentElement);
+  // Sections float in as they scroll into view
+  const reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { threshold: 0.15 });
+    reveals.forEach(el => io.observe(el));
+  } else { reveals.forEach(el => el.classList.add('in')); }
+  // Footer: keep the copyright year current
+  document.getElementById('ft-year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

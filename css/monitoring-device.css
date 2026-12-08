@@ -1,0 +1,282 @@
+/* Fuelogic — Monitoring Device page (ilogic radar level monitor).
+   Loaded after css/homepage-new-design.css (colours, fonts, header, footer, buttons, green CTA band)
+   and css/about-us.css (shared inner-page parts: page hero, section titles, body copy, reveal).
+   Same type scale as the homepage: kicker 30px / H1 50px / section H2 44px (Poppins 600), body 17–24px (Nunito Sans).
+   Layout follows the Tank Solutions page (css/tank-solutions.css). Images: assets/images/monitoring/ (from the live
+   Wix page) plus the ilogic sensor cut-out from assets/images/tank-solutions/. */
+
+.md-facts, .md-chips, .md-points, .md-steps { margin: 0; padding: 0; list-style: none; }
+
+/* ---------- Hero: copy left, slanted data-chart photo right with the ilogic sensor reading the tank ---------- */
+.md-hero { min-height: 600px; }
+.md-hero .wrap { padding-bottom: 80px; }
+.md-hero .wrap > * { max-width: 600px; }
+.md-hero h1 { max-width: 640px; }
+.md-hero .ph-band { z-index: 1; }
+.md-hero .ph-band.solid { right: 34%; }   /* in the gap between the headline and the photo */
+.md-hero .ph-band.light { right: 31%; }
+
+.md-facts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.md-facts li {
+  display: inline-flex; align-items: center; gap: 9px; padding: 9px 16px;
+  border: 1px solid rgba(255, 255, 255, .26); border-radius: 999px; background: rgba(255, 255, 255, .07);
+  font-weight: 700; font-size: 15px; color: #fff;
+}
+.md-facts svg { width: 17px; height: 17px; color: #12d699; }
+
+.md-hero .wrap > .md-hero-actions { max-width: 720px; }
+.md-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 34px; }
+.md-hero-actions .btn-glow { width: auto; margin: 0; padding: 0 34px; }
+.md-ghost {
+  display: inline-flex; align-items: center; gap: 10px; height: 50px; padding: 0 26px;
+  border: 1.5px solid rgba(255, 255, 255, .45); border-radius: 20px;
+  color: #fff; font-weight: 700; font-size: 17px; transition: background-color .2s, border-color .2s;
+}
+.md-ghost svg { width: 19px; height: 19px; color: #12d699; }
+.md-ghost:hover, .md-ghost:focus-visible { background: rgba(255, 255, 255, .1); border-color: #fff; }
+
+.md-visual { position: absolute; top: 0; right: 0; bottom: 0; width: 50%; z-index: 0; pointer-events: none; }
+.md-photo { position: absolute; inset: 0; clip-path: polygon(20% 0, 100% 0, 100% 100%, 0 100%); }
+.md-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 55%; }
+.md-photo::after {   /* navy wash: blends the chart photo into the banner */
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(3, 47, 110, .8) 0%, rgba(3, 47, 110, .3) 45%, rgba(3, 47, 110, .1) 100%);
+}
+/* The sensor floats over the photo and sends radar pulses down into the tank below it */
+.md-device { position: absolute; left: 56%; top: 46%; width: 300px; translate: -50% -50%; }
+.md-sensor { position: relative; z-index: 1; display: block; width: 100%; height: auto; filter: drop-shadow(0 26px 34px rgba(0, 10, 36, .6)); }
+.md-device::before {   /* soft green glow behind the sensor */
+  content: ""; position: absolute; left: 50%; top: 45%; width: 120%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%;
+  background: radial-gradient(circle, rgba(18, 214, 153, .32), rgba(18, 214, 153, 0) 62%);
+}
+.md-waves { position: absolute; left: 50%; bottom: 80%; width: 78%; translate: -50% 0; scale: 1 -1; overflow: visible; }   /* radar signal rises from the top of the sensor (flipped arcs, so the waves travel upward) */
+.md-waves path { fill: none; stroke: #12d699; stroke-width: 3; stroke-linecap: round; opacity: .55; filter: drop-shadow(0 0 4px rgba(18, 214, 153, .8)); }
+/* Live reading card */
+.md-reading {
+  position: absolute; right: 9%; bottom: 13%; display: grid; gap: 8px; min-width: 230px; padding: 18px 22px 18px; border-radius: 20px; color: #fff;
+  background: radial-gradient(circle at 30% 20%, rgba(255, 255, 255, .2), rgba(255, 255, 255, .06) 70%);
+  border: 1px solid rgba(255, 255, 255, .28);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  box-shadow: 0 24px 60px rgba(0, 18, 52, .45), inset 0 1px 0 rgba(255, 255, 255, .25);
+}
+.md-read-label { display: inline-flex; align-items: center; gap: 9px; font-weight: 800; font-size: 12.5px; letter-spacing: .12em; text-transform: uppercase; color: #bfe9da; }
+.md-live-dot { position: relative; flex: none; width: 8px; height: 8px; border-radius: 50%; background: #12d699; }
+.md-live-dot::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 2px solid #12d699; opacity: 0; }
+.md-reading strong { font-weight: 700; font-size: 16px; }
+.md-reading strong b { display: block; font-family: var(--font-display); font-weight: 600; font-size: 40px; line-height: 1.05; }
+.md-read-bar { position: relative; overflow: hidden; display: block; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, .16); }
+.md-read-bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 64%; border-radius: inherit; background: linear-gradient(90deg, #00b68a, #12d699); }
+.md-read-bar::after {   /* the 20% reorder mark */
+  content: ""; position: absolute; left: 20%; top: -2px; bottom: -2px; width: 2px; background: #ffd27a;
+}
+.md-read-note { display: inline-flex; align-items: center; gap: 7px; font-weight: 700; font-size: 13.5px; color: #ffd27a; }
+.md-read-note svg { width: 15px; height: 15px; }
+
+/* ---------- Meet ilogic ---------- */
+.md-intro { padding: 88px 0 84px; }
+.md-intro-grid {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 88px; align-items: center;
+  max-width: 1400px; margin-inline: auto;
+}
+.md-intro .eyebrow-blue, .md-split .eyebrow-blue, .md-how-head .eyebrow-blue { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; font-size: 22px; letter-spacing: .1em; }
+.md-intro .eyebrow-blue::before, .md-split .eyebrow-blue::before, .md-how-head .eyebrow-blue::before { content: ""; flex: none; width: 44px; height: 4px; border-radius: 2px; background: #12d699; }
+.md-intro .sec-title { font-size: 46px; line-height: 1.12; }
+.md-intro .sec-title span, .md-split .sec-title span, .md-how-head .sec-title span { display: block; }
+.md-intro .sec-title, .md-split .sec-title, .md-how-head .sec-title,
+.md-intro .sec-title span, .md-split .sec-title span, .md-how-head .sec-title span { text-wrap: balance; }
+.md-logo-card { display: inline-block; margin-top: 30px; padding: 18px 26px; border: 1px solid #e5eaf2; border-radius: 16px; background: #fff; box-shadow: 0 8px 22px rgba(8, 39, 95, .06); }
+.md-logo-card img { display: block; width: 250px; height: auto; }
+.md-intro .body-copy { max-width: 720px; padding: 6px 0 6px 40px; border-left: 3px solid #12d699; }
+.md-intro .body-copy p { font-size: 20px; line-height: 1.7; }
+.md-intro .body-copy p + p { margin-top: 14px; }
+.md-chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 0 43px; }
+.md-chips li {
+  display: inline-flex; align-items: center; gap: 9px; padding: 9px 16px;
+  border: 1px solid #dfe6f1; border-radius: 999px; background: #f5f8fc;
+  font-weight: 800; font-size: 15px; color: var(--navy);
+}
+.md-chips svg { width: 18px; height: 18px; color: var(--green); }
+
+/* ---------- What it does + monitor your fuel: copy and art side by side ---------- */
+.md-does { padding: 96px 0; background: #f5f8fc; }
+.md-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 80px; align-items: center; max-width: 1400px; margin-inline: auto; }
+.md-split.flip { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+.md-split .sec-title { font-size: 44px; line-height: 1.12; }
+.md-split .body-copy { margin-top: 22px; }
+.md-split .body-copy p { font-size: 19px; line-height: 1.7; }
+.md-points { display: grid; gap: 12px; margin-top: 28px; }
+.md-points li { display: flex; align-items: flex-start; gap: 16px; padding: 18px 20px; border: 1px solid #e3e9f3; border-radius: 18px; background: #fff; font-size: 16.5px; line-height: 1.55; color: #4a5672; transition: border-color .25s, box-shadow .25s; }
+.md-points li:hover { border-color: transparent; box-shadow: 0 14px 32px rgba(8, 39, 95, .1); }
+.md-points b { display: block; margin-bottom: 2px; font-family: var(--font-display); font-weight: 600; font-size: 18.5px; color: var(--navy); }
+.md-points .ico { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 13px; background: linear-gradient(135deg, rgba(13, 85, 165, .1), rgba(18, 214, 153, .18)); color: var(--green); }
+.md-points .ico svg { width: 22px; height: 22px; }
+
+/* the live page's tilted dashboard, on a soft panel with two alert cards */
+.md-dash { position: relative; margin: 0; padding: 40px 30px; border-radius: 30px; background: radial-gradient(circle at 60% 40%, #fff 0%, #eef3fb 55%, #e4ecf8 100%); }
+.md-dash img { display: block; width: 100%; max-width: 560px; height: auto; margin-inline: auto; filter: drop-shadow(0 30px 40px rgba(8, 39, 95, .14)); }
+.md-alert {
+  position: absolute; display: flex; align-items: center; gap: 13px; padding: 12px 18px 12px 12px; border-radius: 16px;
+  background: #fff; box-shadow: 0 16px 36px rgba(8, 39, 95, .18); white-space: nowrap;
+}
+.md-alert .ico { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; color: #fff; }
+.md-alert .ico svg { width: 21px; height: 21px; }
+.md-alert b { display: block; font-family: var(--font-display); font-weight: 600; font-size: 16px; line-height: 1.2; color: var(--navy); }
+.md-alert span:last-child { font-weight: 700; font-size: 13.5px; color: #4a5672; }
+.md-alert.a-theft { left: -18px; top: 18%; }
+.md-alert.a-theft .ico { background: linear-gradient(135deg, #f0a92e, #ffc85a); }
+.md-alert.a-order { right: -18px; bottom: 14%; }
+.md-alert.a-order .ico { background: linear-gradient(135deg, #00b68a, #12d699); }
+
+/* ---------- How it works: three steps joined by a line that fills as you scroll (js/motion.js stepper) ---------- */
+.md-how { padding: 100px 0 96px; }
+.md-how-head { max-width: 1400px; margin-inline: auto; }
+.md-how-head .sec-title { font-size: 44px; line-height: 1.12; }
+.md-steps { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; max-width: 1400px; margin: 56px auto 0; }
+.md-step { position: relative; padding: 34px 30px 32px; border: 1px solid #e5eaf2; border-radius: 22px; background: #fff; transition: transform .25s, box-shadow .25s, border-color .25s; }
+.md-step:hover { transform: translateY(-4px); border-color: transparent; box-shadow: 0 18px 40px rgba(8, 39, 95, .12); }
+.md-step-ico { position: relative; z-index: 1; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: linear-gradient(135deg, #0d55a5, #00b68a); color: #fff; box-shadow: 0 0 0 8px #fff, 0 10px 24px rgba(13, 85, 165, .25); }
+.md-step-ico svg { width: 30px; height: 30px; }
+.md-step-num { display: block; margin-top: 24px; font-weight: 800; font-size: 13.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--green); }
+.md-step h3 { margin-top: 4px; font-family: var(--font-display); font-weight: 600; font-size: 24px; color: var(--navy); }
+.md-step p { margin-top: 8px; font-size: 16.5px; line-height: 1.6; color: #4a5672; }
+
+/* ---------- Key features: navy band with the live page's four feature icons ---------- */
+.md-features {
+  position: relative; overflow: hidden; isolation: isolate; padding: 96px 0 100px; color: #fff;
+  background: linear-gradient(110deg, #01224d 0%, #033e82 55%, #0652a8 100%);
+}
+.md-features::before {   /* the homepage's diagonal light band */
+  content: ""; position: absolute; z-index: -1; right: 24%; top: -30%; width: 140px; height: 160%; rotate: 12deg; background: rgba(77, 149, 216, .16);
+}
+.md-features::after {   /* faint radar rings in the corner */
+  content: ""; position: absolute; z-index: -1; left: -160px; bottom: -220px; width: 560px; aspect-ratio: 1; border-radius: 50%;
+  background: repeating-radial-gradient(circle, rgba(18, 214, 153, .14) 0 2px, transparent 2px 46px);
+}
+.md-features-head { max-width: 1400px; margin-inline: auto; text-align: center; }
+.md-kicker { display: inline-flex; align-items: center; gap: 9px; padding: 7px 14px; border-radius: 999px; background: rgba(18, 214, 153, .16); font-weight: 800; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: #12d699; }
+.md-kicker svg { width: 17px; height: 17px; }
+.md-features h2 { margin-top: 16px; font-family: var(--font-display); font-weight: 600; font-size: 44px; line-height: 1.12; }
+.md-feature-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; max-width: 1400px; margin: 52px auto 0; }
+.md-feature {
+  padding: 34px 28px 32px; border: 1px solid rgba(255, 255, 255, .18); border-radius: 22px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, .11), rgba(255, 255, 255, .04));
+  transition: transform .25s, border-color .25s, background-color .25s;
+}
+.md-feature:hover { transform: translateY(-4px); border-color: rgba(18, 214, 153, .6); }
+.md-feature-ico { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 20px; background: rgba(18, 214, 153, .16); }
+.md-feature-ico img { width: 42px; height: 42px; object-fit: contain; }
+.md-stat { margin-top: 24px; font-family: var(--font-display); font-weight: 600; font-size: 30px; line-height: 1.1; color: #12d699; }
+.md-feature h3 { margin-top: 6px; font-weight: 800; font-size: 15px; letter-spacing: .12em; text-transform: uppercase; color: #fff; }
+.md-feature p:last-child { margin-top: 10px; font-size: 16.5px; line-height: 1.6; color: #d6e2f5; }
+
+/* ---------- Monitor your fuel: the portal on every device + brochure ---------- */
+.md-portal { padding: 104px 0 100px; }
+.md-portal-art { position: relative; margin: 0; padding: 28px; border-radius: 30px; background: radial-gradient(circle at 50% 45%, #fff 0%, #f1f5fb 60%, #e7eef9 100%); }
+.md-portal-art img { display: block; width: 100%; height: auto; border-radius: 14px; mix-blend-mode: multiply; }
+.md-answer { margin-top: 20px; font-family: var(--font-display); font-weight: 600; font-size: 24px; line-height: 1.35; color: var(--blue); text-wrap: balance; }
+.md-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.md-btn { display: inline-flex; align-items: center; gap: 10px; height: 54px; padding: 0 26px; border-radius: 16px; font-weight: 800; font-size: 16.5px; transition: background-color .2s, color .2s, border-color .2s, transform .2s, box-shadow .2s; }
+.md-btn svg { width: 19px; height: 19px; }
+.md-btn.solid { background: var(--green); color: #fff; box-shadow: 0 8px 20px rgba(0, 182, 138, .3); }
+.md-btn.solid:hover, .md-btn.solid:focus-visible { background: #009e78; transform: translateY(-2px); }
+.md-btn.ghost { border: 1.5px solid #cfd9e8; color: var(--navy); }
+.md-btn.ghost:hover, .md-btn.ghost:focus-visible { border-color: var(--green); color: var(--green); transform: translateY(-2px); }
+.md-related { display: inline-flex; align-items: center; gap: 9px; margin-top: 26px; font-weight: 700; font-size: 16px; color: #4a5672; }
+.md-related svg { width: 18px; height: 18px; color: var(--green); }
+.md-related b { color: var(--navy); }
+.md-related .arr { width: 16px; height: 16px; transition: translate .2s; }
+.md-related:hover b, .md-related:focus-visible b { color: var(--green); }
+.md-related:hover .arr, .md-related:focus-visible .arr { translate: 4px 0; }
+
+/* ---------- Motion (everything moving sits under prefers-reduced-motion: no-preference) ---------- */
+.md-hero .ph-kicker::before, .md-intro .eyebrow-blue::before, .md-split .eyebrow-blue::before, .md-how-head .eyebrow-blue::before {
+  background: linear-gradient(90deg, #12d699 0 35%, #b6fbe4 50%, #12d699 65% 100%); background-size: 300% 100%; background-position: 100% 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .md-sensor { animation: md-hover 5s ease-in-out infinite; }
+  .md-waves path { animation: md-wave 2.4s ease-out infinite; }
+  .md-waves path:nth-child(2) { animation-delay: .3s; }
+  .md-waves path:nth-child(3) { animation-delay: .6s; }
+  .md-device::before { animation: md-breathe 3.4s ease-in-out infinite; }
+  .md-live-dot::after { animation: md-ring 1.8s ease-out infinite; }
+  .md-read-bar i { animation: md-level 9s ease-in-out infinite; }
+  .md-hero .ph-kicker::before, .md-intro .eyebrow-blue::before, .md-split .eyebrow-blue::before, .md-how-head .eyebrow-blue::before { animation: md-sweep 3.2s linear infinite; }
+  .md-alert.a-theft { animation: md-float 6s ease-in-out infinite; }
+  .md-alert.a-order { animation: md-float 6s ease-in-out -3s infinite; }
+  .md-alert .ico { animation: md-ring-shadow 2.2s ease-out infinite; }
+  .md-feature:hover .md-feature-ico, .md-step:hover .md-step-ico { animation: md-ring-shadow 1.2s ease-out infinite; }
+}
+@keyframes md-hover { 0%, 100% { translate: 0 -6px; } 50% { translate: 0 6px; } }
+@keyframes md-wave { 0% { opacity: 0; translate: 0 -10px; } 30% { opacity: .9; } 100% { opacity: 0; translate: 0 14px; } }
+@keyframes md-breathe { 0%, 100% { opacity: .7; scale: .95; } 50% { opacity: 1; scale: 1.05; } }
+@keyframes md-ring { from { opacity: .8; transform: scale(.6); } to { opacity: 0; transform: scale(1.6); } }
+/* the level falls gently as fuel is used, then is topped back up */
+@keyframes md-level { 0%, 8% { width: 64%; } 55%, 62% { width: 38%; } 80%, 100% { width: 64%; } }
+@keyframes md-sweep { from { background-position: 100% 0; } to { background-position: -50% 0; } }
+@keyframes md-float { 0%, 100% { translate: 0 -5px; } 50% { translate: 0 5px; } }
+@keyframes md-ring-shadow { 0% { box-shadow: 0 0 0 0 rgba(18, 214, 153, .5); } 100% { box-shadow: 0 0 0 9px rgba(18, 214, 153, 0); } }
+@media (prefers-reduced-motion: reduce) {
+  .md-step, .md-feature, .md-btn, .md-points li { transition: none; }
+  .md-step:hover, .md-feature:hover, .md-btn:hover { transform: none; }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1400px) {
+  .md-visual { width: 48%; }
+  .md-device { width: 250px; left: 58%; }
+  .md-reading { right: 6%; bottom: 10%; min-width: 210px; padding: 16px 18px; }
+  .md-reading strong b { font-size: 34px; }
+  .md-feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .md-alert.a-theft { left: 8px; }
+  .md-alert.a-order { right: 8px; }
+}
+@media (max-width: 1100px) {
+  .md-hero { min-height: 0; }
+  .md-hero .wrap { padding-bottom: 40px; }
+  .md-hero .ph-band { display: none; }
+  .md-visual { position: relative; width: 100%; height: 360px; }
+  .md-photo { clip-path: polygon(0 14%, 100% 0, 100% 100%, 0 100%); }
+  .md-photo::after { background: linear-gradient(180deg, rgba(3, 47, 110, .55) 0%, rgba(3, 47, 110, .2) 45%); }
+  .md-device { left: 32%; top: 50%; width: 220px; }
+  .md-reading { right: 7%; bottom: auto; top: 50%; translate: 0 -40%; }
+  .md-intro-grid, .md-split, .md-split.flip { grid-template-columns: 1fr; gap: 48px; }
+  .md-split.flip .md-portal-art { order: 1; }
+  .md-intro .body-copy { padding-left: 28px; }
+  .md-chips { margin-left: 31px; }
+  .md-steps { grid-template-columns: 1fr; max-width: 640px; gap: 20px; }
+  .md-step { display: grid; grid-template-columns: 64px 1fr; column-gap: 22px; align-items: start; }
+  .md-step-ico { grid-row: 1 / span 3; }
+  .md-step-num { margin-top: 2px; }
+}
+@media (max-width: 640px) {
+  .md-hero .wrap > * { max-width: none; }
+  .md-hero-actions > * { width: 100%; justify-content: center; }
+  .md-visual { height: 300px; }
+  .md-device { left: 30%; width: 160px; }
+  .md-reading { right: 5%; min-width: 0; width: 52%; padding: 14px 16px; gap: 6px; border-radius: 16px; }
+  .md-reading strong { font-size: 14px; }
+  .md-reading strong b { font-size: 28px; }
+  .md-read-label { font-size: 10.5px; }
+  .md-read-note { font-size: 12px; }
+  .md-intro, .md-does, .md-how, .md-portal { padding: 64px 0; }
+  .md-features { padding: 64px 0 68px; }
+  .md-intro .sec-title, .md-split .sec-title, .md-how-head .sec-title, .md-features h2 { font-size: 32px; }
+  .md-intro .body-copy { padding-left: 22px; }
+  .md-intro .body-copy p, .md-split .body-copy p { font-size: 17px; }
+  .md-chips { margin-left: 0; }
+  .md-logo-card img { width: 200px; }
+  .md-dash { padding: 28px 16px 64px; }
+  .md-alert { padding: 9px 14px 9px 9px; }
+  .md-alert .ico { width: 34px; height: 34px; }
+  .md-alert b { font-size: 14.5px; }
+  .md-alert.a-theft { left: 10px; top: 10px; }
+  .md-alert.a-order { right: 10px; bottom: 12px; }
+  .md-steps { margin-top: 40px; }
+  .md-step { grid-template-columns: 1fr; padding: 26px 22px; }
+  .md-step-ico { grid-row: auto; width: 56px; height: 56px; }
+  .md-step-num { margin-top: 18px; }
+  .md-feature-grid { grid-template-columns: 1fr; margin-top: 40px; }
+  .md-answer { font-size: 20px; }
+  .md-actions > * { flex: 1 1 100%; justify-content: center; }
+  .md-related { font-size: 15px; }
+}

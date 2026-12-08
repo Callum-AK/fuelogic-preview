@@ -1,0 +1,19 @@
+/* Fuelogic — Esso Card Connect page.
+   Uses the single-card layout from css/uk-fuels.css (which builds on css/shell-card.css).
+   Only the differences for this card are here: three site brands, and no "Further information" block. */
+
+/* Panel: card + key facts across the top, then description and features on the left, brands on the right */
+.es-panel { grid-template-areas: "head head" "desc brands" "feat brands"; }
+
+/* Three brand tiles (Esso, Shell, BP) sit in one even row, a little larger than the UK Fuels grid */
+.es-brands .sc-brands { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.es-brands .sc-brands li { height: 96px; }
+.es-brands .sc-brands img { max-height: 52px; }
+
+@media (max-width: 1100px) {
+  .es-panel { grid-template-areas: "head" "desc" "brands" "feat"; }
+}
+@media (max-width: 640px) {
+  .es-brands .sc-brands li { height: 72px; }
+  .es-brands .sc-brands img { max-height: 40px; }
+}

@@ -1,0 +1,67 @@
+/* Fuelogic — HVO page.
+   Loads after css/about-us.css (page hero, titles, reveal), css/bulk-fuels.css (banner layout, slideshow,
+   buttons, key-points strip) and css/greener-fuels.css (green theme variables, product cards, advantages and
+   Greenlogic panels, option cards). Only the HVO-specific pieces are here. */
+
+/* ---------- Why HVO + at-a-glance card ---------- */
+.hv-why { padding: 64px 0; }
+.hv-why-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: 64px; align-items: center; max-width: 1500px; margin: 0 auto; }
+.hv-why .eyebrow-blue { color: var(--gf-ink); }
+.hv-why .sec-title { margin: 8px 0 18px; }
+.hv-glance { padding: 26px 28px; border: 1px solid #cdeee2; border-radius: 22px; background: linear-gradient(160deg, #ffffff 0%, #eaf8f1 100%); box-shadow: 0 16px 40px rgba(6, 95, 67, .1); }
+.hv-glance h3 { font-family: var(--font-display); font-weight: 600; font-size: 22px; color: var(--navy); }
+.hv-glance ul { display: grid; gap: 14px; margin: 18px 0 0; padding: 0; list-style: none; }
+.hv-glance li { display: flex; align-items: flex-start; gap: 12px; font-size: 16px; line-height: 1.5; color: #33405e; }
+.hv-glance li strong { color: var(--navy); }
+.hv-glance li svg { flex-shrink: 0; width: 24px; height: 24px; margin-top: 1px; padding: 4px; border-radius: 50%; background: #d8f3e7; color: var(--gf-ink); }
+.hv-glance-stat { display: flex; align-items: baseline; gap: 12px; margin-top: 22px; padding: 16px 18px; border-radius: 14px; background: linear-gradient(110deg, var(--gf-deep) 0%, var(--gf-bright) 100%); color: #dff3ea; font-weight: 700; font-size: 16px; }
+.hv-glance-stat strong { font-family: var(--font-display); font-weight: 600; font-size: 30px; line-height: 1; color: var(--gf-mint); }
+
+/* ---------- Drop-in band: leaf photo with a glass card ---------- */
+.hv-dropin { position: relative; overflow: hidden; overflow: clip; padding: 56px 0; background: var(--gf-deep); }
+.hv-dropin-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 20% 50%; }
+.hv-dropin::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(3, 58, 43, .1) 0%, rgba(3, 58, 43, .55) 55%, rgba(3, 58, 43, .75) 100%); }
+.hv-dropin .wrap { position: relative; z-index: 1; display: flex; justify-content: flex-end; }
+.hv-dropin-card {
+  display: flex; gap: 20px; align-items: flex-start; max-width: 640px; padding: 28px 30px; border-radius: 22px;
+  background: rgba(3, 40, 29, .55); border: 1px solid rgba(255, 255, 255, .22); color: #fff;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 24px 50px rgba(0, 20, 12, .3);
+}
+.hv-dropin-ico { display: grid; place-items: center; flex-shrink: 0; width: 56px; height: 56px; border-radius: 16px; background: rgba(143, 240, 200, .16); color: var(--gf-mint); }
+.hv-dropin-ico svg { width: 28px; height: 28px; }
+.hv-dropin-kicker { font: 800 13px/1 var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--gf-mint); }
+.hv-dropin h2 { margin-top: 10px; font-family: var(--font-display); font-weight: 600; font-size: 30px; line-height: 1.15; }
+.hv-dropin-card p:last-child { margin-top: 10px; font-size: 17px; line-height: 1.55; color: #e1f3ea; }
+
+/* ---------- Products, advantages, Greenlogic ---------- */
+.hv-products { padding: 64px 0; background: var(--gf-soft); }
+.hv-products .gf-greenlogic { background: #fff; }
+.hv-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* ---------- More greener options ---------- */
+.hv-more { padding: 56px 0 64px; }
+.hv-more-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 1200px; }
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 1280px) {
+  .hv-why-grid { max-width: 960px; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 40px; }
+  .hv-more-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 1100px) {
+  .hv-why-grid { grid-template-columns: 1fr; gap: 28px; }
+  .hv-glance { max-width: 620px; }
+  .hv-more-grid { grid-template-columns: 1fr 1fr; }
+  .hv-dropin .wrap { justify-content: center; }
+}
+@media (max-width: 640px) {
+  .hv-hero .ph-kicker { font-size: 12px; letter-spacing: .1em; }
+  .hv-why, .hv-products { padding: 48px 0; }
+  .hv-dropin { padding: 40px 0; }
+  .hv-dropin-card { flex-direction: column; gap: 14px; padding: 22px; }
+  .hv-dropin h2 { font-size: 24px; }
+  .hv-glance { padding: 22px; }
+  .hv-glance-stat { flex-direction: column; gap: 6px; }
+  .hv-actions .bf-btn { flex: 1 1 100%; }
+  .hv-more { padding: 44px 0 48px; }
+  .hv-more-grid { grid-template-columns: 1fr; }
+}

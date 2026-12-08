@@ -1,0 +1,74 @@
+/* Fuelogic — AdBlue page.
+   Loads after css/homepage-new-design.css (header, footer, CTA band), css/about-us.css (page hero, section titles),
+   css/bulk-fuels.css (hero copy, key-points strip, .bf-btn, .bf-help panel), css/diesel.css (photo hero, fuel tabs,
+   text + photo splits, photo band with white cards) and css/kerosene.css ("at a glance" card, property cards,
+   numbered steps, chip row). Only the AdBlue pieces are here. */
+
+/* ---------- Hero: the blue AdBlue filler cap + a soft blue glow ---------- */
+.ab-hero .dz-hero-bg img { object-position: 30% 55%; }
+.ab-glow { position: absolute; z-index: 1; left: 46%; top: 16%; width: 460px; height: 460px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(40, 140, 255, .38) 0%, rgba(40, 140, 255, 0) 65%); mix-blend-mode: screen; opacity: .55; }
+.ab-glance .ks-glance-list dd strong { font-size: 23px; }
+
+/* ---------- About: the sizes AdBlue comes in ---------- */
+.ab-sizes { margin-top: 64px; }
+
+/* ---------- How AdBlue works: urea / water mix bar + four steps ---------- */
+.ab-mix { max-width: 780px; margin: 36px auto 0; }
+.ab-mix-bar { display: flex; height: 58px; overflow: hidden; border-radius: 999px; background: #fff; border: 1px solid #dfe7f3; box-shadow: 0 12px 28px rgba(8, 39, 95, .08); }
+.ab-mix-bar > span { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0 16px; font-weight: 700; font-size: 15px; white-space: nowrap; }
+.ab-mix-bar b { font-family: var(--font-display); font-weight: 600; font-size: 20px; }
+.ab-urea { flex: 0 0 32.5%; background: linear-gradient(135deg, #12d699, #00a07a); color: #fff; }
+.ab-water { flex: 1; background: linear-gradient(135deg, #eaf1ff, #d9e6ff); color: var(--navy); }
+
+.ab-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 1300px; }
+.ab-steps:not(.m-stepped)::before { left: 12.5%; right: 12.5%; }
+.ab-made .ks-fractions li svg { width: 17px; height: 17px; color: #00936f; }
+
+/* ---------- What does AdBlue do? (moving-lorry photo band, two white cards) ---------- */
+.ab-do .dz-fame-bg { object-position: 0% 55%; }
+.ab-timeline { display: grid; gap: 0; margin: 20px 0 0; padding: 0; list-style: none; }
+.ab-timeline li { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: start; padding: 16px 0; border-top: 1px solid #e3e9f2; }
+.ab-year { display: grid; place-items: center; min-width: 74px; padding: 9px 12px; border-radius: 12px; background: var(--navy); color: #fff; font-family: var(--font-display); font-weight: 600; font-size: 18px; line-height: 1; box-shadow: 0 8px 18px rgba(8, 39, 95, .22); }
+.ab-timeline li:last-child .ab-year { background: linear-gradient(135deg, #12d699, #00a07a); box-shadow: 0 8px 18px rgba(0, 182, 138, .3); }
+.ab-timeline h3 { font-family: var(--font-display); font-weight: 600; font-size: 19px; line-height: 1.2; color: var(--navy); }
+.dz-fame-card .ab-timeline p { margin-top: 4px; font-size: 15.5px; line-height: 1.55; }
+.ab-do .dz-fame-card > p:not(.eyebrow-blue) + .dz-stats { margin-top: 22px; }
+
+/* ---------- Advantages: six cards + delivery panel ---------- */
+.ab-adv { padding: 76px 0; background: #fff; }
+.ab-adv-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 1300px; margin: 44px auto 0; }
+.ab-help { max-width: 1300px; margin-top: 48px; }
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 1280px) {
+  .ab-glow { display: none; }
+}
+@media (max-width: 1100px) {
+  .ab-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 36px; }
+  .ab-steps:not(.m-stepped)::before { display: none; }
+  .ab-adv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 760px; }
+  .ab-sizes { margin-top: 52px; }
+}
+@media (max-width: 640px) {
+  .ab-mix-bar { height: 52px; }
+  .ab-mix-bar > span { padding: 0 10px; font-size: 13px; gap: 5px; }
+  .ab-mix-bar b { font-size: 16px; }
+  .ab-steps { grid-template-columns: 1fr 1fr; gap: 28px 14px; }
+  .ab-timeline li { grid-template-columns: 1fr; gap: 10px; }
+  .ab-year { justify-self: start; }
+  .ab-adv { padding: 52px 0; }
+  .ab-adv-grid { grid-template-columns: 1fr; gap: 12px; margin-top: 30px; }
+  .ab-help { margin-top: 36px; }
+}
+
+/* ---------- Ambient motion ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .ab-hero .dz-hero-bg img { animation: abDrift 22s ease-in-out infinite alternate; }
+  @keyframes abDrift { from { transform: scale(1.04); } to { transform: scale(1.12) translate(-1.5%, -1%); } }
+  .ab-glow { animation: abGlow 5s ease-in-out infinite; }
+  @keyframes abGlow { 50% { opacity: .9; transform: scale(1.08); } }
+  .ab-glance { animation: dzCardIn .9s cubic-bezier(.2, .8, .2, 1) .15s both, dzFloat 6s ease-in-out 1.2s infinite; }
+  /* the conversion step glows, like NOx being cleaned in the catalyst */
+  .ab-steps > li.is-kero .ks-step-ico { animation: ksDrop 2.8s ease-in-out 1s infinite; }
+}

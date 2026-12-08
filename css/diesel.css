@@ -1,0 +1,245 @@
+/* Fuelogic — Diesel (DERV) page.
+   Loads after css/homepage-new-design.css (header, footer, CTA band), css/about-us.css (page hero, section
+   titles, reveal) and css/bulk-fuels.css (fuel-page hero copy, key-points strip, .bf-btn buttons, badges).
+   Only the Diesel-specific pieces are here. */
+
+/* ---------- Hero: full-width sunset lorry photo under the brand gradient ---------- */
+.dz-hero { min-height: 640px; }
+/* photo fills the right-hand side (so the lorry sits beside the copy) and fades into the brand gradient */
+.dz-hero-bg { position: absolute; top: 0; bottom: 0; right: 0; left: 30%; z-index: 0; overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 30%); mask-image: linear-gradient(90deg, transparent 0%, #000 30%); }
+.dz-hero-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+.dz-hero::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(0, 34, 76, .55) 0%, rgba(0, 34, 76, .35) 40%, rgba(4, 79, 163, .05) 70%, rgba(4, 79, 163, .25) 100%),
+    linear-gradient(0deg, rgba(0, 24, 60, .8) 0%, rgba(0, 24, 60, 0) 34%); }
+.dz-hero .ph-band.light { z-index: 1; opacity: .16; }
+.dz-hero .wrap { position: relative; z-index: 3; padding-top: 48px; }
+.dz-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 64px; align-items: center; }
+
+/* speed streaks drifting across the photo */
+.dz-streaks { position: absolute; inset: 0; z-index: 2; overflow: hidden; pointer-events: none; }
+.dz-streaks i { position: absolute; right: -320px; height: 2px; width: 260px; border-radius: 2px; opacity: 0;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .85) 70%, rgba(255, 233, 180, 1)); }
+.dz-streaks i:nth-child(1) { top: 30%; }
+.dz-streaks i:nth-child(2) { top: 46%; width: 180px; }
+.dz-streaks i:nth-child(3) { top: 58%; width: 320px; }
+.dz-streaks i:nth-child(4) { top: 66%; width: 140px; }
+.dz-streaks i:nth-child(5) { top: 38%; width: 220px; }
+.dz-streaks i:nth-child(6) { top: 74%; width: 280px; }
+
+/* fuel gauge card */
+.dz-gauge-card { position: relative; padding: 26px 26px 22px; border-radius: 26px; color: #fff; text-align: center;
+  background: linear-gradient(160deg, rgba(8, 39, 95, .72), rgba(0, 24, 60, .82));
+  border: 1px solid rgba(255, 255, 255, .26); box-shadow: 0 40px 80px rgba(0, 12, 40, .45);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); }
+.dz-gauge { display: block; width: 100%; max-width: 280px; margin: 0 auto; overflow: visible; }
+.dz-gauge .track { fill: none; stroke: rgba(255, 255, 255, .16); stroke-width: 16; stroke-linecap: round; }
+.dz-gauge .fill { fill: none; stroke: url(#dzGaugeFill); stroke-width: 16; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 4; filter: drop-shadow(0 0 8px rgba(18, 214, 153, .55)); }
+.dz-gauge .ticks path { stroke: rgba(255, 255, 255, .7); stroke-width: 2.5; stroke-linecap: round; }
+.dz-gauge text { fill: #fff; font: 800 15px var(--font-body); }
+.dz-gauge .needle { transform-origin: 120px 125px; transform: rotate(80deg); }
+.dz-gauge .needle path { stroke: #fff; stroke-width: 5; stroke-linecap: round; }
+.dz-gauge .needle circle { fill: #fff; stroke: #12d699; stroke-width: 4; }
+.dz-gauge-title { margin-top: 4px; font-family: var(--font-display); font-weight: 600; font-size: 28px; line-height: 1.15; }
+.dz-gauge-title span { display: block; color: #12d699; }
+.dz-gauge-facts { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; }
+.dz-gauge-facts li { display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border-radius: 999px; background: rgba(255, 255, 255, .12); font-weight: 700; font-size: 13.5px; }
+.dz-gauge-facts svg { width: 16px; height: 16px; color: #12d699; }
+.dz-gauge-line { display: flex; align-items: center; gap: 14px; margin-top: 18px; padding: 12px 16px 12px 12px; border-radius: 16px; background: #fff; color: var(--navy); text-align: left; box-shadow: 0 16px 34px rgba(0, 12, 40, .3); transition: transform .2s ease, box-shadow .2s ease; }
+.dz-gauge-line:hover { transform: translateY(-3px); box-shadow: 0 22px 44px rgba(0, 12, 40, .38); }
+.dz-gauge-line .ico { position: relative; display: grid; place-items: center; flex-shrink: 0; width: 46px; height: 46px; border-radius: 12px; background: #e9f9f4; color: #00936f; }
+.dz-gauge-line .ico svg { width: 24px; height: 24px; }
+.dz-gauge-line small { display: block; font: 800 12px/1 var(--font-body); letter-spacing: .1em; text-transform: uppercase; color: #00936f; }
+.dz-gauge-line strong { display: block; margin-top: 6px; font-family: var(--font-display); font-weight: 600; font-size: 22px; line-height: 1; }
+
+.dz-hero .bf-trust { position: relative; z-index: 3; }
+
+/* Road markings running along the bottom of the banner */
+.dz-road { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; height: 4px; opacity: .45; pointer-events: none;
+  background: repeating-linear-gradient(90deg, #fff 0 46px, transparent 46px 92px); }
+
+/* ---------- Fuel tabs under the hero (same set as the Wix page) ---------- */
+.dz-fuelnav { position: relative; z-index: 3; border-bottom: 1px solid #e3e9f2; background: #fff; }
+.dz-fuelnav .wrap { display: flex; align-items: center; gap: 6px; overflow-x: auto; padding: 12px 0; scrollbar-width: none; }
+.dz-fuelnav .wrap::-webkit-scrollbar { display: none; }
+.dz-fuelnav-label { flex-shrink: 0; margin-right: 10px; font: 800 12.5px/1 var(--font-body); letter-spacing: .12em; text-transform: uppercase; color: #8a96ad; }
+.dz-fuelnav a { flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 18px; border-radius: 999px; font-weight: 700; font-size: 15.5px; color: var(--navy); transition: background-color .2s, color .2s; }
+.dz-fuelnav a img { width: 15px; height: 15px; }
+.dz-fuelnav a:hover { background: #eef3fb; }
+.dz-fuelnav a[aria-current="page"] { background: var(--navy); color: #fff; }
+
+/* ---------- DERV spelled out ---------- */
+.dz-acronym { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; max-width: 1500px; margin: 0 auto 64px; padding: 0; list-style: none; }
+.dz-acronym li { position: relative; overflow: hidden; display: flex; align-items: center; gap: 18px; padding: 22px 24px; border-radius: 20px; color: #fff;
+  background: linear-gradient(135deg, #08275f 0%, #0b3f86 60%, #0d55a5 100%); box-shadow: 0 18px 40px rgba(8, 39, 95, .18); }
+.dz-acronym li::after { content: ""; position: absolute; right: -30px; bottom: -40px; width: 120px; height: 120px; border-radius: 50%; border: 14px solid rgba(18, 214, 153, .12); }
+.dz-acronym b { font-family: var(--font-display); font-weight: 600; font-size: 64px; line-height: .9; color: #12d699; }
+.dz-acronym span { font-family: var(--font-display); font-weight: 600; font-size: 22px; }
+
+/* ---------- Two-column text + photo sections ---------- */
+.dz-about, .dz-green { padding: 72px 0; }
+.dz-split { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 64px; align-items: center; max-width: 1500px; margin: 0 auto; }
+.dz-split.reverse { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); }
+/* Eyebrows: smaller label with a green rule (same idea as the hero kicker), instead of the 32px About-us size */
+.dz-copy .eyebrow-blue, .dz-fame-card .eyebrow-blue { display: flex; align-items: center; gap: 12px; font-size: 16px; line-height: 1.2; letter-spacing: .12em; }
+.dz-copy .eyebrow-blue::before, .dz-fame-card .eyebrow-blue::before { content: ""; flex-shrink: 0; width: 36px; height: 3px; border-radius: 2px; background: #12d699; }
+.dz-copy .sec-title { margin: 12px 0 20px; }
+.dz-copy .body-copy p { font-size: 17.5px; line-height: 1.65; color: #4a5672; }
+.dz-copy .body-copy p + p { margin-top: 14px; }
+.dz-copy .body-copy strong { color: var(--navy); }
+.dz-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.dz-photo { position: relative; margin: 0; }
+.dz-photo::before { content: ""; position: absolute; inset: 22px -22px -22px 22px; z-index: -1; border-radius: 26px; background: linear-gradient(135deg, #12d699, #1642fd); opacity: .9; }
+.dz-photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 24px; box-shadow: 0 30px 60px rgba(8, 39, 95, .16), 0 6px 16px rgba(8, 39, 95, .08); }
+.dz-split.reverse .dz-photo::before { inset: 22px 22px -22px -22px; background: linear-gradient(135deg, #00b68a, #9be7cf); }
+.dz-photo figcaption { position: absolute; left: -18px; bottom: 26px; display: flex; flex-direction: column; gap: 4px; padding: 14px 20px; border-radius: 16px; background: var(--navy); color: #fff; box-shadow: 0 18px 40px rgba(8, 39, 95, .3); }
+.dz-photo figcaption strong { font-family: var(--font-display); font-weight: 600; font-size: 19px; line-height: 1.1; }
+.dz-photo figcaption span { font-size: 14px; color: #b9c8ee; }
+.dz-about, .dz-green { position: relative; z-index: 0; overflow: hidden; overflow: clip; }
+
+/* ---------- Why buy from Fuelogic: dark brand panel with a drifting pin ---------- */
+.dz-why { position: relative; overflow: hidden; overflow: clip; padding: 84px 0; color: #fff; background: linear-gradient(120deg, #00224c 0%, #043a86 60%, #0453ab 100%); }
+.dz-why .ph-pin { width: 460px; right: -80px; opacity: .14; }
+.dz-why .wrap { position: relative; z-index: 2; }
+.dz-why-kicker { text-align: center; font: 800 15px/1 var(--font-body); letter-spacing: .16em; text-transform: uppercase; color: #12d699; }
+.dz-why .sec-title { margin-top: 14px; color: #fff; }
+.dz-why-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; max-width: 1200px; margin: 44px auto 0; padding: 0; list-style: none; }
+.dz-why-grid li { display: flex; align-items: center; gap: 18px; padding: 24px; border: 1px solid rgba(255, 255, 255, .16); border-radius: 20px; background: rgba(255, 255, 255, .07); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); transition: transform .25s ease, background-color .25s ease, border-color .25s ease; }
+.dz-why-grid li:hover { transform: translateY(-4px); background: rgba(255, 255, 255, .12); border-color: rgba(18, 214, 153, .6); }
+.dz-why-grid .ico { display: grid; place-items: center; flex-shrink: 0; width: 56px; height: 56px; border-radius: 16px; background: linear-gradient(135deg, #12d699, #00a07a); color: #fff; box-shadow: 0 10px 22px rgba(0, 182, 138, .35); }
+.dz-why-grid svg { width: 27px; height: 27px; }
+.dz-why-grid h3 { font-family: var(--font-display); font-weight: 600; font-size: 18.5px; line-height: 1.3; color: #fff; }
+
+/* ---------- Greener alternatives (HVO / GTL) ---------- */
+.dz-green { background: linear-gradient(180deg, #f1fbf7 0%, #fff 100%); }
+.dz-alts { display: grid; gap: 14px; margin-top: 26px; }
+.dz-alt { display: grid; grid-template-columns: 112px 1fr auto; gap: 18px; align-items: center; padding: 12px 20px 12px 12px; border: 1px solid #dcefe7; border-radius: 18px; background: #fff; box-shadow: 0 8px 22px rgba(8, 39, 95, .05); transition: border-color .2s, box-shadow .2s, transform .2s; }
+.dz-alt:hover { border-color: var(--green); transform: translateY(-2px); box-shadow: 0 14px 30px rgba(8, 39, 95, .1); }
+.dz-alt-img { display: block; overflow: hidden; width: 112px; height: 84px; border-radius: 12px; }
+.dz-alt > img { width: 112px; height: 84px; object-fit: cover; border-radius: 12px; }
+.dz-alt-body { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.dz-alt .bf-badge { position: static; padding: 5px 10px 5px 7px; font-size: 11px; box-shadow: none; }
+.dz-alt .bf-badge img { width: 14px; height: 14px; }
+.dz-alt strong { font-family: var(--font-display); font-weight: 600; font-size: 20px; line-height: 1; color: var(--navy); }
+.dz-alt small { font-size: 15px; line-height: 1.45; color: #4a5672; }
+.dz-alt .go { width: 20px; height: 20px; color: var(--navy); transition: transform .2s, color .2s; }
+.dz-alt:hover .go { transform: translateX(4px); color: var(--green); }
+
+/* ---------- FAME + changing regulations (panoramic photo behind two cards) ---------- */
+.dz-fame { position: relative; overflow: hidden; overflow: clip; padding: 80px 0; background: #08275f; }
+.dz-fame-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; }
+.dz-fame::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(0, 34, 76, .82) 0%, rgba(4, 79, 163, .55) 55%, rgba(4, 79, 163, .35) 100%); }
+.dz-fame .wrap { position: relative; z-index: 2; }
+.dz-fame-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; max-width: 1200px; margin: 0 auto; }
+.dz-fame-card { padding: 34px 36px; border-radius: 22px; background: rgba(255, 255, 255, .96); box-shadow: 0 30px 60px rgba(0, 12, 40, .3); }
+.dz-fame-card .sec-title { margin: 12px 0 14px; font-size: 38px; }
+.dz-fame-card p:not(.eyebrow-blue) { font-size: 17px; line-height: 1.65; color: #4a5672; }
+.dz-regs .eyebrow-blue + p { margin-top: 12px; }
+.dz-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 22px; }
+.dz-stats > div { padding: 18px 18px 16px; border-radius: 16px; background: linear-gradient(135deg, #e9f9f4, #eef3fd); }
+.dz-stats strong { display: block; font-family: var(--font-display); font-weight: 600; font-size: 40px; line-height: 1; color: #00936f; }
+.dz-stats > div > span { display: block; margin-top: 8px; font-size: 14.5px; line-height: 1.45; color: var(--navy); }
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 1500px) {
+  .dz-hero-grid { grid-template-columns: minmax(0, 1fr) 350px; gap: 48px; }
+}
+@media (max-width: 1280px) {
+  .dz-why-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 860px; }
+  .dz-photo figcaption { left: 16px; }
+  .dz-acronym b { font-size: 52px; }
+  .dz-acronym span { font-size: 19px; }
+}
+@media (max-width: 1100px) {
+  .dz-hero { min-height: 0; }
+  .dz-hero-grid { grid-template-columns: 1fr; gap: 36px; }
+  .dz-gauge-card { max-width: 420px; }
+  .dz-hero::before { background: linear-gradient(180deg, rgba(0, 34, 76, .9) 0%, rgba(0, 34, 76, .82) 55%, rgba(0, 24, 60, .9) 100%); }
+  .dz-split, .dz-split.reverse { grid-template-columns: 1fr; gap: 44px; max-width: 760px; }
+  .dz-split.reverse .dz-photo { order: 2; }
+  .dz-fame-grid { grid-template-columns: 1fr; max-width: 760px; }
+  .dz-acronym { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 760px; margin-bottom: 48px; }
+}
+@media (max-width: 640px) {
+  .dz-hero .wrap { padding-top: 28px; }
+  .dz-gauge-card { padding: 18px 16px 16px; }
+  .dz-gauge { max-width: 190px; }
+  .dz-gauge-title { font-size: 22px; }
+  .dz-gauge-facts { display: none; }
+  .dz-gauge-line { margin-top: 14px; }
+  .dz-about, .dz-green, .dz-why { padding: 52px 0; }
+  .dz-fame { padding: 52px 0; }
+  .dz-acronym { gap: 10px; margin-bottom: 40px; }
+  .dz-acronym li { flex-direction: column; align-items: flex-start; gap: 6px; padding: 16px 18px; }
+  .dz-acronym b { font-size: 44px; }
+  .dz-acronym span { font-size: 17px; }
+  .dz-photo::before { inset: 14px -10px -14px 14px; }
+  .dz-split.reverse .dz-photo::before { inset: 14px 14px -14px -10px; }
+  .dz-why-grid { grid-template-columns: 1fr; gap: 12px; margin-top: 28px; }
+  .dz-why-grid li { padding: 16px 18px; }
+  .dz-why-grid .ico { width: 46px; height: 46px; }
+  .dz-why-grid h3 { font-size: 17px; }
+  .dz-actions .bf-btn { flex: 1 1 100%; }
+  .dz-alt { grid-template-columns: 84px 1fr; padding-right: 14px; }
+  .dz-alt > img { width: 84px; height: 72px; }
+  .dz-alt .go { display: none; }
+  .dz-fame-card { padding: 26px 22px; }
+  .dz-fame-card .sec-title { font-size: 30px; }
+  .dz-stats strong { font-size: 32px; }
+  .dz-fuelnav a { height: 36px; padding: 0 14px; font-size: 14.5px; }
+}
+
+/* ---------- Ambient motion (only for people who haven't asked for reduced motion) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* the lorry keeps driving towards you: slow push-in on the banner photo */
+  .dz-hero-bg img { animation: dzDrive 18s ease-in-out infinite alternate; }
+  @keyframes dzDrive { from { transform: scale(1.03); } to { transform: scale(1.13) translateX(-2%); } }
+
+  /* light streaks whip past */
+  .dz-streaks i { animation: dzStreak 3.2s linear infinite; }
+  .dz-streaks i:nth-child(2) { animation-duration: 2.6s; animation-delay: .7s; }
+  .dz-streaks i:nth-child(3) { animation-duration: 3.8s; animation-delay: 1.4s; }
+  .dz-streaks i:nth-child(4) { animation-duration: 2.2s; animation-delay: 2.1s; }
+  .dz-streaks i:nth-child(5) { animation-duration: 3s; animation-delay: 2.7s; }
+  .dz-streaks i:nth-child(6) { animation-duration: 3.5s; animation-delay: .3s; }
+  @keyframes dzStreak { 0% { transform: translateX(0); opacity: 0; } 10% { opacity: .55; } 70% { opacity: .35; } 100% { transform: translateX(-62vw); opacity: 0; } }
+
+  /* road markings rush past */
+  .dz-road { animation: dzRoad 1.4s linear infinite; }
+  @keyframes dzRoad { to { background-position: -92px 0; } }
+
+  /* the gauge fills from E to F, the needle overshoots then settles, the card floats gently */
+  .dz-gauge .fill { animation: dzFill 2s cubic-bezier(.25, .8, .25, 1) .5s both; }
+  @keyframes dzFill { from { stroke-dashoffset: 100; } }
+  .dz-gauge .needle { animation: dzNeedle 2.2s cubic-bezier(.3, 1.4, .5, 1) .5s both; }
+  @keyframes dzNeedle { from { transform: rotate(-90deg); } 70% { transform: rotate(86deg); } to { transform: rotate(80deg); } }
+  .dz-gauge-card { animation: dzCardIn .9s cubic-bezier(.2, .8, .2, 1) .15s both, dzFloat 6s ease-in-out 1.2s infinite; }
+  @keyframes dzCardIn { from { opacity: 0; translate: 40px 0; } }
+  @keyframes dzFloat { 50% { transform: translateY(-8px); } }
+
+  /* emergency line: a soft pulse around the icon */
+  .dz-gauge-line .ico::after { content: ""; position: absolute; inset: 0; border-radius: inherit; animation: dzPulse 2.4s ease-out 2s infinite; }
+  @keyframes dzPulse { 0% { box-shadow: 0 0 0 0 rgba(0, 182, 138, .5); } 70%, 100% { box-shadow: 0 0 0 14px rgba(0, 182, 138, 0); } }
+
+  /* the lorry behind the FAME cards slowly pans along the road */
+  .dz-fame-bg { animation: dzPan 28s ease-in-out infinite alternate; }
+  @keyframes dzPan { from { object-position: 18% 50%; transform: scale(1.04); } to { object-position: 62% 50%; transform: scale(1.1); } }
+
+  /* DERV letters: a light sweeps across each tile in turn */
+  .dz-acronym li::before { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, .16) 50%, transparent 65%); background-size: 250% 100%; background-position: 130% 0; animation: dzShine 5s ease-in-out infinite; }
+  .dz-acronym li:nth-child(2)::before { animation-delay: .25s; }
+  .dz-acronym li:nth-child(3)::before { animation-delay: .5s; }
+  .dz-acronym li:nth-child(4)::before { animation-delay: .75s; }
+
+  /* hover: icons give a little bounce, the active fuel tab shimmers */
+  .dz-why-grid li:hover .ico svg, .bf-trust li:hover .ico svg { animation: dzHop .5s ease; }
+  @keyframes dzHop { 30% { transform: translateY(-4px) rotate(-6deg); } 60% { transform: translateY(1px) rotate(3deg); } }
+  .dz-fuelnav a[aria-current="page"] { background-image: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, .22) 50%, transparent 70%); background-size: 250% 100%; animation: dzShine 3.5s ease-in-out 1.5s infinite; }
+  @keyframes dzShine { from { background-position: 130% 0; } 60%, to { background-position: -130% 0; } }
+
+  /* photos: gentle lift on hover */
+  .dz-photo img { transition: transform .5s ease, box-shadow .5s ease; }
+  .dz-photo:hover img { transform: translate(-6px, -6px); box-shadow: 0 40px 70px rgba(8, 39, 95, .22), 0 8px 20px rgba(8, 39, 95, .1); }
+}
+@media (prefers-reduced-motion: reduce) { .dz-why-grid li, .dz-alt, .dz-alt .go { transition: none; } }

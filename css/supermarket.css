@@ -1,0 +1,11 @@
+/* Fuelogic — Supermarket Card (Fuelgenie) page.
+   Uses the single-card layout from css/uk-fuels.css (which builds on css/shell-card.css), like the
+   Keyfuels and Esso Card Connect pages. Only the differences for this card are here. */
+
+/* Three supermarket brands: one even row of larger tiles instead of the 4-column grid */
+.sm-brands .sc-brands { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.sm-brands .sc-brands li { height: 84px; }
+.sm-brands .sc-brands li img { max-height: 40px; max-width: 82%; }
+
+/* Features: four short points */
+.sm-panel .uf-features .sc-features li { line-height: 1.4; }

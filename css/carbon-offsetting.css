@@ -1,0 +1,62 @@
+/* Fuelogic — Carbon Offsetting page.
+   Shares its layout with the HVO and GTL pages: loads after css/bulk-fuels.css, css/greener-fuels.css
+   (green theme, How-it-works stepper, Greenlogic panel), css/hvo.css (about + at-a-glance card, photo band,
+   more options) and css/gtl.css (FAQ accordion). Only the carbon offsetting pieces are here. */
+
+/* ---------- Banner card: "Certified by Verra" (text, not a number) ---------- */
+.co-stat strong { font-size: 24px; }
+
+/* ---------- Products you can offset ---------- */
+.co-glance-intro { margin-top: 8px; font-size: 15.5px; color: #4a5672; }
+.hv-glance .co-products { grid-template-columns: 1fr 1fr; gap: 10px 16px; margin-top: 14px; }
+.hv-glance .co-products li { align-items: center; font-weight: 700; color: var(--navy); }
+.co-price { flex-wrap: wrap; }
+.co-price strong { font-size: 22px; }
+
+/* ---------- How it works ---------- */
+.co-how { padding: 64px 0; background: var(--gf-soft); }
+.co-how .gf-steps { margin-top: 36px; }
+
+/* ---------- Project categories ---------- */
+.co-projects { padding: 64px 0; }
+.co-project-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 1100px; margin: 36px auto 0; }
+.co-project {
+  position: relative; overflow: hidden; padding: 30px 32px 32px; border-radius: 22px; color: #fff;
+  background: linear-gradient(135deg, var(--gf-deep) 0%, var(--gf-bright) 100%); box-shadow: 0 20px 44px rgba(6, 95, 67, .18);
+}
+.co-project.alt { background: linear-gradient(135deg, #0b3f57 0%, #0a7a6a 100%); }
+.co-project::after { content: ""; position: absolute; right: -60px; top: -60px; width: 220px; height: 220px; border-radius: 50%; background: rgba(255, 255, 255, .06); }
+.co-project-ico { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 16px; background: rgba(143, 240, 200, .16); color: var(--gf-mint); }
+.co-project-ico svg { width: 30px; height: 30px; }
+.co-project-kind { margin-top: 20px; font: 800 13px/1 var(--font-body); letter-spacing: .12em; text-transform: uppercase; color: var(--gf-mint); }
+.co-project h3 { margin-top: 8px; font-family: var(--font-display); font-weight: 600; font-size: 30px; }
+.co-project p:last-child { margin-top: 8px; max-width: 420px; font-size: 17px; line-height: 1.55; color: #dff3ea; }
+
+/* ---------- Photo band: card on the left so the forest light shows on the right ---------- */
+.co-band .hv-dropin-bg { object-position: 50% 40%; }
+.co-band .wrap { justify-content: flex-start; }
+.co-band::after { background: linear-gradient(270deg, rgba(3, 58, 43, .05) 0%, rgba(3, 58, 43, .5) 55%, rgba(3, 58, 43, .75) 100%); }
+
+/* ---------- Verification standards + FAQs ---------- */
+.co-standards { padding: 64px 0; background: var(--gf-soft); }
+.co-logos { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; max-width: 1000px; margin: 32px auto 0; padding: 0; list-style: none; }
+.co-logos li { display: grid; place-items: center; width: 280px; height: 120px; padding: 20px 28px; border: 1px solid #e3e9f2; border-radius: 18px; background: #fff; box-shadow: 0 10px 26px rgba(8, 39, 95, .05); }
+.co-logos img { max-width: 100%; max-height: 64px; object-fit: contain; }
+.gt-faq.co-faq { padding: 0; margin-top: 44px; }
+.co-faq .gf-sub { margin-top: 0; }
+.co-faq-list { display: grid; gap: 12px; max-width: 860px; margin: 20px auto 0; }
+.co-standards .gf-greenlogic { background: #fff; }
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 1100px) {
+  .co-band .wrap { justify-content: center; }
+}
+@media (max-width: 760px) {
+  .co-project-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .co-how, .co-projects, .co-standards { padding: 48px 0; }
+  .co-project { padding: 24px 22px 26px; }
+  .co-project h3 { font-size: 26px; }
+  .co-logos li { width: 100%; height: 100px; }
+}

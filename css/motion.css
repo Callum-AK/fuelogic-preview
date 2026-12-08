@@ -1,0 +1,83 @@
+/* Fuelogic motion layer — load-in and scroll animations shared by every page.
+   Works with js/motion.js, which tags elements and adds .m-in when they scroll into view.
+   Nothing is hidden unless the script has run (html.m-on), and reduced-motion users get none of it.
+
+   Variants (data-m="…"):
+     up / left / right  rise or slide in          pop    springs up from small (icons, chips, logos)
+     zoom               settles from slightly big  deal   dealt in like a card (fuel cards)
+     tick               list item slides in        wipe   photo revealed bottom-to-top with a gentle zoom
+     wipe-left          photo revealed left-to-right
+     fill               photo fills up like a tank, with a glowing liquid line (bulk fuels)
+   Stagger: --m-i (index) × --m-step, plus --m-base.                                                    */
+
+:root { --m-ease: cubic-bezier(.22, .61, .36, 1); --m-spring: cubic-bezier(.34, 1.56, .64, 1); }
+
+/* ---------- Scroll progress bar ---------- */
+.m-progress {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 80; height: 3px; pointer-events: none;
+  background: linear-gradient(90deg, #1642fd, #0590e2 55%, #12d699);
+  transform: scaleX(0); transform-origin: left center; will-change: transform;
+}
+
+/* ---------- Reveal variants ---------- */
+.m-on [data-m] {
+  --m-delay: calc(var(--m-i, 0) * var(--m-step, 90ms) + var(--m-base, 0ms));
+  transition: opacity .8s var(--m-ease) var(--m-delay), translate .9s var(--m-ease) var(--m-delay),
+              scale .9s var(--m-ease) var(--m-delay), rotate .9s var(--m-ease) var(--m-delay),
+              clip-path 1.1s var(--m-ease) var(--m-delay);
+}
+.m-on [data-m="up"]:not(.m-in)        { opacity: 0; translate: 0 32px; }
+.m-on [data-m="left"]:not(.m-in)      { opacity: 0; translate: -48px 0; }
+.m-on [data-m="right"]:not(.m-in)     { opacity: 0; translate: 48px 0; }
+.m-on [data-m="zoom"]:not(.m-in)      { opacity: 0; scale: .94; }
+.m-on [data-m="tick"]:not(.m-in)      { opacity: 0; translate: -22px 0; }
+.m-on [data-m="pop"]                  { transition-timing-function: ease, var(--m-ease), var(--m-spring), var(--m-ease), var(--m-ease); }
+.m-on [data-m="pop"]:not(.m-in)       { opacity: 0; scale: .55; }
+.m-on [data-m="deal"]:not(.m-in)      { opacity: 0; translate: 0 70px; rotate: var(--m-rot, -7deg); scale: .94; }
+.m-on [data-m="wipe"]:not(.m-in)      { clip-path: inset(0 0 100% 0); scale: 1.12; }
+.m-on [data-m="wipe-left"]:not(.m-in) { clip-path: inset(0 100% 0 0); scale: 1.08; }
+.m-on [data-m="wipe"], .m-on [data-m="wipe-left"] { transition-duration: .8s, .9s, 1.4s, .9s, 1.1s; }
+.m-on [data-m].m-in                   { opacity: 1; translate: none; scale: none; rotate: none; clip-path: inset(0); }
+
+/* Fill up like a tank (bulk fuels): the photo is revealed from the bottom with a liquid line rising */
+.m-on [data-m="fill"]                 { transition: clip-path 1.25s cubic-bezier(.55, .1, .35, 1) var(--m-delay); }
+.m-on [data-m="fill"]:not(.m-in)      { clip-path: inset(100% 0 0 0); }
+.m-liquid {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; height: 6px; pointer-events: none; opacity: 0;
+  background: linear-gradient(90deg, #12d699, #0590e2 50%, #1642fd);
+  box-shadow: 0 0 18px 4px rgba(18, 214, 153, .55);
+}
+.m-in > .m-liquid { animation: m-liquid 1.25s cubic-bezier(.55, .1, .35, 1) var(--m-delay) both; }
+@keyframes m-liquid { 0% { bottom: 0; opacity: 1; } 85% { bottom: calc(100% - 6px); opacity: 1; } 100% { bottom: calc(100% - 6px); opacity: 0; } }
+
+/* ---------- Headings rise from behind a line; centred-title underline draws in ---------- */
+.m-mask { display: block; overflow: hidden; padding-bottom: .1em; margin-bottom: -.1em; }
+.m-mask-in { display: block; }
+/* the mask wrappers are spans, so stop heading rules like `.sec-title span { color: green }` colouring the whole title */
+.m-title .m-mask, .m-title .m-mask-in, .sec-title .m-mask, .sec-title .m-mask-in { color: inherit; font: inherit; }
+.m-on .m-title .m-mask-in { translate: 0 108%; transition: translate 1s var(--m-ease) .05s; }
+.m-on .m-title.m-in .m-mask-in { translate: none; }
+.m-on .m-title.center::after, .m-on .why .tagline.m-title::after { scale: 0 1; transition: scale .9s var(--m-ease) .45s; }
+.m-on .m-title.center.m-in::after, .m-on .why .tagline.m-title.m-in::after { scale: 1 1; }
+
+/* ---------- Self-drawing lines (handwritten underline, etc.) ---------- */
+.m-on .m-draw { stroke-dasharray: var(--m-len); stroke-dashoffset: var(--m-len); transition: stroke-dashoffset 1.2s var(--m-ease) .3s; }
+.m-on .m-draw.m-in { stroke-dashoffset: 0; }
+
+/* ---------- Step progress line (homepage "Our Approach", fuel bill analysis, fuel cards) ---------- */
+.m-stepline { position: absolute; z-index: 0; height: 4px; border-radius: 4px; pointer-events: none; background: #e4ebf6; overflow: hidden; }
+.m-stepline > i { position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(90deg, #1642fd, #0590e2 55%, #12d699); transform: scaleX(var(--p, 0)); transform-origin: left center; }
+.m-stepped > :not(.m-stepline) { position: relative; z-index: 1; }
+
+/* ---------- Fuel cards: cards dealt in, tilting card art ---------- */
+.m-on .fc-grid .reveal.fc-card:not(.in) { transform: translateY(70px) rotate(-6deg) scale(.95); }
+.m-on .fc-grid .reveal.fc-card:nth-child(even):not(.in) { transform: translateY(70px) rotate(5deg) scale(.95); }
+.m-tilt { transition: transform .5s var(--m-ease); transform-style: preserve-3d; will-change: transform; }
+.m-tilt.m-tilting { transition: transform .12s linear; }
+
+/* ---------- Counting numbers keep their width steady ---------- */
+.m-count { font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) {
+  .m-progress { display: none; }
+}

@@ -1,0 +1,66 @@
+/* Fuelogic — UK Fuels Card page.
+   Builds on css/shell-card.css (photo hero, card panel, brand tiles, features, further information).
+   The Shell page compares two cards side by side; this page has one card, so the panel is laid out
+   as one wide sheet: card + key facts across the top, then two columns of detail. */
+
+/* ---------- Hero: a single card on the road footage ---------- */
+.uf-stack { aspect-ratio: 1.45; }
+.uf-stack .sc-card.front { width: 88%; left: 6%; right: auto; top: 50%; bottom: auto; translate: 0 -50%; transform: rotate(-6deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .uf-stack .sc-card.front { animation: ufCardIn 1s cubic-bezier(.2, .8, .2, 1) .1s both; }
+}
+@keyframes ufCardIn { from { opacity: 0; translate: 40px -30%; } to { opacity: 1; translate: 0 -50%; } }
+
+/* ---------- One wide card panel ---------- */
+.uf-section .sec-title { margin-bottom: 0; }
+.uf-panel {
+  grid-row: auto; grid-template-rows: none; max-width: 1500px; margin: 36px auto 0;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas: "head head" "desc brands" "feat brands" "further further";
+}
+.uf-head { grid-area: head; grid-template-columns: minmax(0, 300px) minmax(0, 1fr) minmax(0, 340px); }
+.uf-desc { grid-area: desc; }
+.uf-brands { grid-area: brands; border-left: 1px solid #edf1f7; }
+.uf-features { grid-area: feat; }
+.uf-further { grid-area: further; }
+.uf-further dl { grid-template-columns: 1fr 1fr; }
+.uf-features .sc-features { grid-template-columns: 1fr; }
+
+/* Key figures stacked beside the card details */
+.uf-stats { flex-direction: column; gap: 12px; padding: 0 !important; border: 0 !important; align-self: center; }
+.uf-stats > div { flex: none; }
+.uf-stats strong { font-size: 40px; }
+.uf-stats .uf-stat-alt { display: flex; align-items: center; gap: 14px; background: #f1f5fb; color: var(--navy); }
+.uf-stat-alt .ico { margin: 0; display: grid; place-items: center; flex-shrink: 0; width: 38px; height: 38px; border-radius: 10px; background: var(--navy); color: #12d699; }
+.uf-stat-alt .ico svg { width: 20px; height: 20px; }
+.uf-stat-alt span:last-child { margin: 0; color: var(--navy); font-weight: 800; }
+
+/* Brand tiles: an even 4 x 4 grid, wide enough for the long supermarket logos */
+.uf-brands .sc-brands { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.uf-brands .sc-brands li.wide img { max-height: 30px; }
+
+.uf-section .fc-help { max-width: 1500px; }
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 1500px) {
+  .uf-head { grid-template-columns: minmax(0, 260px) minmax(0, 1fr); }
+  .uf-head .sc-art { max-width: none; }
+  .uf-stats { grid-column: 1 / -1; flex-direction: row; }
+  .uf-stats > div { flex: 1; }
+}
+@media (max-width: 1100px) {
+  .uf-stack { width: 330px; }
+  .uf-panel { grid-template-columns: 1fr; grid-template-areas: "head" "desc" "brands" "feat" "further"; max-width: 760px; }
+  .uf-brands { border-left: 0; }
+  .uf-features .sc-features { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .uf-stack { width: 260px; }
+  .uf-head { grid-template-columns: 1fr; }
+  .uf-head .sc-art { max-width: 260px; }
+  .uf-stats { flex-direction: column; }
+  .uf-stats strong { font-size: 34px; }
+  .uf-features .sc-features, .uf-further dl { grid-template-columns: 1fr; }
+  .uf-brands .sc-brands { gap: 8px; }
+  .uf-brands .sc-brands li { height: 62px; padding: 8px; }
+}

@@ -1,0 +1,122 @@
+/* Fuelogic — Kerosene page.
+   Loads after css/homepage-new-design.css (header, footer, CTA band), css/about-us.css (page hero, section titles),
+   css/bulk-fuels.css (hero copy, key-points strip, .bf-btn, .bf-help panel), css/diesel.css (photo hero, fuel tabs,
+   text + photo splits, dark "why" panel) and css/gas-oil.css (.go-ind-list tick list). Only Kerosene pieces are here. */
+
+/* ---------- Hero: blue burner flames + "at a glance" card ---------- */
+.ks-hero .dz-hero-bg img { object-position: 40% 50%; }
+/* a soft warm-blue glow that breathes over the flames */
+.ks-glow { position: absolute; z-index: 1; right: 8%; top: 18%; width: 520px; height: 520px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(90, 170, 255, .35) 0%, rgba(90, 170, 255, 0) 65%); mix-blend-mode: screen; opacity: .6; }
+
+.ks-glance { position: relative; padding: 26px 26px 22px; border-radius: 26px; color: #fff;
+  background: linear-gradient(160deg, rgba(8, 39, 95, .74), rgba(0, 24, 60, .84));
+  border: 1px solid rgba(255, 255, 255, .26); box-shadow: 0 40px 80px rgba(0, 12, 40, .45);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); }
+.ks-glance-kicker, .ks-aka-label { font: 800 13px/1 var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: #12d699; }
+.ks-glance-list { margin: 14px 0 0; }
+.ks-glance-list > div { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid rgba(255, 255, 255, .14); }
+.ks-glance-list dt { display: inline-flex; align-items: center; gap: 9px; font-weight: 700; font-size: 15.5px; color: #dbe5fb; }
+.ks-glance-list dt svg { width: 18px; height: 18px; color: #12d699; flex-shrink: 0; align-self: center; }
+.ks-glance-list dd { margin: 0; font-size: 15px; color: #dbe5fb; white-space: nowrap; }
+.ks-glance-list dd strong { font-family: var(--font-display); font-weight: 600; font-size: 24px; line-height: 1; color: #fff; }
+.ks-aka-label { margin-top: 16px; color: #9fb3dc; }
+.ks-aka { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; padding: 0; list-style: none; }
+.ks-aka li { padding: 7px 13px; border-radius: 999px; background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .16); font-weight: 700; font-size: 13.5px; }
+.ks-glance .dz-gauge-line { margin-top: 18px; }
+
+/* ---------- Compared with gas oil: four property cards ---------- */
+.ks-compare { max-width: 1500px; margin: 64px auto 0; }
+.ks-compare-head { font-family: var(--font-display); font-weight: 600; font-size: 22px; color: var(--navy); }
+.ks-compare-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin: 20px 0 0; padding: 0; list-style: none; }
+.ks-compare-grid li { position: relative; padding: 22px 22px 20px; border: 1px solid #e3e9f2; border-radius: 20px; background: #fff; box-shadow: 0 10px 26px rgba(8, 39, 95, .06); transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.ks-compare-grid li:hover { transform: translateY(-4px); border-color: #cde3dc; box-shadow: 0 18px 40px rgba(8, 39, 95, .1); }
+.ks-compare-grid .ico { display: grid; place-items: center; width: 50px; height: 50px; border-radius: 14px; background: linear-gradient(135deg, #e3f8f1, #e7edff); color: var(--navy); }
+.ks-compare-grid .ico svg { width: 25px; height: 25px; }
+.ks-compare-grid .dir { position: absolute; top: 22px; right: 22px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; }
+.ks-compare-grid .dir svg { width: 16px; height: 16px; }
+.ks-compare-grid .dir.down { background: #e7edff; color: #1642fd; }
+.ks-compare-grid .dir.up { background: #e9f9f4; color: #00936f; }
+.ks-compare-grid h3 { margin-top: 16px; font-family: var(--font-display); font-weight: 600; font-size: 19px; line-height: 1.25; color: var(--navy); }
+.ks-compare-grid p { margin-top: 6px; font-size: 15.5px; line-height: 1.5; color: #4a5672; }
+
+/* ---------- What is kerosene used for? (dark brand panel, six uses) ---------- */
+.ks-uses-intro { max-width: 720px; margin: 18px auto 0; text-align: center; font-size: 18px; line-height: 1.55; color: #c9d6f2; }
+.ks-use-grid { margin-top: 36px; }
+.ks-use-grid p { margin-top: 4px; font-size: 15px; line-height: 1.45; color: #c9d6f2; }
+
+/* ---------- How is kerosene made? five steps + the fractions ---------- */
+.ks-made { padding: 76px 0; background: var(--bg-soft); }
+.ks-made-head { max-width: 760px; margin: 0 auto; text-align: center; }
+.ks-made-head .eyebrow-blue { display: inline-flex; align-items: center; gap: 12px; font-size: 16px; line-height: 1.2; letter-spacing: .12em; }
+.ks-made-head .eyebrow-blue::before { content: ""; width: 36px; height: 3px; border-radius: 2px; background: #12d699; }
+.ks-made-head .sec-title { margin-top: 12px; }
+.ks-made-head > p:last-child { margin-top: 18px; font-size: 18px; line-height: 1.55; color: #4a5672; }
+.ks-steps { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; max-width: 1500px; margin: 48px auto 0; padding: 0; list-style: none; }
+.ks-steps > li { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 6px; }
+.ks-step-ico { display: grid; place-items: center; width: 74px; height: 74px; border-radius: 50%; background: #fff; color: var(--navy); border: 2px solid #dfe7f3; box-shadow: 0 12px 28px rgba(8, 39, 95, .1); }
+.ks-step-ico svg { width: 32px; height: 32px; }
+.ks-steps > li.is-kero .ks-step-ico { background: linear-gradient(135deg, #12d699, #00a07a); border-color: #12d699; color: #fff; box-shadow: 0 14px 30px rgba(0, 182, 138, .35); }
+.ks-step-no { margin-top: 16px; font: 800 12.5px/1 var(--font-body); letter-spacing: .12em; text-transform: uppercase; color: #00936f; }
+.ks-steps h3 { margin-top: 8px; font-family: var(--font-display); font-weight: 600; font-size: 20px; color: var(--navy); }
+.ks-steps p { margin-top: 6px; font-size: 15.5px; line-height: 1.5; color: #4a5672; }
+.ks-steps strong { color: var(--navy); }
+/* a plain connecting line for when the motion layer's progress line isn't running */
+.ks-steps:not(.m-stepped)::before { content: ""; position: absolute; top: 36px; left: 10%; right: 10%; height: 4px; border-radius: 4px; background: #e4ebf6; }
+.ks-steps:not(.m-stepped) > li { position: relative; }
+
+.ks-fractions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 16px; max-width: 1100px; margin: 48px auto 0; padding: 20px 26px; border: 1px solid #e3e9f2; border-radius: 20px; background: #fff; }
+.ks-fractions p { font-weight: 800; font-size: 15.5px; color: var(--navy); }
+.ks-fractions ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.ks-fractions li { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; background: #eef3fb; font-weight: 700; font-size: 14.5px; color: #4a5672; }
+.ks-fractions li.is-kero { background: var(--navy); color: #fff; box-shadow: 0 8px 18px rgba(8, 39, 95, .25); }
+.ks-fractions li.is-kero svg { width: 15px; height: 15px; color: #12d699; }
+
+/* ---------- Heating oil + delivery ---------- */
+.ks-heat .go-ind-list { max-width: 520px; }
+.ks-help { margin-top: 56px; }
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 1280px) {
+  .ks-compare-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ks-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 36px; }
+  .ks-steps:not(.m-stepped)::before { display: none; }
+}
+@media (max-width: 1100px) {
+  .ks-glance { max-width: 420px; }
+  .ks-glow { display: none; }
+  .ks-compare { max-width: 760px; margin-top: 52px; }
+}
+@media (max-width: 640px) {
+  .ks-glance { padding: 20px 18px 18px; }
+  .ks-glance-list > div { flex-wrap: wrap; gap: 4px 12px; }
+  .ks-glance-list dd { white-space: normal; }
+  .ks-glance-list dd strong { font-size: 21px; }
+  .ks-compare-head { font-size: 19px; }
+  .ks-compare-grid { grid-template-columns: 1fr; gap: 12px; }
+  .ks-compare-grid li { padding: 18px; }
+  .ks-made { padding: 52px 0; }
+  .ks-steps { grid-template-columns: 1fr 1fr; gap: 28px 14px; margin-top: 36px; }
+  .ks-step-ico { width: 62px; height: 62px; }
+  .ks-step-ico svg { width: 27px; height: 27px; }
+  .ks-steps h3 { font-size: 18px; }
+  .ks-steps p { font-size: 14.5px; }
+  .ks-fractions { flex-direction: column; padding: 18px; }
+  .ks-fractions ul { justify-content: center; }
+  .ks-help { margin-top: 40px; }
+}
+
+/* ---------- Ambient motion ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* the burner flames flicker gently and the photo drifts */
+  .ks-hero .dz-hero-bg img { animation: ksDrift 20s ease-in-out infinite alternate, ksFlicker 3.4s ease-in-out infinite; }
+  @keyframes ksDrift { from { transform: scale(1.03); } to { transform: scale(1.12) translateX(-2%); } }
+  @keyframes ksFlicker { 0%, 100% { filter: brightness(1) saturate(1); } 30% { filter: brightness(1.12) saturate(1.1); } 55% { filter: brightness(.96) saturate(1); } 75% { filter: brightness(1.08) saturate(1.08); } }
+  .ks-glow { animation: ksGlow 5s ease-in-out infinite; }
+  @keyframes ksGlow { 50% { opacity: .95; transform: scale(1.08); } }
+  .ks-glance { animation: dzCardIn .9s cubic-bezier(.2, .8, .2, 1) .15s both, dzFloat 6s ease-in-out 1.2s infinite; }
+  /* the kerosene step glows, like the clear oil drawn off the column */
+  .ks-steps > li.is-kero .ks-step-ico { animation: ksDrop 2.8s ease-in-out 1s infinite; }
+  @keyframes ksDrop { 50% { box-shadow: 0 14px 30px rgba(0, 182, 138, .35), 0 0 0 10px rgba(18, 214, 153, .12); } }
+}
+@media (prefers-reduced-motion: reduce) { .ks-compare-grid li { transition: none; } }

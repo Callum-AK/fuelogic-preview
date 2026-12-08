@@ -1,0 +1,257 @@
+/* Fuelogic — application forms: apply-fuel-card.html, apply-bulk-fuel.html, apply-other-services.html.
+   Builds on css/fuel-bill-analysis-form.css (form card, stepper, progress bar, fields, Back/Continue,
+   thank-you panel, sidebar panels), which every application page loads first. Prefix: af-.
+   Same type scale as the homepage: kicker 30px / H1 50px (Poppins 600), body 15–18px (Nunito Sans). */
+
+/* ---------- Hero ---------- */
+.af-trust { display: flex; flex-wrap: wrap; gap: 12px 26px; margin-top: 30px; list-style: none; }
+.af-trust li { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; color: rgba(255, 255, 255, .92); }
+.af-trust svg { width: 22px; height: 22px; color: #12d699; }
+
+/* ---------- Stepper with any number of steps ---------- */
+.af-card .fbf-stepper { grid-template-columns: repeat(var(--steps, 3), minmax(0, 1fr)); gap: 8px; }
+.af-card .fbf-stepper button { flex-direction: column; gap: 9px; text-align: center; }   /* icon above its label: five steps fit side by side */
+.af-card .fbf-stepper .txt { align-items: center; font-size: 15px; }
+.af-card .fbf-stepper small { font-size: 11.5px; }
+@media (max-width: 1400px) and (min-width: 1101px) {
+  .fbf-grid:has(> .af-card) { grid-template-columns: minmax(0, 1fr) 330px; gap: 28px; }
+}
+
+/* ---------- Groups of boxes inside a step ---------- */
+.af-group { margin-top: 30px; }
+.af-group + .af-group, .af-more + .af-group, .af-group + .af-more { padding-top: 28px; border-top: 1px solid #eef2f8; }
+.af-h { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 600; font-size: 21px; color: var(--navy); }
+.af-h::before { content: ""; width: 26px; height: 3px; border-radius: 2px; background: #12d699; }
+.af-note { margin-top: 6px; font-size: 15.5px; line-height: 1.55; color: #5a6680; }
+.af-group .fbf-fields { margin-top: 18px; }
+.af-sub { margin-top: 26px; font-weight: 800; font-size: 16px; color: var(--navy); }
+.af-sub + .fbf-fields { margin-top: 12px; }
+.af-full { grid-column: 1 / -1; }
+
+/* Selects and text areas get the same look as the inputs */
+.fbf-field select, .fbf-field textarea {
+  width: 100%; border: 1.5px solid #d9e1ec; border-radius: 12px; background-color: #fbfcfe;
+  font: inherit; font-size: 17px; color: var(--navy); transition: border-color .2s, box-shadow .2s, background-color .2s;
+}
+.fbf-field select {
+  height: 52px; padding: 0 44px 0 16px; appearance: none; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5L6 8l3.5-3.5' fill='none' stroke='%2308275f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 16px center; background-size: 14px;
+}
+.fbf-field select:invalid { color: #8a97b0; }
+.fbf-field select option { color: var(--navy); }
+.fbf-field textarea { min-height: 128px; padding: 14px 16px; line-height: 1.5; resize: vertical; }
+.fbf-field textarea::placeholder { color: #a3aec2; }
+.fbf-field select:hover, .fbf-field textarea:hover { border-color: #b9c6d9; }
+.fbf-field select:focus, .fbf-field textarea:focus { outline: none; border-color: #1642fd; background-color: #fff; box-shadow: 0 0 0 4px rgba(22, 66, 253, .12); }
+.fbf-field.has-error select, .fbf-field.has-error textarea { border-color: #d64545; background-color: #fffafa; }
+.fbf-field input:disabled, .fbf-field select:disabled { opacity: .5; cursor: not-allowed; }
+.fbf-field select, .fbf-field textarea { scroll-margin-top: 145px; }
+.af-label { display: block; margin-bottom: 8px; font-weight: 800; font-size: 15px; color: var(--navy); }
+.af-label .req { color: #d64545; }
+.af-hint { margin-top: 6px; font-size: 13.5px; color: #5a6680; }
+.fbf-field .af-unit { position: relative; }
+.fbf-field .af-unit > span { position: absolute; right: 16px; top: 50%; translate: 0 -50%; font-weight: 800; font-size: 15px; color: #8a97b0; pointer-events: none; }
+.fbf-field .af-unit input { padding-right: 46px; }
+
+/* Choice pills (radio buttons and tick boxes) */
+.af-choices { display: flex; flex-wrap: wrap; gap: 10px; }
+.af-choice { position: relative; }
+.af-choice input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.af-choice span {
+  display: inline-flex; align-items: center; gap: 9px; height: 46px; padding: 0 20px 0 16px; border: 1.5px solid #d9e1ec; border-radius: 999px;
+  background: #fbfcfe; font-weight: 700; font-size: 16px; color: var(--navy); cursor: pointer; user-select: none;
+  transition: border-color .2s, background-color .2s, color .2s, box-shadow .2s;
+}
+.af-choice span::before { content: ""; width: 16px; height: 16px; border: 2px solid #b9c6d9; border-radius: 50%; background: #fff; transition: border-color .2s, box-shadow .2s, background-color .2s; }
+.af-choice input[type="checkbox"] + span::before { border-radius: 5px; }
+.af-choice span:hover { border-color: #b9c6d9; }
+.af-choice input:checked + span { border-color: var(--navy); background: var(--navy); color: #fff; }
+.af-choice input:checked + span::before { border-color: #12d699; background: #12d699; box-shadow: inset 0 0 0 3px var(--navy); }
+.af-choice input[type="checkbox"]:checked + span::before {
+  box-shadow: none;
+  background: #12d699 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%2308275f' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 12px no-repeat;
+}
+.af-choice input:focus-visible + span { outline: 3px solid #1642fd; outline-offset: 2px; }
+.has-error > .af-choices .af-choice span { border-color: #d64545; }
+
+/* Longer tick-box lists (one per line) and single tick boxes */
+.af-checks { display: grid; gap: 10px; }
+.af-check, .fbf-field label.af-check { position: relative; display: flex; margin: 0; font-weight: 600; align-items: flex-start; gap: 12px; padding: 13px 16px; border: 1.5px solid #e3e9f2; border-radius: 14px; background: #fbfcfe; font-size: 16px; line-height: 1.45; color: #34405a; cursor: pointer; transition: border-color .2s, background-color .2s; }
+.af-check:hover { border-color: #b9c6d9; }
+.af-check input, .fbf-field .af-check input {   /* undo the text-box look that .fbf-field input gives every input */
+  flex-shrink: 0; width: 20px; height: 20px; margin: 1px 0 0; padding: 0; border: 0; border-radius: 4px;
+  background: none; box-shadow: none; accent-color: #00936f; cursor: pointer;
+}
+.af-check:has(input:checked) { border-color: #12d699; background: #f2fcf8; }
+.af-check:has(input:focus-visible) { outline: 3px solid #1642fd; outline-offset: 2px; }
+.af-check a { color: var(--blue-link); text-decoration: underline; text-underline-offset: 2px; }
+.has-error > .af-check, .af-check.has-error { border-color: #d64545; background: #fffafa; }
+.af-checks-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+/* Optional sections that open on demand (trading address, more contacts, trade references) */
+.af-more { margin-top: 26px; border: 1.5px solid #e3e9f2; border-radius: 16px; background: #fbfcfe; }
+.af-group + .af-more, .af-more + .af-group { margin-top: 30px; }
+.af-more > summary {
+  display: flex; align-items: center; gap: 14px; padding: 18px 20px; list-style: none; cursor: pointer;
+  font-weight: 800; font-size: 17px; color: var(--navy);
+}
+.af-more > summary::-webkit-details-marker { display: none; }
+.af-more > summary::before {
+  content: "+"; display: grid; place-items: center; flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%;
+  background: #e3f8f1; color: #00936f; font-size: 20px; line-height: 1; transition: rotate .25s, background-color .2s;
+}
+.af-more[open] > summary::before { rotate: 45deg; background: var(--navy); color: #12d699; }
+.af-more > summary small { display: block; font-weight: 600; font-size: 14px; color: #5a6680; }
+.af-more > summary:hover { color: var(--blue); }
+.af-more > summary:focus-visible { outline: 3px solid #1642fd; outline-offset: 2px; border-radius: 16px; }
+.af-more-body { padding: 0 20px 22px; }
+.af-more-body > .fbf-fields:first-child, .af-more-body > .af-sub:first-child { margin-top: 4px; }
+.af-more[open] { background: #fff; }
+
+/* "Copy the director's details" shortcut */
+.af-h-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
+.af-copy {
+  display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 16px; border: 1.5px solid #d9e1ec; border-radius: 999px;
+  background: #fff; font: inherit; font-weight: 700; font-size: 14.5px; color: var(--navy); cursor: pointer; transition: border-color .2s, background-color .2s;
+}
+.af-copy svg { width: 16px; height: 16px; color: #00936f; }
+.af-copy:hover, .af-copy:focus-visible { border-color: var(--navy); background: #f5f8fc; outline: none; }
+.af-copy.is-done { border-color: #12d699; background: #f2fcf8; }
+
+/* ---------- Fuel card requests ---------- */
+.af-cards { display: grid; gap: 14px; margin-top: 18px; container-type: inline-size; }
+.af-cards.is-off { opacity: .45; pointer-events: none; }
+.af-cardrow {
+  position: relative; display: grid; grid-template-columns: 74px minmax(0, 1.25fr) minmax(0, 1.2fr) minmax(0, 1.1fr) 40px; gap: 14px; align-items: start;
+  padding: 16px 16px 16px 18px; border: 1.5px solid #e3e9f2; border-radius: 16px; background: #fbfcfe;
+  animation: af-row-in .35s cubic-bezier(.22, .61, .36, 1) both;
+}
+@keyframes af-row-in { from { opacity: 0; translate: 0 8px; } to { opacity: 1; translate: 0 0; } }
+.af-cardno { display: flex; flex-direction: column; align-items: center; gap: 4px; padding-top: 24px; font-weight: 800; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #00936f; }
+.af-cardno b { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--navy); font-family: var(--font-display); font-weight: 600; font-size: 17px; letter-spacing: 0; color: #12d699; }
+.af-cardrow .fbf-field label { font-size: 14px; }
+.af-cardrow .fbf-field input, .af-cardrow .fbf-field select { height: 48px; font-size: 16px; }
+.af-count { margin-top: 6px; font-size: 13px; text-align: right; color: #8a97b0; }
+.af-count.is-full { color: #c05621; font-weight: 700; }
+.af-remove {
+  display: grid; place-items: center; width: 40px; height: 40px; margin-top: 28px; border: 0; border-radius: 50%;
+  background: transparent; color: #5a6680; cursor: pointer; transition: background-color .2s, color .2s;
+}
+.af-remove svg { width: 18px; height: 18px; }
+.af-remove:hover, .af-remove:focus-visible { background: #ffe9e9; color: #c53030; outline: none; }
+.af-add-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 16px; }
+.af-add {
+  display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 22px; border: 1.5px dashed #12d699; border-radius: 999px;
+  background: #f2fcf8; font: inherit; font-weight: 800; font-size: 16px; color: var(--navy); cursor: pointer; transition: background-color .2s, border-color .2s;
+}
+.af-add svg { width: 18px; height: 18px; color: #00936f; }
+.af-add:hover, .af-add:focus-visible { background: #e3f8f1; border-style: solid; outline: none; }
+.af-add:disabled { opacity: .5; cursor: not-allowed; }
+.af-add-row small { font-size: 14px; color: #5a6680; }
+
+/* Card rows follow the width of the form, not the screen (the sidebar takes room on laptops) */
+@container (max-width: 820px) {
+  .af-cardrow { grid-template-columns: 56px minmax(0, 1fr) minmax(0, 1fr) 40px; }
+  .af-cardrow .af-restrict { grid-column: 2 / 4; }
+  .af-cardno { padding-top: 22px; }
+  .af-remove { grid-column: 4; grid-row: 1; }
+}
+@container (max-width: 520px) {
+  .af-cardrow { grid-template-columns: minmax(0, 1fr) 40px; padding: 14px; }
+  .af-cardno { flex-direction: row; justify-content: flex-start; padding-top: 0; }
+  .af-cardno b { width: 34px; height: 34px; font-size: 15px; }
+  .af-cardrow .fbf-field, .af-cardrow .af-restrict { grid-column: 1 / -1; }
+  .af-remove { grid-column: 2; grid-row: 1; margin-top: -3px; }
+}
+
+/* ---------- Monthly volumes table (bulk fuel) ---------- */
+.af-table { margin-top: 18px; border: 1.5px solid #e3e9f2; border-radius: 16px; overflow: hidden; container-type: inline-size; }
+.af-trow { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.3fr); gap: 12px; align-items: center; padding: 10px 16px; }
+.af-trow + .af-trow { border-top: 1px solid #eef2f8; }
+.af-trow:nth-child(odd):not(.af-thead) { background: #fbfcfe; }
+.af-thead { padding-block: 13px; background: var(--navy); font-weight: 800; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #fff; }
+.af-thead span:first-child { color: #12d699; }
+.af-trow > strong { font-size: 16px; color: var(--navy); }
+.af-trow .fbf-field input { height: 46px; font-size: 16px; }
+.af-trow .fbf-field .fbf-err { margin-top: 4px; font-size: 13px; }
+@container (max-width: 640px) {   /* narrow form: each product becomes a small card (name, litres + £, then use) */
+  .af-thead { display: none; }
+  .af-trow { grid-template-columns: 1fr 1fr; gap: 10px; padding: 14px; }
+  .af-trow > strong, .af-trow .af-use { grid-column: 1 / -1; }
+  .af-trow .fbf-field input::placeholder { color: #8a97b0; }
+}
+
+/* ---------- Declaration and signature ---------- */
+.af-declare { margin-top: 24px; padding: 24px 26px; border-radius: 18px; background: linear-gradient(135deg, #f3f7fd 0%, #eefaf6 100%); border: 1px solid #e3e9f2; }
+.af-declare h3 { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 600; font-size: 20px; color: var(--navy); }
+.af-declare h3 svg { width: 22px; height: 22px; color: #00936f; }
+.af-declare p { margin-top: 10px; font-size: 15.5px; line-height: 1.6; color: #34405a; }
+.af-declare p:last-child { font-weight: 800; color: var(--navy); }
+
+.af-sign { position: relative; height: 190px; border: 2px dashed #c9d5e6; border-radius: 16px; background: #fff; overflow: hidden; transition: border-color .2s; touch-action: none; }
+.af-sign:hover { border-color: #b9c6d9; }
+.af-sign.is-signed { border-style: solid; border-color: #12d699; }
+.has-error > .af-sign { border-color: #d64545; background: #fffafa; }
+.af-sign canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; }
+.af-sign-line { position: absolute; left: 28px; right: 28px; bottom: 44px; height: 1.5px; background: #dbe3ef; pointer-events: none; }
+.af-sign-hint { position: absolute; left: 28px; bottom: 16px; font-size: 14px; color: #8a97b0; pointer-events: none; transition: opacity .2s; }
+.af-sign.is-signed .af-sign-hint { opacity: 0; }
+.af-sign-clear {
+  position: absolute; top: 10px; right: 10px; display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px;
+  border: 1.5px solid #d9e1ec; border-radius: 999px; background: #fff; font: inherit; font-weight: 700; font-size: 14px; color: var(--navy); cursor: pointer;
+}
+.af-sign-clear:hover, .af-sign-clear:focus-visible { border-color: var(--navy); outline: none; }
+.af-sign.is-typed { display: grid; place-items: center; border-style: solid; border-color: #12d699; }
+.af-sign.is-typed canvas, .af-sign.is-typed .af-sign-clear, .af-sign.is-typed .af-sign-hint { display: none; }
+.af-sign-typed { display: none; padding: 0 24px; font-family: "Comic Neue", cursive; font-size: 40px; color: var(--navy); text-align: center; overflow-wrap: anywhere; }
+.af-sign.is-typed .af-sign-typed { display: block; }
+.af-sign-alt { margin-top: 12px; }
+
+/* ---------- Sidebar ---------- */
+.af-need { margin-top: 14px; padding: 0; list-style: none; display: grid; gap: 12px; }
+.af-need li { display: flex; gap: 12px; font-size: 15.5px; line-height: 1.45; color: #4a5672; }
+.af-need svg { flex-shrink: 0; width: 22px; height: 22px; padding: 4px; border-radius: 50%; background: #e3f8f1; color: #00936f; }
+.af-links { margin-top: 12px; padding: 0; list-style: none; display: grid; gap: 4px; }
+.af-links a, .af-links span { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid #eef2f8; font-weight: 700; font-size: 15.5px; color: var(--navy); }
+.af-links li:last-child > * { border-bottom: 0; }
+.af-links a svg { width: 16px; height: 16px; color: #00936f; transition: translate .2s; }
+.af-links a:hover, .af-links a:focus-visible { color: var(--blue-link); outline: none; }
+.af-links a:hover svg { translate: 3px 0; }
+
+/* Sending: error box above the buttons, hidden bot trap, busy button */
+.af-send-err { margin-top: 26px; padding: 14px 18px; border: 1px solid #f3c2c2; border-left: 4px solid #d93636; border-radius: 12px; background: #fff5f5; color: #7a1f1f; font-size: 15px; line-height: 1.55; outline: none; }
+.af-send-err[hidden] { display: none; }
+.af-send-err a { color: #08275f; font-weight: 700; }
+.af-send-err ul { margin: 6px 0 0 18px; }
+.af-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.fbf-next.is-sending { opacity: .8; cursor: progress; }
+
+/* The thank-you panel's second line */
+.fbf-done .af-ref { margin-top: 6px; font-size: 15px; color: #5a6680; }
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 640px) {
+  .af-trust { gap: 10px 18px; margin-top: 22px; }
+  .af-trust li { font-size: 15px; }
+  .af-card .fbf-stepper { gap: 2px; }
+  .af-card .fbf-stepper .dot { width: 38px; height: 38px; }
+  .af-card .fbf-stepper .dot svg { width: 18px; height: 18px; }
+  .af-card .fbf-stepper .txt { font-size: 11.5px; }
+  .af-card .fbf-stepper li:not(.is-current) .txt { visibility: hidden; }   /* five labels don't fit side by side; the current one shows */
+  .af-card .fbf-stepper li.is-current .txt { white-space: nowrap; }
+  .af-card .fbf-stepper small { display: none; }
+  .af-h { font-size: 19px; }
+  .af-checks-2 { grid-template-columns: 1fr; }
+  .af-choice span { height: 44px; padding: 0 16px 0 14px; font-size: 15px; }
+  .af-more > summary { padding: 16px; font-size: 16px; }
+  .af-more-body { padding: 0 16px 18px; }
+  .af-declare { padding: 20px 18px; }
+  .af-sign { height: 170px; }
+  .af-sign-typed { font-size: 32px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .af-cardrow { animation: none; }
+  .af-more > summary::before { transition: none; }
+}

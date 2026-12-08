@@ -1,0 +1,311 @@
+/* Fuelogic — Shell Electric (Shell Recharge Electric Charging Card) page.
+   Uses the single-card layout from css/uk-fuels.css (which builds on css/shell-card.css).
+   Only the differences for this card are here: seven charging-network logos, the app/award
+   points and the "View full details of our EV network" link in the description. */
+
+/* Panel: card + key facts across the top, then description and features on the left, networks on the right */
+.se-panel { grid-template-areas: "head head" "desc brands" "feat brands"; }
+
+/* Seven network tiles: rows of four, with the last row centred so there is no gap at the end */
+.se-brands .sc-brands { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.se-brands .sc-brands li { flex: 0 0 calc((100% - 36px) / 4); height: 92px; }
+.se-brands .sc-brands img { max-height: 48px; }
+
+/* Description extras: two ticked points and a link to the EV network */
+.se-points { display: grid; gap: 10px; margin: 18px 0 0; padding: 0; list-style: none; }
+.se-points li { position: relative; padding-left: 34px; font-size: 16.5px; font-weight: 600; line-height: 1.45; color: #2a3550; }   /* bolt marker: see the electric theme below */
+.se-more {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 20px;
+  font-weight: 800; font-size: 15.5px; color: var(--blue); text-decoration: none;
+  border-bottom: 2px solid rgba(18, 214, 153, .55); padding-bottom: 2px; transition: color .2s, border-color .2s;
+}
+.se-more svg { width: 15px; height: 15px; transition: transform .2s; }
+.se-more:hover, .se-more:focus-visible { color: var(--navy); border-color: #12d699; }
+.se-more:hover svg, .se-more:focus-visible svg { transform: translateX(4px); }
+
+/* ---------- Hero: live "charging" badge beside the card ---------- */
+.se-live {
+  position: absolute; z-index: 2; top: 11%; right: 6%; display: flex; align-items: center; gap: 12px;
+  padding: 10px 16px 10px 14px; border: 1px solid rgba(255, 255, 255, .22); border-radius: 16px;
+  background: rgba(4, 26, 66, .6); backdrop-filter: blur(12px) saturate(140%); -webkit-backdrop-filter: blur(12px) saturate(140%);
+  box-shadow: 0 18px 40px rgba(1, 16, 44, .35);
+}
+.se-live-dot { position: relative; width: 9px; height: 9px; border-radius: 50%; background: #12d699; }
+.se-live-dot::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 2px solid #12d699; opacity: 0; }
+.se-live-bat { position: relative; width: 36px; height: 18px; padding: 2px; border: 2px solid #e3ebff; border-radius: 5px; }
+.se-live-bat::after { content: ""; position: absolute; right: -6px; top: 4px; width: 3px; height: 6px; border-radius: 0 2px 2px 0; background: #e3ebff; }
+.se-live-bat i { display: block; width: 80%; height: 100%; border-radius: 2px; background: linear-gradient(90deg, #00b68a, #12d699); box-shadow: 0 0 8px rgba(18, 214, 153, .8); }
+.se-live-text { font-size: 12px; font-weight: 700; line-height: 1.25; color: #b9c9ec; white-space: nowrap; }
+.se-live-text b { display: block; font-size: 14.5px; font-weight: 800; color: #fff; }
+
+/* The glow behind the card breathes, like a charge pulse */
+.se-hero .sc-stack::before { transform-origin: center; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .se-live { animation: scInfoIn .8s cubic-bezier(.2, .8, .2, 1) .7s both; }
+  .se-live-dot::after { animation: seRing 1.8s ease-out infinite; }
+  .se-live-bat i { animation: seMini 3.4s cubic-bezier(.4, 0, .2, 1) infinite; }
+  .se-hero .sc-stack::before { animation: seBreathe 3.4s ease-in-out infinite; }
+}
+@keyframes seRing { from { opacity: .8; transform: scale(.6); } to { opacity: 0; transform: scale(1.6); } }
+@keyframes seMini { 0% { width: 20%; } 70%, 90% { width: 80%; } 100% { width: 20%; } }
+@keyframes seBreathe { 0%, 100% { opacity: .75; transform: scale(.96); } 50% { opacity: 1; transform: scale(1.05); } }
+
+/* ==========================================================================
+   Electric theme across the page — one restrained visual language:
+   green "current" lines, bolt markers and charge bars on the navy/green palette.
+   ========================================================================== */
+.se-section { --bolt: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 2L4 14h7l-1 8 9-12h-7z'/%3E%3C/svg%3E"); }
+
+/* Hero: feature chips, a charging kicker bar and current running along the light band */
+.se-chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0 0; padding: 0; list-style: none; }
+.se-chips li {
+  display: inline-flex; align-items: center; gap: 8px; padding: 8px 15px 8px 12px; border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .22); background: rgba(255, 255, 255, .08);
+  font-size: 14.5px; font-weight: 700; color: #e3ebff;
+}
+.se-chips svg { width: 16px; height: 16px; color: #12d699; }
+.se-hero .ph-kicker::before { background: linear-gradient(90deg, #12d699 0 35%, #b6fbe4 50%, #12d699 65% 100%); background-size: 300% 100%; background-position: 100% 0; }
+.se-hero .ph-band.light { overflow: hidden; }
+.se-hero .ph-band.light::after {
+  content: ""; position: absolute; inset: 0; opacity: 0;
+  background: linear-gradient(90deg, rgba(18, 214, 153, 0) 0%, rgba(18, 214, 153, .7) 50%, rgba(18, 214, 153, 0) 100%) no-repeat;
+  background-size: 26% 100%;
+}
+
+/* Card section: a faint grid fades in behind the panel, like a circuit board */
+.se-section { position: relative; isolation: isolate; }
+.se-section::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 640px; z-index: -1; pointer-events: none;
+  background-image: radial-gradient(rgba(13, 85, 165, .14) 1.2px, transparent 1.4px); background-size: 24px 24px;
+  -webkit-mask-image: linear-gradient(180deg, #000, transparent); mask-image: linear-gradient(180deg, #000, transparent);
+}
+
+/* Card panel: a green charge bar fills along the top edge as it comes into view */
+.se-panel { position: relative; }
+.se-panel::before {
+  content: ""; position: absolute; left: 0; top: 0; z-index: 1; width: 100%; height: 4px; padding: 0;
+  background: linear-gradient(90deg, #00b68a, #12d699 60%, #6ff2c6); transform-origin: left;
+}
+.se-panel .sc-head { background: radial-gradient(120% 120% at 0% 0%, #e4f9f1 0%, #fff 60%); }
+.se-tag { display: inline-flex; align-items: center; gap: 6px; background: #e3f8f1; color: #00936f; }
+.se-tag svg { width: 13px; height: 13px; }
+
+/* Big figure: a charge-level strip along its bottom edge */
+.se-panel .uf-stats > div:first-child { position: relative; overflow: hidden; }
+.se-panel .uf-stats > div:first-child::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px;
+  background: linear-gradient(90deg, #12d699 0 80%, rgba(255, 255, 255, .14) 80% 100%);
+}
+
+/* Block headings carry a small bolt */
+.se-panel .sc-block h3 { display: flex; align-items: center; gap: 8px; }
+.se-panel .sc-block h3::before {
+  content: ""; flex: none; width: 16px; height: 16px; background: var(--green);
+  -webkit-mask: var(--bolt) center / contain no-repeat; mask: var(--bolt) center / contain no-repeat;
+}
+
+/* Feature bullets: the same navy bolt marker as the description points */
+.se-panel .sc-features li { padding-left: 34px; }
+.se-panel .sc-features li::before, .se-points li::before {
+  content: ""; position: absolute; left: 0; top: 1px; width: 22px; height: 22px; border-radius: 7px;
+  background: var(--navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2312d699' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 2L4 14h7l-1 8 9-12h-7z'/%3E%3C/svg%3E") center / 13px no-repeat;
+}
+
+/* Network tiles: a green "connected" light on each, glowing on hover */
+.se-brands .sc-brands li::after {
+  content: ""; position: absolute; top: 9px; right: 9px; width: 7px; height: 7px; border-radius: 50%;
+  background: #12d699; box-shadow: 0 0 0 3px rgba(18, 214, 153, .18);
+}
+.se-brands .sc-brands li:hover { border-color: rgba(18, 214, 153, .65); box-shadow: 0 10px 24px rgba(0, 182, 138, .16); }
+.se-legend { display: flex; align-items: center; gap: 10px; margin-top: 16px; font-size: 14.5px !important; font-weight: 700; color: #5b6680 !important; }
+.se-legend span { flex: none; width: 7px; height: 7px; border-radius: 50%; background: #12d699; box-shadow: 0 0 0 3px rgba(18, 214, 153, .18); }
+
+/* Network at a glance: three figures under the logos */
+.se-net { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 22px 0 0; }
+.se-net > div { padding: 14px 16px; border-radius: 14px; background: #f1f7f5; border: 1px solid #dcefe8; }
+.se-net dt { font-family: var(--font-display); font-weight: 600; font-size: 24px; line-height: 1.1; color: var(--navy); }
+.se-net dd { margin: 4px 0 0; font-size: 13.5px; font-weight: 700; line-height: 1.35; color: #4c5873; }
+
+/* How it works: three steps joined by a charging cable */
+.se-how { margin-top: 84px; }
+.se-steps { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; max-width: 1300px; margin: 48px auto 0; padding: 0; list-style: none; }
+.se-steps::before {
+  content: ""; position: absolute; left: calc(100% / 6); right: calc(100% / 6); top: 30px; height: 4px; border-radius: 4px;
+  background: linear-gradient(90deg, rgba(18, 214, 153, 0), #12d699 50%, rgba(18, 214, 153, 0)) no-repeat, #d6e1f0;
+  background-size: 24% 100%, auto; background-position: -40% 0, 0 0;
+}
+.se-step { position: relative; text-align: center; }
+.se-step-ico {
+  position: relative; display: grid; place-items: center; width: 64px; height: 64px; margin: 0 auto; border-radius: 18px;
+  background: var(--navy); color: #12d699; box-shadow: 0 0 0 8px var(--bg-soft), 0 14px 28px rgba(8, 39, 95, .2);
+}
+.se-step-ico svg { width: 28px; height: 28px; }
+.se-step-no { display: block; margin-top: 20px; font-size: 12.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--green); }
+.se-step h3 { margin-top: 6px; font-family: var(--font-display); font-weight: 600; font-size: 22px; line-height: 1.25; color: var(--navy); }
+.se-step p { max-width: 340px; margin: 8px auto 0; font-size: 16.5px; line-height: 1.55; color: #34405a; }
+
+/* Help band: a green current line along the top */
+.se-help { position: relative; overflow: hidden; }
+.se-help::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: linear-gradient(90deg, #00b68a, #12d699 50%, rgba(18, 214, 153, 0)); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .se-hero .ph-kicker::before { animation: seSweep 3.2s linear infinite; }
+  .se-hero .ph-band.light::after { animation: seCurrent 5.5s ease-in-out 1.2s infinite; }
+  html.m-on .se-panel::before { transform: scaleX(0); transition: transform 1.6s cubic-bezier(.2, .8, .2, 1) .35s; }
+  html.m-on .se-panel.in::before { transform: scaleX(1); }
+  .se-brands .sc-brands li:hover::after { animation: seRing2 1.2s ease-out infinite; }
+  .se-steps::before { animation: seCable 3.6s linear infinite; }
+}
+@keyframes seSweep { from { background-position: 100% 0; } to { background-position: -50% 0; } }
+@keyframes seCurrent { 0% { opacity: 0; background-position: -40% 0; } 10% { opacity: 1; } 60% { opacity: 1; background-position: 140% 0; } 61%, 100% { opacity: 0; background-position: 140% 0; } }
+@keyframes seRing2 { 0% { box-shadow: 0 0 0 0 rgba(18, 214, 153, .5); } 100% { box-shadow: 0 0 0 7px rgba(18, 214, 153, 0); } }
+@keyframes seCable { from { background-position: -40% 0, 0 0; } to { background-position: 140% 0, 0 0; } }
+
+/* ---------- Charge time calculator ---------- */
+.se-sim {
+  position: relative; overflow: hidden; scroll-margin-top: 140px;
+  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); grid-template-areas: "copy stage" "note note";
+  gap: 22px 64px; align-items: center; max-width: 1500px; margin: 36px auto 0; padding: 50px 56px 32px;
+  border-radius: 24px; color: #fff;
+  background:
+    radial-gradient(60% 80% at 85% 30%, rgba(18, 214, 153, .18), rgba(18, 214, 153, 0) 70%),
+    linear-gradient(120deg, #01224d 0%, #033e82 62%, #0652a8 100%);
+  box-shadow: 0 24px 56px rgba(8, 39, 95, .22);
+}
+.se-sim::before {   /* faint grid, like a circuit board */
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+  background-image: linear-gradient(rgba(255, 255, 255, .05) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .05) 1px, transparent 1px);
+  background-size: 36px 36px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 60%); mask-image: linear-gradient(90deg, transparent, #000 60%);
+}
+.se-sim > * { position: relative; }
+.se-sim-copy { grid-area: copy; }
+.se-sim-kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #12d699; }
+.se-sim-kicker svg { width: 16px; height: 16px; }
+.se-sim h2 { margin-top: 12px; font-family: var(--font-display); font-weight: 600; font-size: 38px; line-height: 1.1; }
+.se-sim h2 span { display: block; color: #12d699; }
+.se-sim-lead { max-width: 540px; margin-top: 14px; font-size: 18px; line-height: 1.5; color: #d6e2ff; }
+
+.se-chargers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 28px; }
+.se-charger {
+  display: grid; gap: 3px; padding: 14px 16px; text-align: left; cursor: pointer; font: inherit; color: #fff;
+  border: 1.5px solid rgba(255, 255, 255, .22); border-radius: 14px; background: rgba(255, 255, 255, .06);
+  transition: background-color .2s, border-color .2s, color .2s, transform .2s, box-shadow .2s;
+}
+.se-charger-name { font-weight: 800; font-size: 16px; }
+.se-charger-kw { font-size: 13px; font-weight: 700; color: #b9c9ec; }
+.se-charger:hover { border-color: rgba(18, 214, 153, .75); transform: translateY(-2px); }
+.se-charger:focus-visible { outline: 3px solid #12d699; outline-offset: 3px; }
+.se-charger[aria-checked="true"] { background: #fff; border-color: #12d699; color: var(--navy); box-shadow: 0 0 0 4px rgba(18, 214, 153, .25), 0 12px 26px rgba(0, 0, 0, .25); }
+.se-charger[aria-checked="true"] .se-charger-kw { color: var(--green); }
+
+.se-sim-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 22px 0 0; }
+.se-sim-stats > div { padding: 14px 16px; border: 1px solid rgba(255, 255, 255, .12); border-radius: 14px; background: rgba(255, 255, 255, .07); }
+.se-sim-stats dt { font-size: 11.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #a9bce6; }
+.se-sim-stats dd { margin: 5px 0 0; font-family: var(--font-display); font-weight: 600; font-size: 25px; line-height: 1.1; white-space: nowrap; }
+.se-sim-stats .se-out-time { color: #12d699; }
+.se-sim-tip { display: flex; align-items: center; gap: 10px; margin-top: 18px; font-size: 16px; font-weight: 700; color: #e3ebff; }
+.se-sim-tip svg { flex-shrink: 0; width: 18px; height: 18px; color: #12d699; }
+
+/* Stage: clock + cable + big battery */
+.se-sim-stage { grid-area: stage; display: flex; flex-direction: column; align-items: center; gap: 30px; }
+.se-clock { display: inline-flex; align-items: baseline; gap: 12px; padding: 10px 20px; border: 1px solid rgba(255, 255, 255, .2); border-radius: 999px; background: rgba(4, 26, 66, .5); }
+.se-clock-label { font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #a9bce6; }
+.se-clock strong { min-width: 4.6ch; font-family: var(--font-display); font-weight: 600; font-size: 24px; font-variant-numeric: tabular-nums; color: #fff; }
+.se-rig { display: flex; align-items: center; width: 100%; max-width: 560px; }
+.se-cable { flex: none; width: 90px; height: 150px; overflow: visible; }
+.se-cable path { fill: none; stroke-linecap: round; }
+.se-cable-base { stroke: rgba(255, 255, 255, .22); stroke-width: 7; }
+.se-cable-flow { stroke: #12d699; stroke-width: 3; stroke-dasharray: 6 14; opacity: .35; }
+.se-plug { fill: #e3ebff; }
+.se-battery { flex: 1; display: flex; align-items: center; min-width: 0; }
+.se-battery-body { position: relative; flex: 1; height: 150px; border: 4px solid rgba(255, 255, 255, .85); border-radius: 26px; }
+.se-battery-cap { flex: none; width: 14px; height: 56px; margin-left: 4px; border-radius: 0 9px 9px 0; background: rgba(255, 255, 255, .85); }
+.se-battery-fill {
+  position: absolute; left: 8px; top: 8px; bottom: 8px; width: calc((100% - 16px) * var(--lvl, .2)); border-radius: 17px; overflow: hidden;
+  background: linear-gradient(90deg, #00a37b, #12d699 70%, #6ff2c6);
+  box-shadow: 0 0 34px rgba(18, 214, 153, .55);
+}
+.se-battery-fill::after {
+  content: ""; position: absolute; inset: 0;
+  background: repeating-linear-gradient(115deg, rgba(255, 255, 255, .2) 0 12px, rgba(255, 255, 255, 0) 12px 26px);
+  background-size: 56px 100%;
+}
+.se-battery-marks { position: absolute; left: 8px; right: 8px; top: 8px; bottom: 8px; pointer-events: none; }
+.se-battery-marks i { position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(255, 255, 255, .16); }
+.se-battery-marks i:nth-child(1) { left: 20%; }
+.se-battery-marks i:nth-child(2) { left: 40%; }
+.se-battery-marks i:nth-child(3) { left: 60%; }
+.se-battery-marks i:nth-child(4) { left: 80%; width: 0; border-left: 2px dashed rgba(255, 255, 255, .7); background: none; }
+.se-battery-marks i[data-label]::after {
+  content: attr(data-label); position: absolute; bottom: calc(100% + 18px); left: 0; transform: translateX(-50%);
+  font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #12d699; white-space: nowrap;
+}
+.se-battery-read { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 10px; text-shadow: 0 2px 12px rgba(1, 22, 60, .45); }
+.se-battery-read svg { width: 34px; height: 34px; color: #fff; filter: drop-shadow(0 2px 8px rgba(1, 22, 60, .4)); }
+.se-battery-read strong { font-family: var(--font-display); font-weight: 600; font-size: 46px; line-height: 1; font-variant-numeric: tabular-nums; }
+
+/* While charging: current flows down the cable, stripes slide and the bolt flickers */
+@media (prefers-reduced-motion: no-preference) {
+  .se-sim.charging .se-cable-flow { opacity: 1; animation: seFlow .6s linear infinite; }
+  .se-sim.charging .se-battery-fill::after { animation: seStripes .8s linear infinite; }
+  .se-sim.charging .se-battery-read svg { animation: seFlicker 1.1s ease-in-out infinite; }
+  .se-sim.done .se-battery-fill { animation: seDone .9s ease-out; }
+}
+@keyframes seFlow { to { stroke-dashoffset: -20; } }
+@keyframes seStripes { to { background-position: 56px 0; } }
+@keyframes seFlicker { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
+@keyframes seDone { 0% { box-shadow: 0 0 34px rgba(18, 214, 153, .55); } 40% { box-shadow: 0 0 70px rgba(18, 214, 153, .95); } 100% { box-shadow: 0 0 34px rgba(18, 214, 153, .55); } }
+
+.se-sim-note { grid-area: note; font-size: 13px; line-height: 1.45; color: #a9bce6; }
+
+@media (max-width: 1280px) {
+  .se-sim { gap: 22px 40px; padding: 44px 40px 30px; }
+  .se-sim h2 { font-size: 34px; }
+  .se-sim-stats dd { font-size: 22px; }
+}
+@media (max-width: 1100px) {
+  .se-panel { grid-template-areas: "head" "desc" "brands" "feat"; }
+  .se-sim { grid-template-columns: 1fr; grid-template-areas: "copy" "stage" "note"; max-width: 760px; }
+  .se-sim-stage { padding-top: 10px; }
+  .se-sim-note { text-align: center; }
+  .se-hero .sc-stack { top: 47%; }
+  .se-steps { grid-template-columns: 1fr; gap: 36px; max-width: 520px; }
+  .se-steps::before { display: none; }
+  .se-how { margin-top: 64px; }
+  .se-live { top: auto; bottom: 12px; right: auto; left: 50%; transform: translateX(-50%); }
+}
+@media (max-width: 640px) {
+  .se-brands .sc-brands { gap: 8px; }
+  .se-brands .sc-brands li { flex-basis: calc((100% - 16px) / 3); height: 66px; }
+  .se-brands .sc-brands img { max-height: 36px; }
+  .se-sim { padding: 34px 20px 26px; border-radius: 20px; }
+  .se-sim h2 { font-size: 28px; }
+  .se-sim-lead { font-size: 16px; }
+  .se-chargers { gap: 8px; }
+  .se-charger { padding: 12px 10px; }
+  .se-charger-name { font-size: 14.5px; }
+  .se-charger-kw { font-size: 12px; }
+  .se-sim-stats { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .se-sim-stats > div:first-child { grid-column: 1 / -1; }
+  .se-sim-stats dd { font-size: 21px; }
+  .se-cable { width: 48px; height: 100px; }
+  .se-battery-body { height: 104px; border-radius: 20px; border-width: 3px; }
+  .se-battery-fill { border-radius: 13px; }
+  .se-battery-cap { width: 10px; height: 40px; }
+  .se-battery-read strong { font-size: 34px; }
+  .se-battery-read svg { width: 26px; height: 26px; }
+  .se-live { padding: 8px 12px; gap: 9px; bottom: 10px; }
+  .se-chips { gap: 8px; margin-top: 20px; }
+  .se-chips li { padding: 6px 11px 6px 9px; font-size: 13px; gap: 6px; }
+  .se-chips svg { width: 14px; height: 14px; }
+  .se-net { gap: 6px; }
+  .se-net > div { padding: 10px; }
+  .se-net dt { font-size: 19px; }
+  .se-net dd { font-size: 12px; }
+  .se-hero .sc-stack { top: 43%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .se-more svg, .se-charger { transition: none; }
+}

@@ -1,0 +1,233 @@
+/* Fuelogic — Site Locator page.
+   Loaded after css/homepage-new-design.css (colours, fonts, header, footer, buttons, green CTA band),
+   css/about-us.css (page hero, section titles, reveal) and css/fuel-cards.css (fc-btn buttons, help band).
+   Same type scale as the homepage: kicker 30px / H1 50px / section H2 44px (Poppins 600), body 17–24px (Nunito Sans).
+   The map itself is the live locator from https://fuelogic-public.bytestrype.cloud/#/site-locator (embedded). */
+
+/* ---------- Hero: what the locator does + jump to the map ---------- */
+.sl-hero .wrap { padding-bottom: 100px; }
+.sl-hero-facts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; list-style: none; }
+.sl-hero-facts li {
+  display: inline-flex; align-items: center; gap: 10px; height: 46px; padding: 0 20px;
+  border: 1px solid rgba(255, 255, 255, .28); border-radius: 999px; background: rgba(255, 255, 255, .07);
+  font-weight: 700; font-size: 16px;
+}
+.sl-hero-facts svg { width: 20px; height: 20px; color: #12d699; }
+.sl-hero .btn-glow.sl-go { display: inline-flex; width: auto; margin: 34px 0 0; padding: 0 38px; }
+
+/* ---------- Hero: animated UK map (js/site-locator.js) ----------
+   In place of the brand pin, on the right of the banner. Timeline: coastline draws (0.3–2.5s) → dot-matrix land fades
+   in (1.3s) → roads draw (1.8–3.4s) → station pins drop in a wave from Braintree (from 2.3s) → traffic flows (from 4s). */
+.sl-hero { min-height: 720px; }
+.sl-uk-wrap {
+  position: absolute; z-index: 3; inset: 0; width: var(--wrap); margin-inline: auto; pointer-events: none;
+  display: flex; flex-direction: column; align-items: flex-end; justify-content: center;
+}
+.sl-uk { position: relative; height: min(600px, calc(100% - 90px)); aspect-ratio: 2 / 3; margin-right: 4%; pointer-events: auto; }
+.sl-uk-glow {
+  position: absolute; left: 50%; top: 55%; width: 130%; aspect-ratio: 1; translate: -50% -50%; pointer-events: none; border-radius: 50%;
+  background: radial-gradient(circle, rgba(18, 214, 153, .22) 0%, rgba(29, 120, 230, .18) 38%, rgba(4, 79, 163, 0) 68%);
+  animation: sl-glow 6s ease-in-out infinite;
+}
+@keyframes sl-glow { 0%, 100% { opacity: .75; scale: 1; } 50% { opacity: 1; scale: 1.06; } }
+.sl-uk-svg { position: relative; display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 18px 30px rgba(0, 14, 44, .45)); }
+
+.sl-uk-land { fill: url(#sl-dots); animation: sl-fade 1.4s ease-out 1.3s both; }
+.sl-uk-coast {
+  fill: none; stroke: rgba(255, 255, 255, .85); stroke-width: 1.6; stroke-linejoin: round;
+  stroke-dasharray: 1 1; animation: sl-draw 2.2s cubic-bezier(.45, .05, .35, 1) .3s both;
+}
+.sl-uk-roads path {
+  fill: none; stroke: #12d699; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; opacity: .75;
+  stroke-dasharray: 1 1; animation: sl-draw 1.6s cubic-bezier(.45, .05, .35, 1) 1.8s both;
+}
+.sl-uk-roads path:nth-child(3n + 2) { animation-delay: 2s; }
+.sl-uk-roads path:nth-child(3n) { animation-delay: 2.2s; }
+.sl-uk-traffic circle { fill: #fff; filter: drop-shadow(0 0 4px #12d699) drop-shadow(0 0 2px #fff); }
+@keyframes sl-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes sl-fade { from { opacity: 0; } }
+
+/* fuel-station pins */
+.sl-stn {
+  --sl-core: #fff; --sl-ico: #08275f;
+  position: absolute; z-index: 2; width: 22px; height: 28px; translate: -50% -96%; transform-origin: 50% 100%;
+  color: #12d699; cursor: pointer; transition: scale .3s var(--m-spring, ease-out);
+}
+.sl-stn svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .4)); }
+.sl-stn.is-hq { --sl-core: #12d699; --sl-ico: #fff; z-index: 3; width: 28px; height: 36px; color: #fff; }
+.sl-stn.is-hot, .sl-stn:hover { z-index: 5; scale: 1.3; }
+.sl-stn::after {
+  content: ""; position: absolute; left: 50%; bottom: -5px; width: 30px; height: 11px; margin-left: -15px; pointer-events: none;
+  border-radius: 50%; border: 2px solid #12d699; opacity: 0;
+}
+.sl-stn.is-ping::after { animation: sl-ring 1.1s ease-out; }
+.sl-stn.is-ping svg { animation: sl-hop .6s var(--m-ease, ease-out); }
+.sl-uk.js .sl-stn { animation: sl-drop .8s var(--m-spring, ease-out) var(--d, 2.3s) both; }
+.sl-uk.js .sl-stn::before {     /* landing splash */
+  content: ""; position: absolute; left: 50%; bottom: -6px; width: 36px; height: 13px; margin-left: -18px; pointer-events: none;
+  border-radius: 50%; background: radial-gradient(rgba(18, 214, 153, .55), rgba(18, 214, 153, 0) 70%);
+  opacity: 0; animation: sl-splash .9s ease-out calc(var(--d, 2.3s) + .35s) both;
+}
+@keyframes sl-drop { from { opacity: 0; translate: -50% -320%; } 60% { opacity: 1; } to { translate: -50% -96%; } }
+@keyframes sl-splash { 0% { opacity: 1; scale: .2; } 100% { opacity: 0; scale: 1.8; } }
+@keyframes sl-ring { from { opacity: 1; scale: .3; } to { opacity: 0; scale: 1.9; } }
+@keyframes sl-hop { 40% { translate: 0 -7px; } }
+
+/* town label */
+.sl-uk-tip {
+  --ax: 50%;
+  position: absolute; z-index: 6; padding: 7px 12px; translate: -50% -100%; transform-origin: 50% 100%; pointer-events: none;
+  border-radius: 999px; background: #fff; color: var(--navy); white-space: nowrap;
+  font-family: var(--font-display); font-weight: 600; font-size: 14px; line-height: 1;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .3); opacity: 0; scale: .85; transition: opacity .25s, scale .3s var(--m-spring, ease-out);
+}
+.sl-uk-tip::after { content: ""; position: absolute; left: var(--ax); bottom: -4px; width: 10px; height: 10px; margin-left: -5px; background: #fff; rotate: 45deg; border-radius: 2px; }
+.sl-uk-tip.is-on { opacity: 1; scale: 1; }
+
+.sl-uk-cap {
+  display: inline-flex; align-items: center; gap: 10px; margin: 4px 4% 0 0; padding: 0 16px; height: 36px; pointer-events: auto;
+  border-radius: 999px; border: 1px solid rgba(255, 255, 255, .25); background: rgba(3, 18, 48, .35);
+  font-weight: 700; font-size: 14.5px; color: #e4ecfb; animation: sl-fade 1s ease-out 3.6s both;
+}
+
+/* ---------- The live map ---------- */
+.sl-map-sec { background: linear-gradient(180deg, #f5f8fd 0%, #fff 60%); scroll-margin-top: 110px; }
+.sl-map-sec .eyebrow-blue, .sl-networks .eyebrow-blue { font-size: 22px; letter-spacing: .02em; margin-bottom: 14px; }
+.sl-intro { max-width: 860px; margin: 22px auto 0; text-align: center; font-size: 19px; line-height: 1.6; color: #4a5672; }
+.sl-intro strong { color: var(--navy); }
+
+.sl-frame {
+  max-width: 1500px; margin: 48px auto 0; overflow: hidden;
+  border: 1px solid #dfe7f3; border-radius: 26px; background: #fff;
+  box-shadow: 0 24px 60px rgba(8, 39, 95, .12);
+}
+.sl-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 20px 14px 24px;
+  background: linear-gradient(110deg, #08275f 0%, #0b3a86 100%); color: #fff;
+}
+.sl-live { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 600; font-size: 17px; letter-spacing: .02em; }
+.sl-dot { position: relative; width: 10px; height: 10px; border-radius: 50%; background: #12d699; }
+.sl-dot::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 2px solid #12d699; animation: sl-ping 2s ease-out infinite; }
+@keyframes sl-ping { 0% { opacity: .9; scale: .6; } 100% { opacity: 0; scale: 1.6; } }
+.sl-open {
+  display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 16px; border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, .35); color: #fff; font-weight: 700; font-size: 14.5px;
+  transition: background-color .2s, border-color .2s;
+}
+.sl-open svg { width: 15px; height: 15px; color: #12d699; }
+.sl-open:hover, .sl-open:focus-visible { background: rgba(255, 255, 255, .12); border-color: #fff; outline: none; }
+
+.sl-map { position: relative; height: 760px; background: #e9f1fb; }
+.sl-map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+.sl-loading {
+  position: absolute; inset: 0; z-index: 2; display: grid; place-content: center; justify-items: center; gap: 16px;
+  background: radial-gradient(circle at 50% 45%, #f4f8fe 0%, #e3ecf8 100%); color: var(--navy);
+  font-weight: 700; font-size: 17px; transition: opacity .6s ease, visibility 0s linear .6s;
+}
+.sl-loading-pin {
+  position: relative; display: grid; place-items: center; width: 68px; height: 68px; border-radius: 50%;
+  background: var(--navy); color: #12d699; box-shadow: 0 12px 30px rgba(8, 39, 95, .25);
+  animation: sl-bob 1.6s ease-in-out infinite;
+}
+.sl-loading-pin svg { width: 32px; height: 32px; }
+.sl-loading-pin::after { content: ""; position: absolute; inset: -8px; border-radius: 50%; border: 2px solid rgba(18, 214, 153, .7); animation: sl-ping 1.6s ease-out infinite; }
+@keyframes sl-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
+.sl-map.is-ready .sl-loading { opacity: 0; visibility: hidden; }
+
+.sl-note { margin-top: 18px; text-align: center; font-size: 15.5px; color: #66728c; }
+.sl-note a { color: var(--blue); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.sl-note a:hover { color: var(--navy); }
+
+/* ---------- Finding a site is simple: three steps (progress line from js/motion.js) ---------- */
+.sl-how { padding-top: 24px; }
+.sl-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; max-width: 1240px; margin: 56px auto 0; list-style: none; text-align: center; }
+.sl-steps > li { display: flex; flex-direction: column; align-items: center; }
+.sl-step-ico {
+  display: grid; place-items: center; width: 88px; height: 88px; border-radius: 50%;
+  border: 2px solid #dbe6f6; background: #fff; color: var(--blue); box-shadow: 0 10px 24px rgba(8, 39, 95, .08);
+  transition: background-color .5s, border-color .5s, color .5s, box-shadow .5s;
+}
+.sl-step-ico svg { width: 38px; height: 38px; }
+.sl-steps > li.m-in .sl-step-ico { background: var(--green); border-color: var(--green); color: #fff; box-shadow: 0 12px 28px rgba(0, 182, 138, .3); }
+.sl-step-num { margin-top: 20px; color: var(--green); font-weight: 800; font-size: 15px; letter-spacing: .08em; text-transform: uppercase; }
+.sl-steps h3 { margin-top: 6px; font-family: var(--font-display); font-weight: 600; font-size: 24px; color: var(--navy); }
+.sl-steps p { max-width: 330px; margin-top: 8px; font-size: 17px; line-height: 1.55; color: #4a5672; }
+.sl-steps strong { color: var(--navy); }
+
+/* ---------- Networks on the map ---------- */
+.sl-networks { padding-top: 40px; background: linear-gradient(180deg, #fff 0%, #f5f8fd 100%); }
+.sl-net-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px; max-width: 1500px; margin: 48px auto 0; list-style: none; }
+.sl-net-grid a {
+  display: flex; flex-direction: column; align-items: center; height: 100%; padding: 26px 16px 22px; text-align: center;
+  border: 1px solid #e3e9f2; border-radius: 22px; background: #fff; box-shadow: 0 10px 26px rgba(8, 39, 95, .06);
+  transition: translate .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+.sl-net-grid a:hover, .sl-net-grid a:focus-visible { translate: 0 -6px; border-color: #cfdcf0; box-shadow: 0 22px 44px rgba(8, 39, 95, .13); outline: none; }
+.sl-net-logo { display: grid; place-items: center; width: 100%; height: 78px; }
+.sl-net-logo img { max-width: 130px; max-height: 70px; width: auto; height: auto; object-fit: contain; }
+.sl-net-logo img[src$="logo-ukfuels.png"] { max-width: 170px; }   /* wide, short logo: give it more width so it reads at the same weight */
+.sl-net-grid strong { margin-top: 16px; font-family: var(--font-display); font-weight: 600; font-size: 20px; color: var(--navy); }
+.sl-net-grid small { margin-top: 4px; font-size: 14.5px; color: #66728c; }
+.sl-net-grid a:hover small, .sl-net-grid a:focus-visible small { color: var(--green); }
+.sl-networks .fc-help { margin-top: 64px; max-width: 1500px; }
+.sl-networks .fc-btn.ghost.sl-compare svg { color: #12d699; }
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 1500px) {
+  .sl-uk { margin-right: 1%; }
+  .sl-uk-cap { margin-right: 1%; }
+}
+/* below 1280px the UK map moves under the banner copy, centred */
+@media (max-width: 1279px) {
+  .sl-hero { min-height: 0; }
+  .sl-hero .wrap { padding-bottom: 32px; }
+  .sl-uk-wrap { position: relative; inset: auto; align-items: center; padding-bottom: 72px; }
+  .sl-uk { width: min(360px, 82%); height: auto; margin: 0 auto; }
+  .sl-uk-cap { margin: 12px 0 0; }
+}
+@media (max-width: 1400px) {
+  .sl-map { height: 680px; }
+  .sl-net-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 900px; }
+}
+@media (max-width: 1100px) {
+  .sl-steps { grid-template-columns: minmax(0, 1fr); max-width: 520px; gap: 40px; }
+  .sl-networks .fc-help { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+  .sl-networks .fc-help-actions { justify-content: center; }
+}
+@media (max-width: 640px) {
+  .sl-hero .wrap { padding-bottom: 24px; }
+  .sl-uk-wrap { padding-bottom: 52px; }
+  .sl-uk { width: min(290px, 84%); }
+  .sl-stn { width: 17px; height: 22px; }
+  .sl-stn.is-hq { width: 22px; height: 28px; }
+  .sl-uk-tip { padding: 6px 10px; font-size: 13px; }
+  .sl-uk-cap { height: 32px; font-size: 13px; }
+  .sl-hero-facts li { height: 40px; padding: 0 14px; font-size: 14.5px; }
+  .sl-hero .btn-glow.sl-go { width: 100%; justify-content: center; }
+  .sl-map-sec .eyebrow-blue, .sl-networks .eyebrow-blue { font-size: 17px; }
+  .sl-intro { font-size: 16.5px; }
+  .sl-frame { margin-top: 32px; border-radius: 18px; }
+  .sl-bar { padding: 10px 12px 10px 16px; }
+  .sl-live { font-size: 15px; }
+  .sl-open { height: 34px; padding: 0 12px; font-size: 13.5px; }
+  .sl-map { height: 560px; }
+  .sl-net-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 32px; }
+  .sl-net-grid a { padding: 20px 10px 18px; }
+  .sl-net-logo { height: 60px; }
+  .sl-net-logo img { max-width: 100px; max-height: 54px; }
+  .sl-net-logo img[src$="logo-ukfuels.png"] { max-width: 116px; }
+  .sl-net-grid strong { font-size: 18px; }
+  .sl-networks .fc-help { padding: 26px 20px; }
+  .sl-networks .fc-help-actions .fc-btn { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sl-dot::after, .sl-loading-pin, .sl-loading-pin::after { animation: none; }
+  .sl-uk-glow, .sl-uk-land, .sl-uk-coast, .sl-uk-roads path, .sl-uk-cap,
+  .sl-uk.js .sl-stn, .sl-uk.js .sl-stn::before, .sl-stn.is-ping::after, .sl-stn.is-ping svg { animation: none; }
+  .sl-uk-coast, .sl-uk-roads path { stroke-dasharray: none; }
+  .sl-uk-traffic { display: none; }
+  .sl-stn, .sl-uk-tip { transition: none; }
+  .sl-net-grid a, .sl-loading, .sl-step-ico, .sl-open { transition: none; }
+  .sl-net-grid a:hover { translate: none; }
+}

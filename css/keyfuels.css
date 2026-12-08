@@ -1,0 +1,12 @@
+/* Fuelogic — Keyfuels Card page.
+   Uses the single-card layout from css/uk-fuels.css (which builds on css/shell-card.css), like the
+   Esso Card Connect page. Only the differences for this card are here. */
+
+/* 13 site brands: the three widest logos (Gleaner, Co-op, Morrisons) take a double tile,
+   so the 4-column grid fills four even rows with no lone tile at the end. */
+.kf-brands .sc-brands li.span2 { grid-column: span 2; }
+.kf-brands .sc-brands li.span2 img { max-height: 40px; }
+.kf-brands .sc-brands li.wide.span2 img { max-height: 32px; }
+
+/* Features: five short points read best as one column on wide screens (same as UK Fuels) */
+.kf-panel .uf-features .sc-features li { line-height: 1.4; }

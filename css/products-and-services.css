@@ -1,0 +1,354 @@
+/* Fuelogic — Products & Services page.
+   Loaded after css/homepage-new-design.css (colours, fonts, header, footer, buttons, green CTA band)
+   and css/about-us.css (shared inner-page parts: page hero, section titles, partner row, reveal).
+   Same type scale as the homepage: kicker 30px / H1 50px / section H2 44px (Poppins 600), body 17–24px (Nunito Sans). */
+
+/* ---------- Hero ---------- */
+.ps-hero .wrap { padding-bottom: 72px; }
+.ps-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 36px; }
+.ps-hero-actions .btn-glow { width: auto; margin: 0; padding: 0 34px; }
+.ps-ghost {
+  display: inline-flex; align-items: center; height: 50px; padding: 0 26px;
+  border: 1.5px solid rgba(255, 255, 255, .45); border-radius: 20px;
+  color: #fff; font-weight: 700; font-size: 17px; transition: background-color .2s, border-color .2s;
+}
+.ps-ghost:hover, .ps-ghost:focus-visible { background: rgba(255, 255, 255, .1); border-color: #fff; }
+
+/* Quick links to each service */
+.ps-jump { display: flex; flex-wrap: wrap; gap: 10px; max-width: 1000px; margin-top: 40px; }
+.ps-jump a {
+  display: inline-flex; align-items: center; gap: 9px; padding: 9px 16px;
+  border: 1px solid rgba(255, 255, 255, .26); border-radius: 999px; background: rgba(255, 255, 255, .06);
+  font-weight: 700; font-size: 15px; color: #fff; transition: background-color .2s, border-color .2s, transform .2s;
+}
+.ps-jump a:hover, .ps-jump a:focus-visible { background: rgba(18, 214, 153, .18); border-color: #12d699; transform: translateY(-1px); }
+.ps-jump svg { width: 17px; height: 17px; color: #12d699; }
+.ps-hero .wrap > :not(.ps-hub) { position: relative; z-index: 1; }
+/* The two diagonal stripes sit in the open space between the text and the product hub, so they
+   cross neither. All positions are measured from the right edge of the page:
+   --m  page margin, --hub the hub's width (same rule as .ps-hub below),
+   --gap-c the middle of the space between the text column (~640px wide) and the hub,
+   --text-r where the text column ends. The dark stripe's centre goes 60px left of the gap's middle,
+   but never closer than 170px to the text (on narrower screens, where the gap closes up, the stripes
+   slide behind the hub rather than through the buttons); the light stripe sits 120px to its right.
+   402px / 388.5px are half of each stripe's length (see .ph-band in about-us.css). */
+.ps-hero {
+  --m: max(5vw, (100vw - 1728px) / 2);
+  --hub: min(500px, min(90vw, 1728px) - 660px);
+  --gap-c: calc((var(--hub) + 100vw - 640px) / 2);
+  --text-r: calc(100vw - var(--m) - 640px);
+  --band-c: min(var(--gap-c) + 60px, var(--text-r) - 170px);
+}
+.ps-hero .ph-band.solid { right: calc(var(--band-c) - 402px); }
+.ps-hero .ph-band.light { right: calc(var(--band-c) - 120px - 388.5px); }
+@media (max-width: 1079px) {   /* no hub here: tuck the stripes against the right edge, clear of the text */
+  .ps-hero .ph-band.solid { right: -300px; }
+  .ps-hero .ph-band.light { right: -380px; }
+}
+.ps-hero .lead, .ps-jump { max-width: 610px; }   /* keep the text column clear of the product hub */
+
+/* ---------- Product hub (hero, right) ----------
+   Fuelogic's pin sits on a white disc at the centre, connected to a frosted tile for each of the six
+   services. A pulse of light runs out along each link in turn and lights up that service's tile
+   (one every 1.2s, so the whole ring is visited every 7.2s); the tiles also float gently and the
+   orbit ring turns slowly. Everything is sized in cqw so the hub scales as one piece. */
+.ps-hub {
+  --cycle: 7.2s;
+  position: absolute; right: 0; top: 50%; translate: 0 -50%; z-index: 0;
+  width: min(500px, calc(100% - 660px)); aspect-ratio: 1; container-type: inline-size;
+  pointer-events: none; animation: hub-in .9s ease-out both;
+}
+.ps-hub::before {   /* soft glow behind the whole hub */
+  content: ""; position: absolute; inset: 6%; border-radius: 50%;
+  background: radial-gradient(circle, rgba(18, 214, 153, .2), rgba(77, 149, 216, .12) 45%, transparent 70%);
+}
+.hub-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.hub-ring-outer { fill: none; stroke: rgba(255, 255, 255, .1); stroke-width: .25; }
+.hub-ring { fill: none; stroke: rgba(255, 255, 255, .3); stroke-width: .3; stroke-dasharray: 1 2.2; transform-box: view-box; transform-origin: 50% 50%; animation: hub-spin 60s linear infinite; }
+.hub-link { stroke: rgba(255, 255, 255, .28); stroke-width: .35; stroke-linecap: round; }
+/* each arm floats in step with its box (same timing as .hub-tile's hub-float; inside the SVG
+   1px = 1 viewBox unit = 1cqw, so this is the same 1.1cqw drift) */
+.hub-arm { animation: hub-float-arm 6s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -1.1s); }
+@keyframes hub-float-arm { from { translate: 0 -1.1px; } to { translate: 0 1.1px; } }
+.hub-flow {
+  stroke: #12d699; stroke-width: .9; stroke-linecap: round; stroke-dasharray: 22 300; stroke-dashoffset: 22; opacity: 0;
+  filter: drop-shadow(0 0 .8px #12d699);
+  animation: hub-flow var(--cycle) ease-in infinite; animation-delay: calc(var(--i) * var(--cycle) / 6);
+}
+.hub-core {
+  position: absolute; left: 50%; top: 50%; width: 30cqw; aspect-ratio: 1; translate: -50% -50%;
+  display: grid; place-items: center; border-radius: 50%; background: #fff;
+  box-shadow: 0 0 0 1.6cqw rgba(255, 255, 255, .1), 0 0 0 3.4cqw rgba(255, 255, 255, .05), 0 3cqw 8cqw rgba(0, 16, 48, .45);
+}
+.hub-core img { width: 54%; translate: 0 2%; }
+.hub-core::before, .hub-core::after {   /* ripples spreading out from the centre */
+  content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgba(18, 214, 153, .55);
+  animation: hub-ripple calc(var(--cycle) / 2) ease-out infinite;
+}
+.hub-core::after { animation-delay: calc(var(--cycle) / 4); }
+.hub-node {
+  position: absolute; left: var(--x); top: var(--y); translate: -50% -50%;
+  animation: hub-node-in .7s cubic-bezier(.34, 1.56, .64, 1) both; animation-delay: calc(.25s + var(--i) * .09s);
+}
+.hub-tile {   /* fixed 23 x 20cqw: the connector lines in the HTML are measured to stop at these edges */
+  box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 1.6cqw; width: 23cqw; height: 20cqw; padding: 0 1cqw;
+  border: 1px solid rgba(255, 255, 255, .22); border-radius: 4cqw;
+  background: linear-gradient(160deg, rgba(255, 255, 255, .17), rgba(255, 255, 255, .05));
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  box-shadow: 0 2cqw 5cqw rgba(0, 16, 48, .3), inset 0 1px 0 rgba(255, 255, 255, .18);
+  animation: hub-float 6s ease-in-out infinite alternate, hub-glow var(--cycle) ease-in-out infinite;
+  animation-delay: calc(var(--i) * -1.1s), calc(var(--i) * var(--cycle) / 6);
+}
+.hub-ico {
+  display: grid; place-items: center; width: 9.5cqw; aspect-ratio: 1; border-radius: 50%;
+  background: rgba(18, 214, 153, .16); color: #12d699;
+  animation: hub-ico var(--cycle) ease-in-out infinite; animation-delay: calc(var(--i) * var(--cycle) / 6);
+}
+.hub-ico svg { width: 5.1cqw; height: 5.1cqw; }
+.hub-label { font-weight: 800; font-size: max(11px, 2.85cqw); line-height: 1.15; color: #fff; text-align: center; white-space: nowrap; letter-spacing: .01em; }
+
+@keyframes hub-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes hub-node-in { from { opacity: 0; scale: .6; } to { opacity: 1; scale: 1; } }
+@keyframes hub-spin { to { transform: rotate(360deg); } }
+@keyframes hub-float { from { translate: 0 -1.1cqw; } to { translate: 0 1.1cqw; } }
+@keyframes hub-ripple { 0% { scale: 1; opacity: .9; } 100% { scale: 1.75; opacity: 0; } }
+/* the pulse leaves the centre and reaches the tile in the first ~0.8s of its 1.2s slot */
+@keyframes hub-flow { 0% { stroke-dashoffset: 22; opacity: 1; } 11% { stroke-dashoffset: -100; opacity: 1; } 12%, 100% { stroke-dashoffset: -100; opacity: 0; } }
+/* ...then the tile lights up for about a second */
+@keyframes hub-glow {
+  0%, 7%, 32%, 100% { border-color: rgba(255, 255, 255, .22); box-shadow: 0 2cqw 5cqw rgba(0, 16, 48, .3), inset 0 1px 0 rgba(255, 255, 255, .18); }
+  11%, 24% { border-color: #12d699; box-shadow: 0 2cqw 5cqw rgba(0, 16, 48, .3), 0 0 4.5cqw rgba(18, 214, 153, .45), inset 0 1px 0 rgba(255, 255, 255, .25); }
+}
+@keyframes hub-ico {
+  0%, 7%, 32%, 100% { background: rgba(18, 214, 153, .16); color: #12d699; }
+  11%, 24% { background: #12d699; color: #06306a; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ps-hub, .hub-ring, .hub-flow, .hub-arm, .hub-core::before, .hub-core::after, .hub-node, .hub-tile, .hub-ico { animation: none; }
+  .hub-core::before, .hub-core::after { display: none; }
+}
+/* The hub needs room beside the text; on narrower screens the service chips below the buttons do its job */
+@media (max-width: 1079px) { .ps-hub { display: none; } }
+
+/* ---------- What we offer ---------- */
+/* Heading and text sit centred against each other, at the same width as the service grid below */
+.ps-intro { padding: 84px 0 80px; }
+.ps-intro-grid {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 88px; align-items: center;
+  max-width: 1400px; margin-inline: auto;
+}
+.ps-intro .eyebrow-blue { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; font-size: 22px; letter-spacing: .1em; }
+.ps-intro .eyebrow-blue::before { content: ""; width: 44px; height: 4px; border-radius: 2px; background: #12d699; }
+.ps-intro .sec-title { font-size: 46px; line-height: 1.12; }
+.ps-intro .sec-title span { display: block; }
+.ps-intro .body-copy { max-width: 720px; padding: 6px 0 6px 40px; border-left: 3px solid #12d699; }
+.ps-intro .body-copy p { font-size: 20px; line-height: 1.7; }
+.ps-intro .body-copy p + p { margin-top: 16px; }
+
+/* ---------- Services ---------- */
+.ps-services { background: var(--bg-soft); }
+.ps-services-intro { max-width: 680px; margin: 22px auto 0; text-align: center; font-size: 19px; line-height: 1.6; color: #5a6680; }
+.ps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; max-width: 1400px; margin: 56px auto 0; }
+.ps-services [id^="svc-"] { scroll-margin-top: 150px; }
+
+.ps-card {
+  position: relative; display: flex; flex-direction: column; overflow: hidden;
+  background: #fff; border: 1px solid #e3e9f2; border-radius: 20px;
+  box-shadow: 0 1px 2px rgba(8, 39, 95, .04), 0 12px 32px rgba(8, 39, 95, .06);
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.ps-card::after {   /* green → blue accent that sweeps along the bottom on hover */
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px;
+  background: linear-gradient(90deg, #00b68a, #1642fd); transform: scaleX(0); transform-origin: left; transition: transform .4s ease;
+}
+.ps-card:hover { transform: translateY(-6px); border-color: #d6e0ee; box-shadow: 0 2px 4px rgba(8, 39, 95, .05), 0 22px 46px rgba(8, 39, 95, .12); }
+.ps-card:hover::after, .ps-card:focus-within::after { transform: scaleX(1); }
+
+/* ---------- Service photos: colour finish + hover "clip" ----------
+   Every photo gets the same grade and a soft navy fade at the bottom so the six read as one set.
+   On hover (or keyboard focus, or scrolling into view on touch screens) each photo plays a ~6s
+   "clip": a slow camera move set per card (--cam / --origin) plus an effect layer that suits
+   the service. Leaving the card eases everything back in 0.7s. */
+.ps-media { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; background: #0b2e64; isolation: isolate; }
+.ps-media img {
+  width: 100%; height: 100%; object-fit: cover;
+  filter: saturate(1.08) contrast(1.06) brightness(.97);
+  transform-origin: var(--origin, 50% 50%);
+  transition: transform .7s cubic-bezier(.22, .61, .36, 1), filter .7s ease;
+}
+.ps-media::after {   /* grade: navy fade at the bottom + faint brand tint */
+  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: linear-gradient(180deg, rgba(8, 39, 95, 0) 45%, rgba(8, 39, 95, .42) 100%), linear-gradient(120deg, rgba(22, 66, 253, .06), rgba(18, 214, 153, .05));
+  transition: opacity .7s ease;
+}
+.ps-card:is(:hover, :focus-within, .playing) .ps-media img {
+  transform: var(--cam, scale(1.1));
+  filter: saturate(1.15) contrast(1.08) brightness(1.02);
+  transition: transform 6s cubic-bezier(.25, .1, .25, 1), filter 1.2s ease;
+}
+.ps-card:is(:hover, :focus-within, .playing) .ps-media::after { opacity: .75; }
+
+/* Camera move for each photo */
+.m-cards      { --origin: 56% 58%; --cam: scale(1.15) translate(-2%, -1.5%); }
+.m-bulk       { --origin: 40% 58%; --cam: scale(1.13) translate(4.5%, -.5%); }   /* mirrored photo: lorry on the left (UK) */
+.m-ev         { --origin: 82% 26%; --cam: scale(1.17) translate(-2.5%, 2%); }
+.m-storage    { --origin: 38% 42%; --cam: scale(1.12) translate(-3.5%, 1.5%); }
+.m-monitoring { --origin: 48% 22%; --cam: scale(1.15) translate(0, 3%); }
+.m-greener    { --origin: 32% 42%; --cam: scale(1.14) rotate(-1.2deg) translate(2%, 0); }
+
+/* Effect layers: hidden at rest, fade in and animate while the clip plays */
+.fx { position: absolute; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .5s ease; }
+.ps-card:is(:hover, :focus-within, .playing) .fx { opacity: 1; }
+.ps-card:not(:hover):not(:focus-within):not(.playing) .fx, .ps-card:not(:hover):not(:focus-within):not(.playing) .fx * { animation-play-state: paused; }
+
+/* Fuel Cards: the blue card itself comes alive — it lifts towards the viewer out of the hand,
+   brightens, casts a soft shadow, and a shine sweeps across its face.
+   How: the photo is stacked three more times, each copy clipped to an outline traced from
+   product-fuel-cards.jpg — the card (thumb left out), its shadow, and the thumb on top so the card
+   stays held. Every layer rides the same camera move as the photo (--cam/--origin); the card, its
+   shadow and the shine then also scale up (the separate `scale` property, applied on top of the
+   camera) so the card grows past its own edges and the still photo underneath never peeks out.
+   At rest every copy sits exactly on the photo, so nothing shows until hover.
+   Re-trace both outlines if the photo is replaced. */
+.m-cards {
+  --card-clip: polygon(40.5% 39.07%, 41.08% 38.2%, 66.54% 38.07%, 67.29% 39.27%, 69.58% 76.87%, 58.54% 78.07%,
+    60.21% 76.07%, 61.75% 74.07%, 62.42% 71.93%, 62.67% 69.27%, 62.29% 67.27%, 61.04% 65.6%, 59.17% 64.07%,
+    56.67% 63.13%, 54.17% 62.93%, 51.67% 63.4%, 49.58% 64.47%, 47.5% 66.13%, 45.42% 68%, 43.33% 70%,
+    41.25% 72.13%, 39.17% 74.33%, 38.83% 74.73%);
+  --thumb-clip: polygon(38.83% 74.73%, 39.17% 74.33%, 41.25% 72.13%, 43.33% 70%, 45.42% 68%, 47.5% 66.13%,
+    49.58% 64.47%, 51.67% 63.4%, 54.17% 62.93%, 56.67% 63.13%, 59.17% 64.07%, 61.04% 65.6%, 62.29% 67.27%,
+    62.67% 69.27%, 62.42% 71.93%, 61.75% 74.07%, 60.21% 76.07%, 58.54% 77.87%, 56.25% 78.4%, 54.69% 79.6%,
+    55% 86.6%, 56.25% 93.6%, 57.75% 103.4%, 15% 103.4%, 15.13% 93.6%, 16.88% 87.1%, 20% 82.8%, 23.13% 80.6%,
+    26.88% 78.6%, 31.25% 75.4%, 35.63% 72.4%, 38.88% 70.6%);
+  --card-pop: 1.05;
+}
+.ps-media img.fx-card, .ps-media img.fx-thumb { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.ps-media img.fx-card { clip-path: var(--card-clip); transition: transform .7s cubic-bezier(.22, .61, .36, 1), scale .7s cubic-bezier(.22, .61, .36, 1), filter .7s ease; }
+.ps-media img.fx-thumb { clip-path: var(--thumb-clip); }
+.ps-card:is(:hover, :focus-within, .playing) .ps-media img.fx-card {
+  scale: var(--card-pop);
+  filter: saturate(1.35) contrast(1.1) brightness(1.12);
+  transition: transform 6s cubic-bezier(.25, .1, .25, 1), scale .9s cubic-bezier(.34, 1.4, .64, 1), filter .9s ease;
+}
+/* soft shadow under the lifted card (blurred copy of the card outline, dropped down-right) */
+.fx-card-shadow, .fx-glint { inset: 0; transform-origin: var(--origin, 50% 50%); transition: opacity .5s ease, transform .7s cubic-bezier(.22, .61, .36, 1), scale .7s cubic-bezier(.22, .61, .36, 1); }
+.fx-card-shadow { filter: blur(7px); }
+.fx-card-shadow i { position: absolute; inset: 0; clip-path: var(--card-clip); background: rgba(4, 18, 48, .55); translate: 1.2% 2.4%; }
+.fx-glint { clip-path: var(--card-clip); mix-blend-mode: screen; z-index: 1; }
+.ps-card:is(:hover, :focus-within, .playing) :is(.fx-card-shadow, .fx-glint) {
+  transform: var(--cam, scale(1.1)); scale: var(--card-pop);
+  transition: opacity .5s ease, transform 6s cubic-bezier(.25, .1, .25, 1), scale .9s cubic-bezier(.34, 1.4, .64, 1);
+}
+/* the shine: a bright diagonal streak with a softer trailing glow */
+.fx-glint::before {
+  content: ""; position: absolute; top: 30%; bottom: 15%; width: 20%; left: 18%;
+  background: linear-gradient(105deg, transparent 0 25%, rgba(255, 255, 255, .25) 38%, rgba(255, 255, 255, .95) 50%, rgba(255, 255, 255, .25) 62%, transparent 75% 100%);
+  animation: glint 2.4s cubic-bezier(.45, 0, .25, 1) .5s infinite;
+}
+@keyframes glint { 0% { left: 18%; } 60%, 100% { left: 72%; } }
+
+/* Bulk Fuel: the setting sun flares and breathes */
+.fx-sun { left: 35%; top: 31%; width: 46%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; mix-blend-mode: screen;
+  background: radial-gradient(circle, rgba(255, 236, 170, .95) 0%, rgba(255, 196, 92, .55) 18%, rgba(255, 170, 60, .18) 42%, transparent 68%); animation: sun 3.2s ease-in-out infinite; }
+@keyframes sun { 0%, 100% { transform: translate(-50%, -50%) scale(.85); opacity: .75; } 50% { transform: translate(-50%, -50%) scale(1.12); opacity: 1; } }
+.fx-flare { left: 0; top: 0; width: 100%; height: 100%; mix-blend-mode: screen;
+  background: radial-gradient(circle at 48% 52%, rgba(255, 220, 150, .35) 0 2.2%, transparent 2.6%), radial-gradient(circle at 56% 64%, rgba(160, 220, 255, .28) 0 1.4%, transparent 1.8%), radial-gradient(circle at 64% 76%, rgba(255, 200, 140, .22) 0 3.2%, transparent 3.6%); animation: flare 6s ease-in-out infinite; }
+@keyframes flare { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(3%, 2%); } }
+
+/* EV Solutions: the charge light pulses; soft bokeh drifts up */
+.fx-charge { left: 84%; top: 25%; width: 16%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; mix-blend-mode: screen;
+  background: radial-gradient(circle, rgba(63, 255, 208, .95) 0%, rgba(18, 214, 153, .55) 30%, transparent 70%); animation: charge 1.6s ease-in-out infinite; }
+@keyframes charge { 0%, 100% { transform: translate(-50%, -50%) scale(.7); opacity: .45; } 50% { transform: translate(-50%, -50%) scale(1.25); opacity: 1; } }
+.fx-bokeh { left: 0; top: 0; width: 60%; height: 100%; mix-blend-mode: screen;
+  background: radial-gradient(circle at 18% 70%, rgba(220, 255, 230, .55) 0 3%, transparent 3.6%), radial-gradient(circle at 42% 85%, rgba(220, 255, 230, .4) 0 2%, transparent 2.5%), radial-gradient(circle at 30% 40%, rgba(200, 255, 220, .35) 0 4%, transparent 4.8%), radial-gradient(circle at 60% 60%, rgba(220, 255, 230, .35) 0 2.6%, transparent 3.2%);
+  animation: bokeh 6s linear infinite; }
+@keyframes bokeh { from { transform: translateY(8%); } to { transform: translateY(-14%); } }
+
+/* Fuel Storage + Monitoring: a slow band of sunlight crosses the tanks */
+.fx-sweep { inset: 0; mix-blend-mode: soft-light; background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, .75) 46%, transparent 62%); background-size: 260% 100%; animation: sweep 4.5s ease-in-out .3s infinite; }
+@keyframes sweep { 0% { background-position: 120% 0; } 60%, 100% { background-position: -40% 0; } }
+
+/* Monitoring Devices: radar rings and a status light from the sensor on top of the tank */
+.fx-ping { left: 48%; top: 11%; width: 0; height: 0; }
+.fx-ping i { position: absolute; left: 0; top: 0; width: 46px; height: 46px; margin: -23px 0 0 -23px; border: 2px solid rgba(18, 214, 153, .9); border-radius: 50%; animation: ping 2.4s cubic-bezier(.2, .6, .35, 1) infinite; }
+.fx-ping i:nth-child(2) { animation-delay: .8s; }
+.fx-ping i:nth-child(3) { animation-delay: 1.6s; }
+.fx-ping b { position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: #12d699; box-shadow: 0 0 10px 3px rgba(18, 214, 153, .8); animation: led 1.2s steps(2, jump-none) infinite; }
+@keyframes ping { 0% { transform: scale(.2); opacity: 1; } 100% { transform: scale(3.4); opacity: 0; } }
+@keyframes led { 0% { opacity: 1; } 100% { opacity: .25; } }
+
+/* Greener Fuels: sun rays turn slowly; light motes float up */
+.fx-rays { right: -30%; top: -60%; width: 110%; aspect-ratio: 1; mix-blend-mode: screen; border-radius: 50%;
+  background: repeating-conic-gradient(from 200deg, rgba(255, 250, 210, .32) 0deg 4deg, transparent 4deg 13deg);
+  -webkit-mask: radial-gradient(circle, #000 0%, transparent 68%); mask: radial-gradient(circle, #000 0%, transparent 68%);
+  animation: rays 14s linear infinite; }
+@keyframes rays { to { transform: rotate(40deg); } }
+.fx-motes { inset: 0; mix-blend-mode: screen;
+  background: radial-gradient(circle at 20% 80%, rgba(255, 255, 220, .8) 0 .5%, transparent .9%), radial-gradient(circle at 55% 70%, rgba(255, 255, 220, .7) 0 .4%, transparent .8%), radial-gradient(circle at 75% 85%, rgba(255, 255, 220, .7) 0 .6%, transparent 1%), radial-gradient(circle at 38% 55%, rgba(255, 255, 220, .6) 0 .4%, transparent .8%), radial-gradient(circle at 85% 60%, rgba(255, 255, 220, .6) 0 .5%, transparent .9%);
+  animation: motes 6s ease-in-out infinite; }
+@keyframes motes { 0% { transform: translate(0, 6%); } 50% { transform: translate(-2%, -6%); } 100% { transform: translate(0, 6%); } }
+
+.ps-tag {
+  position: absolute; top: 16px; left: 16px; padding: 5px 11px; border-radius: 999px;
+  background: #12d699; color: #06204a; font-family: var(--font-display); font-weight: 600; font-size: 12px; letter-spacing: .06em;
+}
+.ps-ico {   /* sits inside .ps-body, overlapping the photo's bottom edge */
+  position: absolute; left: 28px; top: -30px;
+  display: grid; place-items: center; width: 60px; height: 60px; border-radius: 16px;
+  background: var(--navy); color: #12d699; box-shadow: 0 10px 22px rgba(8, 39, 95, .25);
+  transition: background-color .25s, color .25s, transform .25s;
+}
+.ps-ico svg { width: 30px; height: 30px; }
+.ps-ico.green { background: #12d699; color: var(--navy); }
+.ps-card:hover .ps-ico { transform: translateY(-3px); }
+
+.ps-body { position: relative; display: flex; flex-direction: column; flex: 1; padding: 46px 30px 30px; }
+.ps-body h3 { font-family: var(--font-display); font-weight: 600; font-size: 24px; line-height: 1.2; color: var(--navy); }
+.ps-body h3 a { transition: color .2s; }
+.ps-body h3 a:hover { color: var(--blue-link); }
+.ps-body p { margin-top: 12px; font-size: 17px; line-height: 1.6; color: #5a6680; }
+.ps-body sub { font-size: .7em; }
+.ps-more {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 22px;
+  font-weight: 800; font-size: 15.5px; color: var(--blue-link);
+}
+.ps-more svg { width: 15px; height: 15px; transition: transform .2s; }
+.ps-more:hover svg, .ps-card:hover .ps-more svg { transform: translateX(4px); }
+
+/* ---------- Partners ---------- */
+.ps-partners { padding: 48px 0 88px; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1400px) {
+  .ps-grid { gap: 24px; }
+  .ps-body { padding: 44px 24px 26px; }
+}
+@media (max-width: 1100px) {
+  .ps-intro { padding: 64px 0 56px; }
+  .ps-intro-grid { grid-template-columns: 1fr; gap: 28px; }
+  .ps-intro .body-copy { padding-left: 24px; }
+  .ps-grid { grid-template-columns: 1fr 1fr; }
+  .ps-services [id^="svc-"] { scroll-margin-top: 90px; }
+  .ps-partners { padding: 56px 0 72px; }
+}
+@media (max-width: 640px) {
+  .ps-hero-actions .btn-glow, .ps-ghost { width: 100%; justify-content: center; }
+  .ps-jump { margin-top: 28px; }
+  .ps-jump a { font-size: 14px; padding: 8px 13px; }
+  .ps-intro .body-copy p { font-size: 17px; }
+  .ps-intro .eyebrow-blue { font-size: 17px; gap: 10px; }
+  .ps-intro .eyebrow-blue::before { width: 32px; }
+  .ps-intro .sec-title { font-size: 32px; }
+  .ps-intro .body-copy { padding-left: 18px; }
+  .ps-services-intro { font-size: 17px; }
+  .ps-grid { grid-template-columns: 1fr; gap: 22px; margin-top: 40px; }
+  .ps-body h3 { font-size: 22px; }
+  .ps-body p { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ps-card, .ps-card::after, .ps-media img, .ps-ico, .ps-jump a { transition: none; }
+  .ps-card:hover, .ps-card:hover .ps-ico { transform: none; }
+  .ps-card:is(:hover, :focus-within, .playing) .ps-media img, .ps-card:is(:hover, :focus-within, .playing) .ps-media img.fx-card { transform: none; scale: none; }
+  .fx { display: none; }   /* keep the colour finish, skip the motion */
+}

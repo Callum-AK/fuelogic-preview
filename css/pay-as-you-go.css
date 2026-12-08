@@ -1,0 +1,36 @@
+/* Fuelogic — Pay as you GO card page.
+   Uses the single-card layout from css/uk-fuels.css (which builds on css/shell-card.css), like the
+   Keyfuels and Supermarket pages. This card has no "site brands" section, so the panel is:
+   card + key facts across the top, description beside features, then further information full width. */
+
+.pg-panel { grid-template-areas: "head head" "desc feat" "further further"; }
+.pg-panel .uf-features { border-left: 1px solid #edf1f7; }
+.pg-panel .uf-features .sc-features { grid-template-columns: 1fr 1fr; }
+
+/* "New" flag on the card art (the live page marks this card as new) */
+.pg-panel .sc-art { position: relative; }
+.pg-new { position: absolute; z-index: 2; top: -10px; right: -10px; padding: 6px 12px; border-radius: 999px; background: var(--green); color: #fff; font: 800 11.5px/1 var(--font-body); letter-spacing: .08em; text-transform: uppercase; box-shadow: 0 6px 14px rgba(0, 182, 138, .35); }
+
+/* The "GO — our pay as you go account" logo from the live page, in place of a second figure */
+.uf-stats .pg-go { display: grid; place-items: center; padding: 16px 20px; border-radius: 16px; background: #f1f5fb; }
+.pg-go img { width: 100%; max-width: 210px; height: auto; }
+
+/* Further information: five points as an even grid of small icon tiles */
+.pg-info { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+.pg-info li { display: flex; flex-direction: column; gap: 12px; padding: 18px; border-radius: 14px; background: #f6f8fc; font-size: 15.5px; font-weight: 600; line-height: 1.45; color: #2a3550; }
+.pg-info .ico { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 11px; background: var(--navy); color: #12d699; }
+.pg-info .ico svg { width: 20px; height: 20px; }
+
+@media (max-width: 1500px) {
+  .pg-info { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 1100px) {
+  .pg-panel { grid-template-areas: "head" "desc" "feat" "further"; }
+  .pg-panel .uf-features { border-left: 0; }
+  .pg-info { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .pg-panel .uf-features .sc-features, .pg-info { grid-template-columns: 1fr; }
+  .pg-info li { flex-direction: row; align-items: center; }
+  .pg-info .ico { flex-shrink: 0; }
+}
