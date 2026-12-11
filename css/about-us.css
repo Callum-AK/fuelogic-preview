@@ -181,8 +181,13 @@
 
 /* ---------- Rebrand ---------- */
 .rebrand { background: var(--bg-soft); overflow-x: clip; }   /* the rotating orbit's corners must not widen the page */
+/* Kept compact: the orbit square already has breathing room round the logo, so the section needs little padding,
+   and the sections either side give up some of their padding next to it too. */
+.sec.rebrand { padding: 36px 0; }
+.sec.today { padding-bottom: 56px; }
+.sec.known { padding-top: 64px; }
 .rebrand-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 80px; align-items: center; }
-.brand-mark { position: relative; display: grid; place-items: center; aspect-ratio: 1 / 1; width: 100%; max-width: 560px; margin-inline: auto; container-type: inline-size; }
+.brand-mark { position: relative; display: grid; place-items: center; aspect-ratio: 1 / 1; width: 100%; max-width: 500px; margin-inline: auto; container-type: inline-size; }
 .brand-mark::before { content: ""; position: absolute; inset: 8%; border-radius: 50%; background: radial-gradient(circle, rgba(0, 182, 138, .14), rgba(22, 66, 253, .06) 60%, transparent 70%); }
 .brand-mark img { position: relative; width: 52%; }
 /* Orbit: the ring turns once every 30s; each label sits on the ring at angle --a and spins
@@ -247,6 +252,8 @@
   .subnav { top: 70px; }
   .ph-band, .ph-pin { opacity: .35; }
   .story-grid, .today-grid, .rebrand-grid { grid-template-columns: 1fr; gap: 48px; }
+  .rebrand-grid { gap: 20px; }
+  .sec.rebrand { padding: 28px 0 48px; }
   .leo-lia { padding: 52px 0; }
   .leo-grid { grid-template-columns: 1fr; gap: 28px; }
   .leo-photo { max-width: 380px; width: 100%; margin-inline: auto; }
@@ -287,6 +294,9 @@
   .partner-row { grid-template-columns: 1fr 1fr; gap: 20px; }
   .known-grid { grid-template-columns: 1fr; }
   .brand-chip { font-size: 14px; padding: 8px 14px; }
+  .sec.today { padding-bottom: 44px; }
+  .sec.known { padding-top: 48px; }
+  .sec.rebrand { padding: 20px 0 40px; }
   .sec.story { padding: 40px 0; }
   .ceo-frame { max-width: 320px; padding: 0 12px 12px 0; }
   .ceo-frame::before { inset: 12px 0 0 12px; border-radius: 20px; }

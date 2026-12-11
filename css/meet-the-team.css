@@ -44,7 +44,7 @@
 /* Founder: a full-width feature card above the rest of the senior team */
 /* Senior team cards are wider, so a landscape crop keeps them from towering over the page */
 .team-grid.cols-3 .person:not(.founder) .portrait { aspect-ratio: 5 / 4; }
-.team-grid.cols-3 .person:not(.founder) .portrait img { object-position: 50% 15%; }
+.team-grid.cols-3 .person:not(.founder) .portrait img { object-fit: contain; object-position: 50% 100%; } /* whole portrait, sat on the bottom edge */
 
 .person.founder { grid-column: 1 / -1; flex-direction: row; }
 .person.founder .portrait { flex: 0 0 360px; aspect-ratio: 1 / 1; }

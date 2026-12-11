@@ -166,6 +166,19 @@
         ['.ad-advisor-actions > *', 'up', 110, 300]
       ]
     },
+    'insurance.html': {                   // business insurance: covers tick off down the list, partner reasons pop in, stories rise like cards
+      count: '.in-cover-panel h3 small',                          // 40 types · 5 types of cover
+      items: [
+        ['.in-facts li', 'pop', 110, 500],
+        ['.in-chips li', 'pop', 100, 250],
+        ['.in-cover-list li', 'tick', 35, 150],                   // every type of cover checks off in turn
+        ['.in-split-photo > img', 'wipe'],
+        ['.in-pa-points li', 'pop', 110, 500],
+        ['.in-steps li', 'left', 130, 250],                        // form → schedules → expert
+        ['.in-story', 'up', 110, 100],
+        ['.in-advisor-actions > *', 'up', 110, 300]
+      ]
+    },
     'fuel-solutions.html': {              // the product range: tiles pop in one by one, photos rise, ticks check off, the stations count up
       count: '.fs-stat-num',                                      // 3,000+ fuel stations
       items: [

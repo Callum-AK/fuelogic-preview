@@ -194,7 +194,7 @@
 .m-bulk       { --origin: 40% 58%; --cam: scale(1.13) translate(4.5%, -.5%); }   /* mirrored photo: lorry on the left (UK) */
 .m-ev         { --origin: 82% 26%; --cam: scale(1.17) translate(-2.5%, 2%); }
 .m-storage    { --origin: 38% 42%; --cam: scale(1.12) translate(-3.5%, 1.5%); }
-.m-monitoring { --origin: 48% 22%; --cam: scale(1.15) translate(0, 3%); }
+.m-monitoring { --origin: 54.4% 9.6%; --cam: scale(1.12); }   /* zooms in centred on the grey level monitor on top of the tank */
 .m-greener    { --origin: 32% 42%; --cam: scale(1.14) rotate(-1.2deg) translate(2%, 0); }
 
 /* Effect layers: hidden at rest, fade in and animate while the clip plays */
@@ -265,18 +265,61 @@
   animation: bokeh 6s linear infinite; }
 @keyframes bokeh { from { transform: translateY(8%); } to { transform: translateY(-14%); } }
 
-/* Fuel Storage + Monitoring: a slow band of sunlight crosses the tanks */
+/* Fuel Storage: a slow band of sunlight crosses the tanks */
 .fx-sweep { inset: 0; mix-blend-mode: soft-light; background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, .75) 46%, transparent 62%); background-size: 260% 100%; animation: sweep 4.5s ease-in-out .3s infinite; }
 @keyframes sweep { 0% { background-position: 120% 0; } 60%, 100% { background-position: -40% 0; } }
 
-/* Monitoring Devices: radar rings and a status light from the sensor on top of the tank */
-.fx-ping { left: 48%; top: 11%; width: 0; height: 0; }
-.fx-ping i { position: absolute; left: 0; top: 0; width: 46px; height: 46px; margin: -23px 0 0 -23px; border: 2px solid rgba(18, 214, 153, .9); border-radius: 50%; animation: ping 2.4s cubic-bezier(.2, .6, .35, 1) infinite; }
-.fx-ping i:nth-child(2) { animation-delay: .8s; }
-.fx-ping i:nth-child(3) { animation-delay: 1.6s; }
-.fx-ping b { position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: #12d699; box-shadow: 0 0 10px 3px rgba(18, 214, 153, .8); animation: led 1.2s steps(2, jump-none) infinite; }
-@keyframes ping { 0% { transform: scale(.2); opacity: 1; } 100% { transform: scale(3.4); opacity: 0; } }
-@keyframes led { 0% { opacity: 1; } 100% { opacity: .25; } }
+/* Monitoring Devices: a live reading from the level monitor on top of the tank.
+   The camera zooms in centred on the grey level monitor on top of the tank (54.4% 9.6% of the frame), so
+   the monitor stays put while the photo moves; a sensor light comes on there, a thin line draws down to a
+   navy "ilogic · Live" card, and the tank level counts up to 72% as its bar fills.
+   Everything plays in sequence on hover and drops away at once when the pointer leaves.
+   Sizes are in cqw (the photo's width) so the card scales with the photo. */
+.m-monitoring { container-type: inline-size; }
+@property --mon-lvl { syntax: "<integer>"; inherits: false; initial-value: 0; }
+.fx-monitor { inset: 0; }
+.mon-link { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.mon-link line {
+  stroke: #12d699; stroke-width: .6; stroke-linecap: round;   /* the 160x100 viewBox matches the 16:10 photo, so it scales evenly */
+  stroke-dasharray: 1; stroke-dashoffset: 1; filter: drop-shadow(0 0 1.5px rgba(4, 18, 48, .55)); transition: stroke-dashoffset .2s ease;
+}
+.mon-beacon {   /* sits on the grey monitor on top of the tank */
+  position: absolute; left: 54.4%; top: 9.6%; width: 2.4cqw; height: 2.4cqw; translate: -50% -50%;
+  border-radius: 50%; background: #12d699; border: 2px solid #fff;
+  box-shadow: 0 0 0 .5cqw rgba(18, 214, 153, .25), 0 .5cqw 1.4cqw rgba(4, 18, 48, .4);
+  opacity: 0; scale: .5; transition: opacity .2s ease, scale .2s ease;
+}
+.mon-beacon i { position: absolute; inset: -2px; border-radius: 50%; border: 2px solid rgba(18, 214, 153, .8); animation: mon-pulse 2.2s cubic-bezier(.2, .6, .35, 1) infinite; }
+.mon-card {
+  position: absolute; left: 10%; top: 32%; width: 38cqw; box-sizing: border-box;
+  display: flex; flex-direction: column; gap: .9cqw; padding: 2.2cqw 2.4cqw 2.4cqw;
+  border: 1px solid rgba(255, 255, 255, .16); border-radius: 2cqw;
+  background: linear-gradient(160deg, rgba(10, 46, 104, .9), rgba(4, 26, 64, .88));
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  box-shadow: 0 2cqw 5cqw rgba(4, 18, 48, .4); color: #fff;
+  opacity: 0; translate: 0 1.6cqw; transition: opacity .2s ease, translate .2s ease;
+}
+.mon-head { display: flex; align-items: center; justify-content: space-between; }
+.mon-head b { font-family: var(--font-display); font-weight: 600; font-size: max(11px, 3cqw); letter-spacing: .02em; color: #12d699; }
+.mon-head em {
+  display: inline-flex; align-items: center; gap: .7cqw; padding: .3cqw 1.1cqw; border-radius: 99px;
+  background: rgba(18, 214, 153, .15); font-style: normal; font-weight: 700; font-size: max(10px, 2.3cqw); color: #bff5e4;
+}
+.mon-head em::before { content: ""; width: 1cqw; height: 1cqw; border-radius: 50%; background: #12d699; animation: mon-live 1.6s ease-in-out infinite; }
+.mon-label { margin-top: .4cqw; font-weight: 600; font-size: max(10px, 2.5cqw); color: rgba(255, 255, 255, .75); }
+.mon-value { counter-reset: mon var(--mon-lvl); font-family: var(--font-display); font-weight: 600; font-size: max(22px, 7.4cqw); line-height: 1; transition: --mon-lvl .2s ease; }
+.mon-value::after { content: counter(mon) "%"; }
+.mon-bar { height: 1.1cqw; margin-top: .4cqw; border-radius: 99px; background: rgba(255, 255, 255, .14); overflow: hidden; }
+.mon-bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #12d699, #4d95d8); transform-origin: left; scale: 0 1; transition: scale .2s ease; }
+
+/* the sequence: zoom → sensor light → line → card → reading */
+.ps-card:is(:hover, :focus-within, .playing) .mon-beacon { opacity: 1; scale: 1; transition: opacity .35s ease .15s, scale .45s cubic-bezier(.34, 1.56, .64, 1) .15s; }
+.ps-card:is(:hover, :focus-within, .playing) .mon-link line { stroke-dashoffset: 0; transition: stroke-dashoffset .45s cubic-bezier(.4, 0, .2, 1) .45s; }
+.ps-card:is(:hover, :focus-within, .playing) .mon-card { opacity: 1; translate: 0 0; transition: opacity .45s ease .8s, translate .55s cubic-bezier(.22, .61, .36, 1) .8s; }
+.ps-card:is(:hover, :focus-within, .playing) .mon-value { --mon-lvl: 72; transition: --mon-lvl 1.6s cubic-bezier(.2, .7, .2, 1) 1.05s; }
+.ps-card:is(:hover, :focus-within, .playing) .mon-bar i { scale: .72 1; transition: scale 1.6s cubic-bezier(.2, .7, .2, 1) 1.05s; }
+@keyframes mon-pulse { 0% { scale: 1; opacity: .9; } 100% { scale: 3.2; opacity: 0; } }
+@keyframes mon-live { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
 
 /* Greener Fuels: sun rays turn slowly; light motes float up */
 .fx-rays { right: -30%; top: -60%; width: 110%; aspect-ratio: 1; mix-blend-mode: screen; border-radius: 50%;
