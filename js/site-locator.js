@@ -1,5 +1,5 @@
 /* Fuelogic — Site Locator banner: the animated UK map (drawing, roads and traffic are CSS/SVG in css/site-locator.css).
-   This script: drops the fuel-station pins in a wave spreading out from Fuelogic HQ (Braintree), then every couple of
+   This script: drops the fuel-station pins in a wave spreading out from Fuelogic HQ (Kelvedon), then every couple of
    seconds a station pulses and shows its town; hovering (or tapping) a station shows its name, and clicking one jumps to
    the real locator map (#locator). Animation pauses while the banner is off screen. Reduced motion: map shown finished,
    no traffic or pulses; hover labels still work. */

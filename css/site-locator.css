@@ -17,7 +17,7 @@
 
 /* ---------- Hero: animated UK map (js/site-locator.js) ----------
    In place of the brand pin, on the right of the banner. Timeline: coastline draws (0.3–2.5s) → dot-matrix land fades
-   in (1.3s) → roads draw (1.8–3.4s) → station pins drop in a wave from Braintree (from 2.3s) → traffic flows (from 4s). */
+   in (1.3s) → roads draw (1.8–3.4s) → station pins drop in a wave from Kelvedon (from 2.3s) → traffic flows (from 4s). */
 .sl-hero { min-height: 720px; }
 .sl-uk-wrap {
   position: absolute; z-index: 3; inset: 0; width: var(--wrap); margin-inline: auto; pointer-events: none;
