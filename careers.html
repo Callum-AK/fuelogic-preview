@@ -580,7 +580,9 @@
         <h2 class="sec-title">We&rsquo;d love to <span>hear from you.</span></h2>
         <p class="cr-form-intro">If you&rsquo;re interested in joining our team, send us your details and upload your CV. Fields marked <span class="req" aria-hidden="true">*</span> are required.</p>
 
-        <form class="cr-form" id="careers-form" novalidate>
+        <form class="cr-form" id="careers-form" data-endpoint="/api/careers" novalidate>
+          <!-- Left empty by people; bots fill it in and their submissions are dropped -->
+          <div class="cr-hp" aria-hidden="true"><label>Website <input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
           <div class="cr-fields">
             <div class="cr-field">
               <label for="c-first">First name <span class="req" aria-hidden="true">*</span></label>
@@ -634,6 +636,7 @@
             </div>
           </div>
           <p class="cr-privacy"><svg aria-hidden="true"><use href="#c-lock"/></svg><span>Your details and CV are only used to review your application. See our <a href="#">Privacy Policy</a>.</span></p>
+          <p class="cr-send-err" id="c-send-err" role="alert" tabindex="-1" hidden>Sorry, your application couldn&rsquo;t be sent just now. Please try again, or call us on <a href="tel:01376574410">01376 574 410</a> or email <a href="mailto:info@fuelogic.co.uk">info@fuelogic.co.uk</a>.</p>
           <button class="btn-glow cr-submit" type="submit"><span>Submit application</span><svg viewBox="0 0 60 60" aria-hidden="true"><use href="#i-chevron"/></svg></button>
         </form>
 
@@ -641,6 +644,7 @@
           <span class="cr-done-tick"><svg aria-hidden="true"><use href="#c-check"/></svg></span>
           <h3 tabindex="-1">Thank you for applying!</h3>
           <p>We&rsquo;ve received your application<span class="cr-done-role"></span>. Our team will review your CV and be in touch soon.</p>
+          <p class="cr-done-ref" hidden>Your reference: <strong></strong></p>
           <a class="cr-link" href="#vacancies">Back to vacancies</a>
         </div>
       </div>

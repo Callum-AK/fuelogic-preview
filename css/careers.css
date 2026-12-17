@@ -291,6 +291,16 @@
 .cr-privacy a { color: var(--blue-link); text-decoration: underline; text-underline-offset: 2px; }
 .cr-submit { width: auto; height: 54px; margin: 28px 0 0; padding: 0 38px; border: 0; cursor: pointer; font: inherit; font-weight: 700; }
 .cr-submit:focus-visible { outline: 3px solid #1642fd; outline-offset: 3px; }
+/* Sending state, send error and anti-spam box (see js/careers.js) */
+.cr-hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.cr-form { position: relative; }
+.cr-send-err { margin-top: 22px; padding: 14px 16px; border: 1.5px solid #f1c3c3; border-radius: 12px; background: #fff5f5; font-weight: 600; font-size: 15px; line-height: 1.5; color: #9b2c2c; outline: none; }
+.cr-send-err a { color: #9b2c2c; text-decoration: underline; text-underline-offset: 2px; }
+.cr-submit.is-sending { pointer-events: none; opacity: .85; }
+.cr-submit.is-sending svg { display: none; }
+.cr-submit.is-sending::before { content: ""; width: 16px; height: 16px; margin-right: 10px; border: 2.5px solid rgba(255, 255, 255, .45); border-top-color: #fff; border-radius: 50%; animation: cr-spin .8s linear infinite; }
+.cr-done .cr-done-ref { margin-top: 14px; font-size: 15.5px; color: #5a6680; }
+.cr-done .cr-done-ref strong { color: var(--navy); letter-spacing: .02em; }
 
 .cr-done { padding: 34px 8px 6px; text-align: center; }
 .cr-done-tick { display: inline-grid; place-items: center; width: 92px; height: 92px; border-radius: 50%; background: #12d699; color: #fff; box-shadow: 0 0 0 12px rgba(18, 214, 153, .15); animation: cr-pop .6s cubic-bezier(.34, 1.56, .64, 1) both; }

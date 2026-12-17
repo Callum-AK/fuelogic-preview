@@ -4,9 +4,8 @@
    - "Apply" on a vacancy picks that role in the form and takes you there
    - Application form: required fields, email check, CV upload (PDF/Word, max 15MB, drag & drop)
 
-   NOTE: the form is not connected to an email or form service yet. On a valid submit it shows the
-   thank-you message only. To make it live, send `new FormData(form)` (it includes the CV file) to your
-   form handler in submitApplication() below.                                                          */
+   - Sending: posts the answers + CV (multipart) to /api/careers; serve.ps1 + server/careers-mail.ps1 email them
+     from noreply@fuelogic.co.uk to the inbox in server/mail-settings.json, with the CV and a PDF copy attached.  */
 (function () {
   'use strict';
   const $ = (s, c = document) => c.querySelector(s);
@@ -146,12 +145,45 @@
       if (first === fileInput) fileInput.focus({ preventScroll: true });
       return;
     }
-    submitApplication(new FormData(form));
+    submitApplication();
   });
 
-  function submitApplication(data) {
-    // Not connected yet — see the note at the top of this file. `data` already holds every field and the CV.
-    void data;
+  // Sending: the answers + CV go to the local server (serve.ps1 → server/careers-mail.ps1), which emails them
+  // with the CV and a PDF copy of the application attached.
+  const submitBtn = $('.cr-submit', form);
+  const submitLabel = $('span', submitBtn);
+  const sendErr = $('#c-send-err');
+  let sending = false;
+  async function submitApplication() {
+    if (sending) return;
+    sending = true;
+    sendErr.hidden = true;
+    submitBtn.classList.add('is-sending'); submitBtn.setAttribute('aria-disabled', 'true');
+    submitLabel.textContent = 'Sending…';
+
+    const data = new FormData();
+    ['first_name', 'last_name', 'role', 'email', 'phone', 'website']
+      .forEach(n => data.append(n, form.elements[n] ? form.elements[n].value.trim() : ''));
+    data.append('cv', cvFile, cvFile.name);
+
+    let ok = false, reference = '';
+    try {
+      const res = await fetch(form.dataset.endpoint || '/api/careers', { method: 'POST', body: data });
+      const out = await res.json().catch(() => ({}));
+      ok = res.ok && out.ok === true;
+      reference = out.reference || '';
+    } catch (err) { ok = false; }
+
+    sending = false;
+    submitBtn.classList.remove('is-sending'); submitBtn.removeAttribute('aria-disabled');
+    submitLabel.textContent = 'Submit application';
+    if (!ok) { sendErr.hidden = false; sendErr.focus(); return; }       // their answers and CV stay in the form
+    showDone(reference);
+  }
+
+  function showDone(reference) {
+    const ref = $('.cr-done-ref', done);
+    $('strong', ref).textContent = reference; ref.hidden = !reference;
     $('.cr-done-role', done).textContent = role.value ? ' for ' + role.value : '';
     form.hidden = true; done.hidden = false;
     card.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
