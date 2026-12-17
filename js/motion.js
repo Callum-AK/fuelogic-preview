@@ -16,21 +16,21 @@
 
   // ------------------------------------------------------------------ page-specific moments
   // items: [selector, variant, stepMs, baseDelayMs]  → elements sharing a parent stagger together
-  // stepper: [gridSel, iconSel] → progress line through a row of steps, each lit as the line reaches it
+  // stepper: [gridSel, iconSel, { whole: true }?] → progress line through a row of steps, each lit as the line reaches it
+  //          (whole: fill the line and light every step once the entire row is on screen)
   const PAGES = {
     'homepage-new-design.html': {        // fuel cost management overview
       items: [
         ['.analyse-band .analyse-item', 'left', 120],          // what we analyse, one after another
-        ['.sector-list > div', 'pop', 70],                       // many sectors, one by one
         ['.testimonials .office', 'wipe-left'],
         ['.approach-top > p', 'up', 0, 200]
       ],
       stepper: [['.steps', 'img']],                              // Analyse → Identify → Recommend → Source → Manage
-      draw: '.sectors-note svg path',                            // "Same savings." underline writes itself
       heroAfterIntro: true
     },
     'about-us.html': {                    // company story, values, what we're known for
-      items: [['.ph-values > span', 'pop', 110, 450], ['.fact', 'up', 140], ['.pv', 'pop', 140], ['.brand-chip', 'pop', 90], ['.leo-role', 'up', 140], ['.feature', 'up', 120]],
+      items: [['.ph-values > span', 'pop', 110, 450], ['.fact', 'up', 140], ['.pv', 'pop', 140], ['.brand-chip', 'pop', 90], ['.leo-role', 'up', 140], ['.feature', 'up', 120], ['.sector-list > div', 'pop', 70]],
+      draw: '.sectors-note svg path',                            // "Same savings." underline writes itself
       count: '.fact'                                              // 2009 · 25 years
     },
     'careers.html': {                     // joining the team: perks pop up, vacancies line up like a job board
@@ -265,7 +265,7 @@
     },
     'greener-fuels.html': {               // growing greener: options sprout, benefits tick off, offsetting step by step
       items: [['.gf-option', 'pop', 100], ['.bf-trust li', 'pop', 110, 500], ['.gf-photo', 'wipe'], ['.gf-adv-list li', 'tick', 80]],
-      stepper: [['.gf-steps', '.gf-step-num']],
+      stepper: [['.gf-steps', '.gf-step-num', { whole: true }]],  // all 4 steps light once the row is fully in view
       count: '.gf-stat',                                          // up to 90% lower emissions
       heroAfterIntro: true                                        // banner copy waits for the seedling intro (css/eco-intro.css)
     },
@@ -487,7 +487,7 @@
 
   // ------------------------------------------------------------------ PAGE: step progress lines
   const steppers = [];
-  (cfg.stepper || []).forEach(([gridSel, icoSel]) => $$(gridSel).forEach(grid => {
+  (cfg.stepper || []).forEach(([gridSel, icoSel, opts]) => $$(gridSel).forEach(grid => {
     const steps = [...grid.children];
     const icons = steps.map(s => s.querySelector(icoSel)).filter(Boolean);
     if (icons.length < 2) return;
@@ -497,7 +497,8 @@
     line.appendChild(document.createElement('i'));
     grid.prepend(line);
     steps.forEach((s, i) => { s.dataset.m = 'pop'; s.style.setProperty('--m-i', 0); animated.add(s); });
-    const st = { grid, steps, icons, line, lit: -1 };
+    const st = { grid, steps, icons, line, lit: -1, whole: !!(opts && opts.whole) };
+    if (st.whole) line.classList.add('m-stepline-ease');
     // Measure with offsets (not getBoundingClientRect) so the line lines up with where the icons settle,
     // even if the steps are still mid slide-in when this runs.
     const offsetIn = el => { let x = 0, y = 0; for (let n = el; n && n !== grid; n = n.offsetParent) { x += n.offsetLeft; y += n.offsetTop; } return { x, y }; };
@@ -525,9 +526,22 @@
     const vh = window.innerHeight;
     steppers.forEach(st => {
       const r = st.grid.getBoundingClientRect();
-      const p = Math.max(0, Math.min(1, (vh * .88 - r.top) / (vh * .45)));
-      st.line.style.setProperty('--p', p.toFixed(3));
+      let p = Math.max(0, Math.min(1, (vh * .88 - r.top) / (vh * .45)));
       const n = st.steps.length;
+      // { whole: true }: once the entire row is on screen (e.g. arriving from a link), the line runs to the end
+      // and the remaining steps light in turn as it reaches them, instead of waiting for more scroll.
+      if (st.whole && (st.full || (r.top >= 0 && r.bottom <= vh))) {
+        if (!st.full) {
+          st.full = true;
+          const from = p;
+          st.steps.forEach((s, i) => {
+            const at = st.sameRow ? i / (n - 1) : 0;
+            if (at > from) setTimeout(() => { if (!s.classList.contains('m-in')) { s.classList.add('m-in'); settle(s, 1200); } }, (at - from) * 900);
+          });
+        }
+        p = 1;
+      }
+      st.line.style.setProperty('--p', p.toFixed(3));
       st.steps.forEach((s, i) => {
         const at = st.sameRow ? i / (n - 1) : 0;
         if (p >= Math.min(at, .999) && !s.classList.contains('m-in')) { s.classList.add('m-in'); settle(s, 1200); }

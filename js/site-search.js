@@ -73,7 +73,7 @@
     ['What we analyse', 'homepage-new-design.html', 'what-we-analyse', 'Fuel pricing, additional charges, fuel usage and current arrangements', 'pricing charges usage arrangements analyse'],
     ['Why choose Fuelogic?', 'homepage-new-design.html', 'why-fuelogic', 'Independent advice. Smarter fuel decisions.', 'why choose benefits independent'],
     ['Our approach', 'homepage-new-design.html', 'our-approach', 'Analyse, identify, recommend, source and manage', 'approach process steps how it works'],
-    ['Sectors we work with', 'homepage-new-design.html', 'sectors', 'Construction, transport, manufacturing, retail, healthcare and more', 'sectors industries construction transport logistics manufacturing retail hospitality healthcare public facilities agriculture forestry'],
+    ['Sectors we work with', 'about-us.html', 'sectors', 'Construction, transport, manufacturing, retail, healthcare and more', 'sectors industries construction transport logistics manufacturing retail hospitality healthcare public facilities agriculture forestry'],
     ['Customer reviews', 'homepage-new-design.html', 'reviews', 'What our customers say about Fuelogic', 'reviews testimonials feedback rating stars'],
     ['Get your free fuel bill analysis', 'homepage-new-design.html', 'cta-band', 'Send us your fuel bills — no obligation', 'free analysis save savings bills quote'],
     ['Our story', 'about-us.html', 'our-story', 'How Fuelogic started and grew', 'story history founded about'],

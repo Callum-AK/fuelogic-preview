@@ -126,20 +126,25 @@
 .gf-adv-list svg { flex-shrink: 0; width: 22px; height: 22px; padding: 4px; border-radius: 50%; background: rgba(143, 240, 200, .18); color: var(--gf-mint); }
 
 /* ---------- Carbon offsetting ---------- */
-.gf-carbon { padding: 64px 0; scroll-margin-top: 110px; }
-.gf-carbon-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: 64px; align-items: center; max-width: 1500px; margin: 0 auto; }
-.gf-carbon-top .sec-title { margin: 8px 0 18px; }
+.gf-carbon { padding: 64px 0; }
+/* Land the "Carbon offsetting" links so the intro and all 4 "How it works" steps share one screen.
+   Beats the site-wide section[id] offset in site-search.css. */
+section.sec.gf-carbon[id] { scroll-margin-top: 76px; }
+.gf-carbon-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 460px); gap: 48px; align-items: center; max-width: 1500px; margin: 0 auto; }
+.gf-carbon-top .sec-title { margin: 6px 0 14px; }
+.gf-carbon-top .body-copy p + p { margin-top: 12px; }
+.gf-carbon-top .gf-more-link { margin-top: 14px; }
 .gf-carbon-media { position: relative; margin: 0; }
 .gf-carbon-media > img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 22px; box-shadow: 0 24px 50px rgba(8, 39, 95, .16); }
 .gf-carbon-media figcaption { position: absolute; left: -24px; bottom: 22px; display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 14px; background: #fff; color: var(--navy); font-weight: 700; font-size: 14px; box-shadow: 0 16px 36px rgba(8, 39, 95, .2); }
 .gf-carbon-media figcaption img { width: 74px; height: auto; }
 
-.gf-sub { max-width: 1500px; margin: 48px auto 0; font-family: var(--font-display); font-weight: 600; font-size: 26px; color: var(--navy); text-align: center; }
-.gf-steps { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; max-width: 1200px; margin: 28px auto 0; }
+.gf-sub { max-width: 1500px; margin: 30px auto 0; scroll-margin-top: 150px; font-family: var(--font-display); font-weight: 600; font-size: 24px; color: var(--navy); text-align: center; }
+.gf-steps { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; max-width: 1200px; margin: 18px auto 0; }
 .gf-step { text-align: center; }
-.gf-step-num { display: grid; place-items: center; width: 56px; height: 56px; margin: 0 auto; border-radius: 50%; background: #fff; border: 3px solid #12d699; color: var(--navy); font-family: var(--font-display); font-weight: 600; font-size: 22px; box-shadow: 0 8px 20px rgba(0, 182, 138, .2); }
-.gf-step h4 { margin-top: 14px; font-family: var(--font-display); font-weight: 600; font-size: 19px; color: var(--navy); }
-.gf-step p { max-width: 260px; margin: 6px auto 0; font-size: 15.5px; line-height: 1.5; color: #4a5672; }
+.gf-step-num { display: grid; place-items: center; width: 50px; height: 50px; margin: 0 auto; border-radius: 50%; background: #fff; border: 3px solid #12d699; color: var(--navy); font-family: var(--font-display); font-weight: 600; font-size: 20px; box-shadow: 0 8px 20px rgba(0, 182, 138, .2); }
+.gf-step h4 { margin-top: 10px; font-family: var(--font-display); font-weight: 600; font-size: 18px; color: var(--navy); }
+.gf-step p { max-width: 260px; margin: 4px auto 0; font-size: 15px; line-height: 1.5; color: #4a5672; }
 
 .gf-carbon-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; max-width: 1500px; margin: 40px auto 0; }
 .gf-panel { padding: 22px 24px; border: 1px solid #e3e9f2; border-radius: 20px; background: #fff; box-shadow: 0 12px 32px rgba(8, 39, 95, .05); }
@@ -164,6 +169,15 @@
   .gf-adv { grid-template-columns: 1fr; gap: 20px; }
   .gf-carbon-grid { grid-template-columns: 1fr 1fr; }
   .gf-faq { grid-column: 1 / -1; }
+}
+/* Smaller laptops: keep the carbon intro short enough that all 4 "How it works" steps fit on the same screen */
+@media (min-width: 1101px) and (max-width: 1400px), (min-width: 1101px) and (max-height: 760px) {
+  .gf-carbon-top { grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 40px; max-width: 1200px; }
+  .gf-carbon-top .sec-title { font-size: 38px; }
+  .gf-carbon-top .body-copy p { font-size: 17px; line-height: 1.6; }
+  .gf-carbon-media > img { aspect-ratio: 16 / 9; }
+  .gf-sub { margin-top: 22px; }
+  .gf-steps { margin-top: 14px; }
 }
 @media (max-width: 1100px) {
   .gf-fuel-head, .gf-carbon-top { grid-template-columns: 1fr; gap: 20px; }

@@ -68,6 +68,7 @@
 .m-stepline { position: absolute; z-index: 0; height: 4px; border-radius: 4px; pointer-events: none; background: #e4ebf6; overflow: hidden; }
 .m-stepline > i { position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(90deg, #1642fd, #0590e2 55%, #12d699); transform: scaleX(var(--p, 0)); transform-origin: left center; }
 .m-stepped > :not(.m-stepline) { position: relative; z-index: 1; }
+.m-stepline-ease > i { transition: transform .9s cubic-bezier(.4, 0, .2, 1); }   /* stepper { whole: true }: the line runs to the end smoothly */
 
 /* ---------- Fuel cards: cards dealt in, tilting card art ---------- */
 .m-on .fc-grid .reveal.fc-card:not(.in) { transform: translateY(70px) rotate(-6deg) scale(.95); }

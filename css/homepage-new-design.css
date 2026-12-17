@@ -279,6 +279,22 @@ h1, h2, h3, p { margin: 0; }
 /* Wix section: 266px tall, #06C89D. Everything is placed from the 980px centre column (X0 = 470px
    on the 1920px stage), so the pin logo sits off to the right and is cut by the screen edge / band. */
 .cta-band { --s: 1; position: relative; overflow: hidden; overflow: clip; height: calc(266px * var(--s)); background: #06c89d; color: #fff; }
+/* Modern green (user's choice, 2026-12-17; on every page's band: <section class="cta-band cta-modern">).
+   Only the background changes: a deeper green gradient with soft light/navy glows and a faint diagonal sheen.
+   Layout, text, button and pin are untouched. New pages copying the band keep the "cta-modern" class. */
+.cta-band.cta-modern {
+  isolation: isolate;
+  background:
+    radial-gradient(800px 360px at 90% 130%, rgba(255, 255, 255, .20), transparent 62%),
+    radial-gradient(700px 320px at -5% -40%, rgba(8, 39, 95, .22), transparent 62%),
+    linear-gradient(118deg, #09cfa3 0%, #05c89c 42%, #00a886 100%);
+}
+.cta-band.cta-modern::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: repeating-linear-gradient(135deg, rgba(255, 255, 255, .035) 0 2px, transparent 2px 22px);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 55%, #000 100%);
+          mask-image: linear-gradient(90deg, transparent 0%, #000 55%, #000 100%);
+}
 .cstage { position: absolute; top: 0; left: 50%; width: 1920px; height: 266px; margin-left: -960px; transform: scale(var(--s)); transform-origin: top center; }
 .cstage > * { position: absolute; margin: 0; }
 .cta-over { left: 91px; top: 40px; width: 746px; font-family: var(--font-body); font-weight: 800; font-size: 30px; line-height: 38px; }

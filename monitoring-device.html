@@ -194,10 +194,17 @@
       </div>
     </div>
     <div class="md-visual" aria-hidden="true">
-      <div class="md-photo"><img src="assets/images/monitoring/hero-analytics.jpg" alt=""></div>
-      <div class="md-device">
-        <img class="md-sensor" src="assets/images/tank-solutions/ilogic-sensor.png" alt="">
-        <svg class="md-waves" viewBox="0 0 200 110"><path d="M64 14a52 30 0 0072 0"/><path d="M44 40a76 42 0 00112 0"/><path d="M24 68a100 54 0 00152 0"/></svg>
+      <!-- Photo of an engineer fitting the ilogic sensor to a domestic tank; .md-scene keeps the photo's
+           1200×896 proportions while covering the panel, so the sensor marker stays on the sensor at every width -->
+      <div class="md-photo">
+        <div class="md-scene">
+          <img src="assets/images/monitoring/hero-engineer.jpg" alt="" width="1200" height="896">
+          <div class="md-spot">
+            <span class="md-ping"><i></i><i></i><i></i></span>
+            <svg class="md-waves" viewBox="0 0 200 110"><path d="M64 14a52 30 0 0072 0"/><path d="M44 40a76 42 0 00112 0"/><path d="M24 68a100 54 0 00152 0"/></svg>
+            <span class="md-tag"><svg><use href="#md-check"/></svg><span><b>Sensor fitted</b>In minutes &middot; no drilling</span></span>
+          </div>
+        </div>
       </div>
       <div class="md-reading">
         <span class="md-read-label"><i class="md-live-dot"></i>ilogic &middot; live</span>
@@ -360,7 +367,7 @@
   </section>
 
   <!-- Call to action — positions copied from the Wix section (same 1920px stage as the hero) -->
-  <section class="cta-band" id="cta-band">
+  <section class="cta-band cta-modern" id="cta-band">
     <div class="cstage">
       <p class="cta-over">READY TO TAKE CONTROL OF YOUR FUEL COSTS?</p>
       <h2 class="cta-title">Get your free fuel bill analysis.</h2>

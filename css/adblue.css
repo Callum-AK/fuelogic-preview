@@ -13,15 +13,22 @@
 /* ---------- About: the sizes AdBlue comes in ---------- */
 .ab-sizes { margin-top: 64px; }
 
-/* ---------- How AdBlue works: urea / water mix bar + four steps ---------- */
-.ab-mix { max-width: 780px; margin: 36px auto 0; }
+/* ---------- How AdBlue works: title | definition + mix bar, then four steps ----------
+   Kept short so the hero's "How AdBlue works" button lands with all four steps on screen. */
+.ab-made { padding-top: 44px; }
+.ab-made-head { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 56px; align-items: center; max-width: 1300px; margin: 0 auto; }
+.ab-made-head .eyebrow-blue { display: inline-flex; align-items: center; gap: 12px; font-size: 16px; line-height: 1.2; letter-spacing: .12em; }
+.ab-made-head .eyebrow-blue::before { content: ""; width: 36px; height: 3px; border-radius: 2px; background: #12d699; }
+.ab-made-head .sec-title { margin-top: 10px; }
+.ab-made-head > div:last-child > p { font-size: 17.5px; line-height: 1.55; color: #4a5672; }
+.ab-mix { margin: 18px 0 0; }
 .ab-mix-bar { display: flex; height: 58px; overflow: hidden; border-radius: 999px; background: #fff; border: 1px solid #dfe7f3; box-shadow: 0 12px 28px rgba(8, 39, 95, .08); }
 .ab-mix-bar > span { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0 16px; font-weight: 700; font-size: 15px; white-space: nowrap; }
 .ab-mix-bar b { font-family: var(--font-display); font-weight: 600; font-size: 20px; }
 .ab-urea { flex: 0 0 32.5%; background: linear-gradient(135deg, #12d699, #00a07a); color: #fff; }
 .ab-water { flex: 1; background: linear-gradient(135deg, #eaf1ff, #d9e6ff); color: var(--navy); }
 
-.ab-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 1300px; }
+.ab-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 1300px; margin-top: 40px; }
 .ab-steps:not(.m-stepped)::before { left: 12.5%; right: 12.5%; }
 .ab-made .ks-fractions li svg { width: 17px; height: 17px; color: #00936f; }
 
@@ -45,6 +52,7 @@
   .ab-glow { display: none; }
 }
 @media (max-width: 1100px) {
+  .ab-made-head { grid-template-columns: 1fr; gap: 18px; max-width: 760px; }
   .ab-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 36px; }
   .ab-steps:not(.m-stepped)::before { display: none; }
   .ab-adv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 760px; }

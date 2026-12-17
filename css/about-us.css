@@ -185,7 +185,7 @@
    and the sections either side give up some of their padding next to it too. */
 .sec.rebrand { padding: 36px 0; }
 .sec.today { padding-bottom: 56px; }
-.sec.known { padding-top: 64px; }
+.sec.known { padding-top: 64px; padding-bottom: 24px; }   /* the sectors section sits right below; the user asked for less space between them */
 .rebrand-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 80px; align-items: center; }
 .brand-mark { position: relative; display: grid; place-items: center; aspect-ratio: 1 / 1; width: 100%; max-width: 500px; margin-inline: auto; container-type: inline-size; }
 .brand-mark::before { content: ""; position: absolute; inset: 8%; border-radius: 50%; background: radial-gradient(circle, rgba(0, 182, 138, .14), rgba(22, 66, 253, .06) 60%, transparent 70%); }
