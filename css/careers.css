@@ -20,6 +20,122 @@
 .cr-hero-facts svg { width: 30px; height: 30px; padding: 6px; border-radius: 50%; background: rgba(18, 214, 153, .18); color: #12d699; }
 .cr-hero-facts strong { color: #fff; font-weight: 800; }
 
+/* Banner art (right side; replaces the brand pin). Plays once on load, then breathes:
+   board rises (0.45s) → roles slide in (0.75s+) → team chip pops (1.25s) → path chip pops and its line fills (1.45s+).
+   After that the chips float gently and the board highlights one role at a time (js/careers.js). */
+.cr-hero { min-height: 680px; }
+.cr-art-wrap {
+  position: absolute; z-index: 3; inset: 0; width: var(--wrap); margin-inline: auto; pointer-events: none;
+  display: flex; align-items: center; justify-content: flex-end;
+}
+.cr-art { position: relative; width: 520px; height: 580px; margin-right: 2%; pointer-events: auto; }
+.cr-art-rings { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.cr-art-rings circle { fill: none; stroke: rgba(255, 255, 255, .1); stroke-width: 1.5; }
+.cr-art-rings circle:nth-child(2) { stroke: rgba(18, 214, 153, .16); }
+.cr-art-rings .spin { stroke: rgba(255, 255, 255, .22); stroke-dasharray: 3 14; stroke-linecap: round; transform-origin: 260px 260px; animation: cr-spin 60s linear infinite; }
+.cr-art-glow { position: absolute; left: 50%; top: 50%; width: 380px; height: 380px; margin: -190px 0 0 -190px; border-radius: 50%; background: radial-gradient(circle, rgba(18, 214, 153, .28), rgba(18, 214, 153, 0) 68%); filter: blur(10px); }
+
+/* The board */
+.cr-board {
+  position: absolute; left: 50%; top: 47%; width: 400px; translate: -50% -50%; padding: 22px 20px 16px;
+  border-radius: 22px; background: #fff; color: var(--navy);
+  box-shadow: 0 30px 70px rgba(0, 14, 44, .45), 0 0 0 1px rgba(255, 255, 255, .5) inset;
+  animation: cr-rise .8s cubic-bezier(.2, .8, .2, 1) .45s both;
+}
+.cr-board::before { content: ""; position: absolute; left: 22px; right: 22px; top: 0; height: 4px; border-radius: 0 0 4px 4px; background: linear-gradient(90deg, #1642fd, #12d699); }
+.cr-board-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 4px 14px; border-bottom: 1px solid #e6ecf5; }
+.cr-live { display: inline-flex; align-items: center; gap: 9px; padding: 6px 12px 6px 10px; border-radius: 999px; background: #e7fbf4; color: #078a68; font-weight: 800; font-size: 13.5px; letter-spacing: .04em; text-transform: uppercase; }
+.cr-live i { position: relative; width: 9px; height: 9px; border-radius: 50%; background: #12d699; }
+.cr-live i::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #12d699; animation: cr-ping 1.8s ease-out infinite; }
+.cr-board-count { font-size: 14.5px; color: #5d6a86; }
+.cr-board-count strong { color: var(--navy); font-weight: 800; }
+.cr-board-list { margin: 8px 0 0; padding: 0; list-style: none; }
+.cr-board-list li { animation: cr-slide .6s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(.75s + var(--i, 0) * .12s); }
+.cr-board-list li:nth-child(2) { --i: 1; } .cr-board-list li:nth-child(3) { --i: 2; } .cr-board-list li:nth-child(4) { --i: 3; }
+.cr-board-list a {
+  position: relative; display: flex; align-items: center; gap: 14px; padding: 11px 12px; border-radius: 14px;
+  transition: background .35s, box-shadow .35s;
+}
+.cr-board-list a::before { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 3px; border-radius: 3px; background: #12d699; scale: 1 0; transition: scale .35s; }
+.cr-board-list .ico { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: #eaf0ff; color: #1642fd; transition: background .35s, color .35s; }
+.cr-board-list .ico.acc { background: #fff3e3; color: #d77a00; }
+.cr-board-list .ico svg { width: 21px; height: 21px; }
+.cr-board-list .txt { display: grid; gap: 2px; min-width: 0; flex: 1; }
+.cr-board-list strong { font-family: var(--font-display); font-weight: 600; font-size: 15.5px; line-height: 1.25; color: var(--navy); }
+.cr-board-list small { font-size: 13.5px; color: #66728d; }
+.cr-board-list .go { flex: none; width: 18px; height: 18px; color: #9aa6bf; transition: color .35s, translate .35s; }
+.cr-board-list a:hover, .cr-board-list a:focus-visible, .cr-board-list a.is-hot { background: #f2f7ff; box-shadow: 0 6px 18px rgba(8, 39, 95, .08); }
+.cr-board-list a:hover::before, .cr-board-list a:focus-visible::before, .cr-board-list a.is-hot::before { scale: 1; }
+.cr-board-list a:hover .go, .cr-board-list a:focus-visible .go, .cr-board-list a.is-hot .go { color: #00b68a; translate: 4px 0; }
+.cr-board-list a:hover .ico:not(.acc), .cr-board-list a.is-hot .ico:not(.acc) { background: #1642fd; color: #fff; }
+.cr-board-list a:hover .ico.acc, .cr-board-list a.is-hot .ico.acc { background: #f08c00; color: #fff; }
+.cr-board-list a:focus-visible { outline: 3px solid #12d699; outline-offset: 1px; }
+
+/* Team chip (top left) */
+.cr-team-chip {
+  position: absolute; left: -18px; top: 40px; display: flex; align-items: center; gap: 12px; padding: 10px 18px 10px 10px;
+  border-radius: 999px; background: rgba(6, 30, 72, .72); border: 1px solid rgba(255, 255, 255, .22); color: #fff;
+  box-shadow: 0 18px 40px rgba(0, 14, 44, .4); backdrop-filter: blur(10px);
+  animation: cr-pop .7s cubic-bezier(.3, 1.4, .5, 1) 1.25s both, cr-float 6s ease-in-out 2s infinite;
+  transition: border-color .3s, background .3s;
+}
+.cr-team-chip:hover, .cr-team-chip:focus-visible { border-color: #12d699; background: rgba(6, 30, 72, .9); }
+.cr-team-chip:focus-visible { outline: 3px solid #12d699; outline-offset: 2px; }
+.cr-team-chip .faces { flex: none; display: flex; }
+.cr-team-chip .faces > * { flex: none; width: 38px; height: 38px; margin-left: -10px; border-radius: 50%; border: 2px solid #0b3a7c; background: #fff; object-fit: cover; object-position: center 18%; }
+.cr-team-chip .faces > :first-child { margin-left: 0; }
+.cr-team-chip .faces b { display: grid; place-items: center; background: #12d699; color: #04274f; font-size: 13px; font-weight: 800; }
+.cr-team-chip .lbl { display: grid; font-family: var(--font-display); font-weight: 600; font-size: 15px; line-height: 1.2; }
+.cr-team-chip .lbl small { font-family: var(--font-body); font-weight: 600; font-size: 12px; color: #9fd9c6; letter-spacing: .05em; text-transform: uppercase; }
+
+/* Career path chip (bottom right) */
+.cr-path-chip {
+  position: absolute; right: -14px; bottom: 40px; width: 300px; padding: 14px 18px 16px; border-radius: 18px;
+  background: linear-gradient(135deg, #0aa982, #05c89c); color: #fff; box-shadow: 0 18px 40px rgba(0, 40, 40, .35);
+  animation: cr-pop .7s cubic-bezier(.3, 1.4, .5, 1) 1.45s both, cr-float 7s ease-in-out 2.4s infinite reverse;
+}
+.cr-path-chip .lbl { display: flex; align-items: center; gap: 8px; margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 15px; }
+.cr-path-chip .lbl svg { width: 18px; height: 18px; }
+.cr-path { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); margin: 14px 0 0; padding: 0; list-style: none; font-size: 11.5px; font-weight: 700; text-align: center; color: rgba(255, 255, 255, .92); }
+.cr-path::before, .cr-path::after { content: ""; position: absolute; left: 12.5%; right: 12.5%; top: 6px; height: 3px; border-radius: 3px; background: rgba(255, 255, 255, .3); }
+.cr-path::after { background: #fff; transform-origin: left; animation: cr-fill 1.6s cubic-bezier(.45, 0, .2, 1) 1.9s both; }
+.cr-path li { position: relative; z-index: 1; display: grid; justify-items: center; gap: 7px; }
+.cr-path li::before { content: ""; width: 15px; height: 15px; border-radius: 50%; background: #0aa982; border: 3px solid #fff; animation: cr-dot .4s ease-out both; animation-delay: calc(1.9s + var(--i, 0) * .5s); }
+.cr-path li:nth-child(2) { --i: 1; } .cr-path li:nth-child(3) { --i: 2; } .cr-path li:nth-child(4) { --i: 3; }
+.cr-path li:last-child::before { background: #fff; box-shadow: 0 0 0 5px rgba(255, 255, 255, .25); }
+
+@keyframes cr-rise { from { opacity: 0; transform: translateY(36px) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes cr-slide { from { opacity: 0; transform: translateX(22px); } to { opacity: 1; transform: none; } }
+@keyframes cr-pop { from { opacity: 0; scale: .7; } to { opacity: 1; scale: 1; } }
+@keyframes cr-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+@keyframes cr-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes cr-dot { from { background: rgba(255, 255, 255, .2); scale: .6; } to { scale: 1; } }
+@keyframes cr-ping { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(3); opacity: 0; } }
+@keyframes cr-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .cr-art *, .cr-art *::before, .cr-art *::after { animation: none !important; }
+}
+
+@media (max-width: 1500px) { .cr-art { margin-right: 0; } }
+/* Below 1280px the art sits under the hero text */
+@media (max-width: 1279px) {
+  .cr-hero { min-height: 0; display: flex; flex-direction: column; }
+  .cr-hero .wrap { padding-bottom: 24px; }
+  .cr-art-wrap { order: 2; position: relative; z-index: 3; inset: auto; justify-content: center; padding-bottom: 64px; }
+  .cr-art { margin: 0 auto; }
+}
+@media (max-width: 600px) {
+  .cr-art-wrap { padding-bottom: 48px; }
+  .cr-art { width: 100%; height: auto; display: grid; gap: 14px; padding-top: 6px; }
+  .cr-art-rings, .cr-art-glow { display: none; }
+  .cr-board { position: relative; left: auto; top: auto; width: auto; translate: none; padding: 18px 12px 10px; }
+  .cr-board-list a { padding: 10px 8px; gap: 12px; }
+  .cr-board-list strong { font-size: 14.5px; }
+  .cr-board-list small { font-size: 12.5px; }
+  .cr-team-chip, .cr-path-chip { position: relative; left: auto; right: auto; top: auto; bottom: auto; width: auto; }
+  .cr-team-chip { order: -1; justify-self: start; }
+}
+
 /* ---------- Why join ---------- */
 .cr-why { background: linear-gradient(180deg, #fff 0%, #f6f9fd 100%); }
 .cr-why-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 56px; align-items: center; }

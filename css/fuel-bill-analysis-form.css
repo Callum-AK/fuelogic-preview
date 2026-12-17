@@ -165,8 +165,9 @@
 .fbf-talk a { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-weight: 800; font-size: 16.5px; color: #fff; }
 .fbf-talk a svg { width: 19px; height: 19px; color: #12d699; }
 .fbf-talk a:hover, .fbf-talk a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
-.fbf-values { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
-.fbf-values li { display: inline-flex; align-items: center; gap: 9px; padding: 9px 16px 9px 13px; border: 1px solid #e5eaf2; border-radius: 999px; background: #f5f8fc; font-weight: 800; font-size: 15px; color: var(--navy); }
+/* The three values always sit side by side on one row, sharing it equally */
+.fbf-values { display: flex; flex-wrap: nowrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.fbf-values li { flex: 1 1 0; min-width: 0; max-width: 190px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 9px 8px; border: 1px solid #e5eaf2; border-radius: 999px; background: #f5f8fc; font-weight: 800; font-size: 14.5px; white-space: nowrap; color: var(--navy); }
 .fbf-values li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #12d699; }
 
 /* ---------- Reduced motion ---------- */
@@ -200,4 +201,7 @@
   .fbf-done h2 { font-size: 27px; }
   .fbf-done-actions .btn-glow { width: 100%; }
   .fbf-side { grid-template-columns: 1fr; }
+  .fbf-values { gap: 6px; }
+  .fbf-values li { gap: 5px; padding: 8px 5px; font-size: 13px; }
+  .fbf-values li::before { width: 6px; height: 6px; }
 }

@@ -15,13 +15,26 @@
   const MAX_MB = 15;
   const OK_TYPES = /\.(pdf|docx?)$/i;
 
+  // ---------------------------------------------------------------- banner board
+  // Highlights one role at a time on the hero's "Now hiring" board; pauses while the pointer is on it.
+  const board = $('.cr-board');
+  if (board && !reduce) {
+    const rows = $$('.cr-board-list a', board);
+    let i = -1, paused = false;
+    const clear = () => rows.forEach(r => r.classList.remove('is-hot'));
+    const step = () => { if (paused || document.hidden) return; clear(); i = (i + 1) % rows.length; rows[i].classList.add('is-hot'); };
+    board.addEventListener('pointerenter', () => { paused = true; clear(); });
+    board.addEventListener('pointerleave', () => { paused = false; });
+    setTimeout(() => { step(); setInterval(step, 2600); }, 2200);
+  }
+
   const jobs = $$('.cr-job');
 
   // ---------------------------------------------------------------- filter
   const filterBtns = $$('.cr-filter button');
   const countFor = team => jobs.filter(j => team === 'all' || j.dataset.team === team).length;
   filterBtns.forEach(b => { const n = b.querySelector('.n'); if (n) n.textContent = countFor(b.dataset.filter); });
-  const total = $('[data-count-roles]'); if (total) total.textContent = jobs.length;
+  document.querySelectorAll('[data-count-roles]').forEach(el => { el.textContent = jobs.length; });
   filterBtns.forEach(btn => btn.addEventListener('click', () => {
     const team = btn.dataset.filter;
     filterBtns.forEach(b => { const on = b === btn; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', String(on)); });
