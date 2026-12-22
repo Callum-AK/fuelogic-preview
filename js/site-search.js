@@ -61,6 +61,7 @@
     'contact us': 'contact phone email call help support enquiry enquiries address office message form get in touch',
     'site locator': 'find fuel station forecourt map near me locate sites',
     'mylogic login': 'mylogic account portal online login log in sign in manage cards',
+    'mylogic': 'mylogic my logic portal platform online account bulk login log in sign in orders invoices statements deliveries password new launch launched live',
     'privacy policy': 'privacy gdpr data cookies policy',
     'slavery statement': 'modern slavery statement',
     'emergency fuel line': 'emergency urgent out of hours fuel now 24 hour',
@@ -247,7 +248,11 @@
     ['Our specialists', 'insurance.html', 'specialists', 'An ethical broker that gives part of its commission to charity partners', 'specialists ethical broker commission charity partners natural world'],
     ['How Evergreen have helped others', 'insurance.html', 'charity', 'Education hubs, schools and food donations around the world', 'charity stories education hub lusaka otter tanzania emagnevy school vegetarian society seed madagascar food donation']
   );
-  const PAGE_NAMES = { 'homepage-new-design.html': 'Homepage', 'fuel-solutions.html': 'Fuel Solutions page', 'about-us.html': 'About us page', 'fuel-cards.html': 'Fuel Cards page', 'uk-fuels.html': 'UK Fuels page', 'esso-card-connect.html': 'Esso Card Connect page', 'keyfuels.html': 'Keyfuels page', 'supermarket.html': 'Supermarket page', 'pay-as-you-go.html': 'Pay as you GO page','prime-card.html': 'Prime Card page', 'fastfuel-texaco.html': 'Fastfuel Texaco page','shell-electric.html': 'Shell Electric page', 'shell-card.html': 'Shell Card page', 'products-and-services.html': 'Products & Services page', 'fuel-bill-analysis.html': 'Fuel Bill Analysis page', 'fuel-bill-analysis-form.html': 'Analysis request form', 'bulk-fuels.html': 'Bulk Fuels page', 'diesel.html': 'Diesel page', 'kerosene.html': 'Kerosene page', 'adblue.html': 'AdBlue page','greener-fuels.html': 'Greener Fuels page', 'meet-the-team.html': 'Meet the team page', 'how-we-help.html': 'How we help page', 'careers.html': 'Careers page', 'faqs.html': 'FAQs page', 'contact-us.html': 'Contact us page', 'ev-solutions.html': 'EV Solutions page', 'tank-solutions.html': 'Tank Solutions page', 'monitoring-device.html': 'Monitoring Device page', 'additives.html': 'Additives page', 'insurance.html': 'Insurance page','apply.html': 'Apply page', 'rdco-forms.html': 'RDCO Forms page', 'rdco-kerosene-form.html': 'Kerosene RDCO form', 'rdco-gas-oil-form.html': 'Gas Oil RDCO form', 'apply-fuel-card.html': 'Fuel card application', 'apply-bulk-fuel.html': 'Bulk fuel application', 'apply-other-services.html': 'Other services application', 'bulk-fuel-quote.html': 'Bulk fuel quote' };
+  PAGE_SECTIONS.push(
+    ['Mylogic is live!', 'mylogic.html', 'mylogic-live', 'A simpler way to manage your fuel account: bulk account, orders, invoices and deliveries', 'mylogic launch launched live new platform bulk account orders invoices deliveries secure password log in sign in'],
+    ['Mylogic: this change is for bulk only', 'mylogic.html', 'bulk-only', 'Fuel card accounts can still be accessed as normal', 'mylogic bulk only fuel card accounts as normal']
+  );
+  const PAGE_NAMES = { 'homepage-new-design.html': 'Homepage', 'fuel-solutions.html': 'Fuel Solutions page', 'about-us.html': 'About us page', 'fuel-cards.html': 'Fuel Cards page', 'uk-fuels.html': 'UK Fuels page', 'esso-card-connect.html': 'Esso Card Connect page', 'keyfuels.html': 'Keyfuels page', 'supermarket.html': 'Supermarket page', 'pay-as-you-go.html': 'Pay as you GO page','prime-card.html': 'Prime Card page', 'fastfuel-texaco.html': 'Fastfuel Texaco page','shell-electric.html': 'Shell Electric page', 'shell-card.html': 'Shell Card page', 'products-and-services.html': 'Products & Services page', 'fuel-bill-analysis.html': 'Fuel Bill Analysis page', 'fuel-bill-analysis-form.html': 'Analysis request form', 'bulk-fuels.html': 'Bulk Fuels page', 'diesel.html': 'Diesel page', 'kerosene.html': 'Kerosene page', 'adblue.html': 'AdBlue page','greener-fuels.html': 'Greener Fuels page', 'meet-the-team.html': 'Meet the team page', 'how-we-help.html': 'How we help page', 'careers.html': 'Careers page', 'faqs.html': 'FAQs page', 'contact-us.html': 'Contact us page', 'ev-solutions.html': 'EV Solutions page', 'tank-solutions.html': 'Tank Solutions page', 'monitoring-device.html': 'Monitoring Device page', 'additives.html': 'Additives page', 'insurance.html': 'Insurance page','apply.html': 'Apply page', 'mylogic.html': 'Mylogic page','rdco-forms.html': 'RDCO Forms page', 'rdco-kerosene-form.html': 'Kerosene RDCO form', 'rdco-gas-oil-form.html': 'Gas Oil RDCO form', 'apply-fuel-card.html': 'Fuel card application', 'apply-bulk-fuel.html': 'Bulk fuel application', 'apply-other-services.html': 'Other services application', 'bulk-fuel-quote.html': 'Bulk fuel quote' };
 
   // ---- Where a result goes while its menu / footer link is still a "#" placeholder ----
   // Keyed "group|title" (group = the menu it sits under, "Menu" for top level) or just "title".
@@ -275,6 +280,7 @@
     'apply|bulk fuel':              'apply-bulk-fuel.html',
     'apply|other services':         'apply-other-services.html',
     'menu|careers':                 'careers.html',
+    'mylogic login':                'mylogic.html',   // the "Mylogic login" links are still "#": search opens the Mylogic page
     'menu|contact us':              '@.ft-contact',
     // footer copies of the same options
     'greener fuels': 'greener-fuels.html', 'ev solutions': 'ev-solutions.html',

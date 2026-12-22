@@ -33,6 +33,9 @@
       draw: '.sectors-note svg path',                            // "Same savings." underline writes itself
       count: '.fact'                                              // 2009 · 25 years
     },
+    'mylogic.html': {                     // a launch: the four launch facts pop in like party cards, the bulk-only note and login rise in
+      items: [['.ml-feat', 'pop', 120], ['.ml-notice', 'up', 0, 150], ['.ml-final > *', 'up', 120, 200]]
+    },
     'careers.html': {                     // joining the team: perks pop up, vacancies line up like a job board
       items: [
         ['.cr-hero-facts li', 'pop', 110, 500],

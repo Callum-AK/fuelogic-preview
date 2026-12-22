@@ -1,0 +1,220 @@
+/* Mylogic launch page (mylogic.html) — "ml-" prefix.
+   Built in the homepage style (navy hero gradient, Poppins headings, Nunito Sans body, Fuelogic greens) from the
+   user's "Mylogic — Now launched!" poster (2026-12-22): balloons, confetti, a laptop showing the sign-in screen,
+   the four launch facts, the "bulk only" note and a Log into Mylogic button. Confetti is drawn by js/mylogic.js. */
+
+/* ---------- Hero ---------- */
+.ml-hero { isolation: isolate;
+  background:
+    radial-gradient(900px 420px at 78% 112%, rgba(18, 214, 153, .32), transparent 65%),
+    radial-gradient(700px 380px at 10% 118%, rgba(77, 149, 216, .42), transparent 65%),
+    radial-gradient(800px 500px at 70% 30%, rgba(40, 110, 255, .35), transparent 70%),
+    linear-gradient(90deg, #00224c 0%, #033e8a 55%, #0453ab 100%); }
+.ml-hero .ph-band { opacity: .35; }
+.ml-hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; gap: 40px; padding: 56px 0 120px; }
+.ml-copy { position: relative; z-index: 3; }
+.ml-hero .ph-kicker { margin-top: 30px; }
+
+/* "Mylogic" wordmark: white "My", green "logic" */
+.ml-hero h1.ml-title { max-width: none; margin-top: 22px; font-family: var(--font-display); font-weight: 600; font-size: 128px; line-height: .95; letter-spacing: -3px; text-shadow: 0 10px 40px rgba(0, 20, 60, .35); }
+.ml-hero h1.ml-title span { display: inline; background: linear-gradient(180deg, #2ff0b4 0%, #12d699 55%, #00b68a 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* Green "NOW LAUNCHED!" ribbon with folded tails */
+.ml-ribbon-wrap { margin-top: 26px; }
+.ml-ribbon { position: relative; display: inline-block; transform: rotate(-3deg); transform-origin: left center; }
+.ml-ribbon > span { position: relative; z-index: 2; display: block; padding: 14px 40px 16px; background: linear-gradient(180deg, #3ff5c0 0%, #12d699 45%, #05b884 100%);
+  font-family: var(--font-display); font-weight: 700; font-style: italic; font-size: 46px; line-height: 1; letter-spacing: -.5px; color: #08275f; text-transform: uppercase; white-space: nowrap;
+  box-shadow: 0 14px 34px rgba(0, 40, 30, .35), inset 0 2px 0 rgba(255, 255, 255, .5); overflow: hidden; }
+.ml-ribbon > span::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .55) 50%, transparent 65%); transform: translateX(-120%); }
+.ml-ribbon::before, .ml-ribbon::after { content: ""; position: absolute; z-index: 1; top: 14px; width: 56px; height: 100%; background: #069c72; }
+.ml-ribbon::before { left: -34px; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 22px 50%); }
+.ml-ribbon::after { right: -34px; clip-path: polygon(0 0, 100% 0, calc(100% - 22px) 50%, 100% 100%, 0 100%); }
+
+.ml-hero .lead.ml-lead { max-width: 560px; margin-top: 34px; font-weight: 400; font-size: 25px; line-height: 1.35; }
+.ml-lead strong { position: relative; font-weight: 800; white-space: nowrap; }
+.ml-lead strong::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 4px; border-radius: 4px; background: #12d699; transform-origin: left; }
+.ml-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
+
+/* "Log into Mylogic" uses the site's shared green button (.btn-glow: green glow, turns white on hover); "What's new" is a glass outline button the same height */
+.ml-actions .btn-glow, .ml-final .btn-glow { width: auto; margin: 0; padding: 0 34px; }
+.ml-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 12px; height: 50px; padding: 0 30px; border-radius: 20px; font-weight: 800; font-size: 18px; letter-spacing: .02em; white-space: nowrap; transition: transform .2s, box-shadow .2s, background-color .2s, border-color .2s; }
+.ml-btn svg { width: 20px; height: 20px; transition: transform .2s; }
+.ml-btn.glass { border: 1.5px solid rgba(255, 255, 255, .45); background: rgba(255, 255, 255, .08); color: #fff; }
+.ml-btn.glass:hover { border-color: #fff; background: rgba(255, 255, 255, .16); }
+.ml-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+/* ---------- Laptop with the Mylogic sign-in screen ---------- */
+.ml-stage { position: relative; z-index: 2; display: flex; justify-content: center; align-items: flex-end; min-height: 560px; padding: 0 70px; }
+.ml-laptop { position: relative; z-index: 2; width: min(100%, 640px); filter: drop-shadow(0 40px 50px rgba(0, 10, 40, .55)); }
+.ml-lid { position: relative; padding: 16px 16px 20px; border-radius: 22px 22px 6px 6px; background: linear-gradient(180deg, #3a4150, #1b2029); box-shadow: inset 0 0 0 2px #5b6475; }
+.ml-lid::before { content: ""; position: absolute; top: 7px; left: 50%; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: #0c0f14; }
+/* Everything on the screen is sized in --u (1/640 of the laptop's width) so the sign-in screen scales with the laptop */
+.ml-lid { container-type: inline-size; }
+.ml-screen { --u: calc(100cqw / 640); position: relative; overflow: hidden; aspect-ratio: 16 / 10; border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: calc(var(--u) * 14) calc(var(--u) * 20); text-align: center; color: #fff;
+  background: radial-gradient(120% 90% at 50% 20%, #2b6cf0 0%, #1546c4 45%, #0a2a86 100%); }
+.ml-screen::after { content: ""; position: absolute; inset: 0; background: linear-gradient(125deg, rgba(255, 255, 255, .16) 0%, transparent 38%); pointer-events: none; }
+.ml-scr-kicker { display: flex; align-items: center; gap: calc(var(--u) * 10); font-weight: 800; font-size: calc(var(--u) * 10); letter-spacing: .3em; }
+.ml-scr-kicker::before, .ml-scr-kicker::after { content: ""; width: calc(var(--u) * 34); height: 1.5px; background: rgba(255, 255, 255, .7); }
+.ml-orbit { position: relative; width: calc(var(--u) * 170); height: calc(var(--u) * 168); margin: calc(var(--u) * 4) 0 0; }
+/* the Fuelogic pin (drawn as an SVG symbol in mylogic.html), white with a soft glow */
+.ml-orbit > .ml-pin { position: absolute; left: 50%; top: 50%; width: calc(var(--u) * 82); height: calc(var(--u) * 96); transform: translate(-50%, -50%); color: #fff; filter: drop-shadow(0 0 8px rgba(140, 210, 255, .8)); }
+/* The five icons orbit the pin clockwise in a circle at a steady speed (the user asked for this, 2026-12-22): each turns
+   round the centre and counter-turns so it stays upright; --o spreads the five evenly. Reduced motion: same places, still. */
+.ml-chip { --r: calc(var(--u) * 69); position: absolute; left: 50%; top: 50%; width: calc(var(--u) * 30); height: calc(var(--u) * 30); margin: calc(var(--u) * -15) 0 0 calc(var(--u) * -15);
+  animation: mlOrbit 14s linear calc(var(--o) * -1) infinite; }
+.ml-chip > span { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; background: linear-gradient(180deg, #3d86ff, #1453d6); box-shadow: 0 0 0 2px rgba(255, 255, 255, .85), 0 4px 10px rgba(0, 20, 80, .4); color: #fff;
+}
+.ml-chip svg { width: 55%; height: 55%; }
+.ml-chip.c1 { --o: 0s; } .ml-chip.c2 { --o: 2.8s; } .ml-chip.c3 { --o: 5.6s; } .ml-chip.c4 { --o: 8.4s; } .ml-chip.c5 { --o: 11.2s; }
+.ml-scr-word { font-family: var(--font-display); font-weight: 600; font-size: calc(var(--u) * 46); line-height: 1; letter-spacing: -.02em; color: #fff; }
+.ml-scr-word span { color: #2ff0b4; }
+.ml-scr-signin { display: inline-flex; align-items: center; gap: .5em; margin-top: calc(var(--u) * 10); padding: .5em 1.3em; border-radius: 999px; background: #0c2f8f; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .35); font-weight: 800; font-size: calc(var(--u) * 12); }
+.ml-scr-signin svg { width: 1em; height: 1em; }
+.ml-scr-text { margin-top: calc(var(--u) * 10); font-weight: 600; font-size: calc(var(--u) * 15); line-height: 1.25; }
+.ml-scr-first { margin-top: calc(var(--u) * 10); font-size: calc(var(--u) * 11); opacity: .85; }
+.ml-scr-first b { text-decoration: underline; text-underline-offset: 2px; }
+.ml-base { position: relative; width: 116%; margin-left: -8%; height: 26px; border-radius: 0 0 22px 22px; background: linear-gradient(180deg, #d9dee7 0%, #aeb6c4 55%, #7d8696 100%); }
+.ml-base::before { content: ""; position: absolute; left: 50%; top: 0; width: 18%; height: 9px; transform: translateX(-50%); border-radius: 0 0 10px 10px; background: #8f98a8; }
+
+/* ---------- Balloons (each bobs on its string; a few drift up through the banner) ---------- */
+.ml-balloons { position: absolute; z-index: 1; bottom: 120px; width: 240px; height: 470px; pointer-events: none; }
+.ml-balloons.left { left: -30px; }
+.ml-balloons.right { right: -30px; }
+.ml-balloon { position: absolute; width: var(--w, 120px); height: auto; transform-origin: 50% 100%; filter: drop-shadow(0 14px 18px rgba(0, 10, 40, .35)); }
+.ml-balloons.left .b1 { --w: 130px; left: 10px; top: 20px; }
+.ml-balloons.left .b2 { --w: 118px; left: 98px; top: 70px; }
+.ml-balloons.left .b3 { --w: 104px; left: 0; top: 160px; }
+.ml-balloons.right .b1 { --w: 128px; right: 14px; top: 0; }
+.ml-balloons.right .b2 { --w: 116px; right: 104px; top: 80px; }
+.ml-balloons.right .b3 { --w: 106px; right: 0; top: 150px; }
+.ml-floaters { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.ml-float { position: absolute; bottom: -260px; width: var(--w, 70px); opacity: .9; }
+.ml-float .ml-balloon { position: static; width: 100%; }
+
+/* Glowing light trails along the bottom of the banner */
+.ml-glow { position: absolute; z-index: 0; left: 0; right: 0; bottom: 0; width: 100%; height: 220px; pointer-events: none; }
+.ml-glow path { fill: none; stroke-linecap: round; }
+.ml-glow .g1 { stroke: #12d699; stroke-width: 3; filter: drop-shadow(0 0 8px #12d699) drop-shadow(0 0 18px rgba(18, 214, 153, .7)); }
+.ml-glow .g2 { stroke: #5fd4ff; stroke-width: 2; opacity: .8; filter: drop-shadow(0 0 8px #5fd4ff); }
+.ml-glow .g3 { stroke: #ffffff; stroke-width: 1.2; opacity: .55; }
+
+/* Twinkling sparkles */
+.ml-spark { position: absolute; z-index: 1; width: 18px; height: 18px; color: #fff; pointer-events: none; opacity: .85; }
+.ml-spark svg { width: 100%; height: 100%; }
+.ml-spark.s1 { left: 6%; top: 18%; } .ml-spark.s2 { left: 44%; top: 10%; width: 12px; height: 12px; } .ml-spark.s3 { right: 8%; top: 12%; }
+.ml-spark.s4 { left: 38%; bottom: 26%; width: 14px; height: 14px; color: #ffd76a; } .ml-spark.s5 { right: 30%; top: 6%; width: 12px; height: 12px; color: #2ff0b4; }
+
+/* Confetti canvas (js/mylogic.js) */
+.ml-confetti { position: absolute; inset: 0; z-index: 4; width: 100%; height: 100%; pointer-events: none; }
+.ml-pop { position: fixed; inset: 0; z-index: 2000; width: 100vw; height: 100vh; pointer-events: none; }
+
+/* ---------- "Mylogic is live!" ---------- */
+.ml-live { background: linear-gradient(180deg, #f3f7fd 0%, #fff 60%); }
+.ml-head { display: flex; justify-content: center; align-items: flex-start; gap: 18px; }
+.ml-burst { flex: none; width: 46px; height: 46px; margin-top: 2px; color: var(--green); }
+.ml-burst.r { transform: scaleX(-1); }
+.ml-sub { margin-top: 26px; text-align: center; font-family: var(--font-display); font-weight: 500; font-size: 30px; line-height: 1.2; color: var(--navy); }
+.ml-intro { max-width: 860px; margin: 18px auto 0; text-align: center; font-size: 21px; line-height: 1.5; color: #3b4660; }
+.ml-intro em { font-style: normal; font-weight: 800; color: #00a07a; }
+
+.ml-features { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; margin-top: 52px; }
+.ml-feat { position: relative; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 34px 22px 30px; border: 1px solid #dfe7f3; border-radius: 22px; background: #fff; text-align: center;
+  box-shadow: 0 14px 34px rgba(8, 39, 95, .08); transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.ml-feat:hover { transform: translateY(-4px); border-color: #b9e9da; box-shadow: 0 22px 44px rgba(8, 39, 95, .14); }
+.ml-ico { display: grid; place-items: center; width: 70px; height: 70px; border-radius: 20px; background: linear-gradient(180deg, #e6fbf4, #cdf5e8); color: #00a07a; }
+.ml-ico svg { width: 36px; height: 36px; }
+.ml-feat p { font-size: 18px; line-height: 1.4; color: #3b4660; }
+.ml-feat p strong { color: var(--navy); font-weight: 800; }
+/* The launch-date card is the highlight: navy with a pulsing "NOW LIVE" */
+.ml-feat.now { border-color: transparent; background: linear-gradient(160deg, #0a3a86 0%, #08275f 100%); color: #fff; overflow: hidden; }
+.ml-feat.now::before { content: ""; position: absolute; inset: 0; background: radial-gradient(260px 160px at 85% 0%, rgba(18, 214, 153, .35), transparent 70%); pointer-events: none; }
+.ml-feat.now .ml-ico { background: rgba(255, 255, 255, .12); color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .3); }
+.ml-feat.now p { position: relative; color: #fff; font-weight: 800; font-size: 19px; }
+.ml-live-badge { position: relative; display: inline-flex; align-items: center; gap: 12px; font-family: var(--font-display); font-weight: 700; font-size: 36px; line-height: 1; color: #2ff0b4; }
+.ml-live-badge .dot { position: relative; width: 14px; height: 14px; border-radius: 50%; background: #2ff0b4; }
+.ml-live-badge .dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #2ff0b4; animation: mlPing 1.8s ease-out infinite; }
+
+/* "This change is for bulk only" note */
+.ml-notice { display: flex; align-items: center; gap: 26px; max-width: 980px; margin: 46px auto 0; padding: 22px 36px; border-radius: 999px; background: linear-gradient(90deg, #0a3a86, #08275f); color: #fff; box-shadow: 0 18px 40px rgba(8, 39, 95, .22); }
+.ml-notice-ico { flex: none; display: grid; place-items: center; width: 66px; height: 66px; border-radius: 50%; background: #12d699; color: #08275f; box-shadow: 0 0 0 6px rgba(18, 214, 153, .18); }
+.ml-notice-ico svg { width: 32px; height: 32px; }
+.ml-notice-text { padding-left: 26px; border-left: 2px solid rgba(255, 255, 255, .35); }
+.ml-notice h3 { font-family: var(--font-display); font-weight: 600; font-size: 26px; line-height: 1.2; }
+.ml-notice p { margin-top: 4px; font-size: 18px; color: #d7e3f6; }
+
+.ml-final { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 48px; text-align: center; }
+.ml-final p { font-size: 16px; color: #5b6b85; }
+.ml-final p a { color: var(--blue-link); font-weight: 700; }
+
+/* ---------- Motion ---------- */
+@keyframes mlBob { from { transform: translateY(0) rotate(calc(var(--r, 3deg) * -1)); } to { transform: translateY(-16px) rotate(var(--r, 3deg)); } }
+@keyframes mlRise { from { transform: translate(0, 0); } 25% { transform: translate(22px, -280px); } 50% { transform: translate(-14px, -560px); } 75% { transform: translate(18px, -840px); } to { transform: translate(0, -1160px); } }
+/* the ribbon unrolls from the left (negative insets keep the folded tails and shadow visible once it's open) */
+@keyframes mlRibbon { from { clip-path: inset(-60px calc(100% + 60px) -60px -60px); transform: rotate(-3deg) scale(.92); } 70% { clip-path: inset(-60px -60px -60px -60px); transform: rotate(-3deg) scale(1.04); } to { clip-path: inset(-60px -60px -60px -60px); transform: rotate(-3deg) scale(1); } }
+@keyframes mlShine { 0%, 70% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+@keyframes mlFloat { from { transform: translateY(0); } to { transform: translateY(-10px); } }
+@keyframes mlTwinkle { 0%, 100% { opacity: .15; transform: scale(.6) rotate(0); } 50% { opacity: 1; transform: scale(1) rotate(45deg); } }
+@keyframes mlOrbit { from { transform: rotate(0deg) translateX(var(--r)) rotate(0deg); } to { transform: rotate(360deg) translateX(var(--r)) rotate(-360deg); } }
+@keyframes mlPing { from { transform: scale(1); opacity: .7; } to { transform: scale(3); opacity: 0; } }
+@keyframes mlDash { to { stroke-dashoffset: -1200; } }
+@keyframes mlUnderline { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ml-balloon { animation: mlBob var(--d, 4.5s) ease-in-out var(--dl, 0s) infinite alternate; }
+  .ml-balloons .b1 { --d: 4.2s; --r: 3deg; } .ml-balloons .b2 { --d: 5.1s; --dl: -1.4s; --r: -4deg; } .ml-balloons .b3 { --d: 3.8s; --dl: -2.2s; --r: 4deg; }
+  .ml-float { animation: mlRise var(--t, 22s) linear var(--fd, 0s) infinite; }
+  .ml-float .ml-balloon { animation-duration: 2.6s; }
+  .ml-ribbon { animation: mlRibbon .9s cubic-bezier(.3, 1.4, .5, 1) .75s both; }
+  .ml-ribbon > span::after { animation: mlShine 4.5s ease-in-out 2s infinite; }
+  .ml-lead strong::after { animation: mlUnderline .7s ease 1.4s both; }
+  .ml-laptop { animation: mlFloat 3.6s ease-in-out infinite alternate; }
+  .ml-spark { animation: mlTwinkle 2.8s ease-in-out infinite; }
+  .ml-spark.s2 { animation-delay: -.7s; } .ml-spark.s3 { animation-delay: -1.5s; } .ml-spark.s4 { animation-delay: -2.1s; } .ml-spark.s5 { animation-delay: -1.1s; }
+  .ml-glow .g1, .ml-glow .g2 { stroke-dasharray: 260 340; animation: mlDash 9s linear infinite; }
+  .ml-glow .g2 { animation-duration: 13s; animation-direction: reverse; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ml-floaters, .ml-confetti { display: none; }
+  .ml-live-badge .dot::after { animation: none; }
+  .ml-chip { animation-play-state: paused; }
+}
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 1400px) {
+  .ml-hero h1.ml-title { font-size: 104px; }
+  .ml-ribbon > span { font-size: 38px; }
+  .ml-balloons { transform: scale(.85); transform-origin: bottom center; }
+}
+@media (max-width: 1100px) {
+  .ml-hero .wrap { grid-template-columns: 1fr; gap: 10px; padding-bottom: 90px; text-align: center; }
+  .ml-hero .crumbs, .ml-hero .ph-kicker, .ml-actions { justify-content: center; }
+  .ml-hero .lead.ml-lead { margin-inline: auto; }
+  .ml-ribbon { transform-origin: center; }
+  .ml-stage { min-height: 0; padding: 40px 120px 0; }
+  .ml-balloons { bottom: 0; }
+  .ml-features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .ml-stage { padding: 30px 40px 0; }
+  .ml-balloons { transform: scale(.55); }
+  .ml-balloons.left { left: -80px; transform-origin: bottom left; }
+  .ml-balloons.right { right: -80px; transform-origin: bottom right; }
+}
+@media (max-width: 640px) {
+  .ml-hero .wrap { padding: 36px 0 70px; }
+  .ml-hero h1.ml-title { font-size: 70px; letter-spacing: -2px; }
+  .ml-ribbon > span { padding: 11px 22px 12px; font-size: 25px; }
+  .ml-ribbon::before, .ml-ribbon::after { top: 9px; width: 34px; }
+  .ml-ribbon::before { left: -20px; } .ml-ribbon::after { right: -20px; }
+  .ml-hero .lead.ml-lead { font-size: 19px; }
+  .ml-btn { padding: 0 22px; }
+  .ml-actions .btn-glow, .ml-final .btn-glow { padding: 0 26px; }
+  .ml-stage { padding: 24px 10px 0; }
+  .ml-balloons { transform: scale(.38); bottom: 10px; }
+  .ml-features { grid-template-columns: 1fr; gap: 16px; margin-top: 36px; }
+  .ml-head { gap: 8px; } .ml-burst { width: 28px; height: 28px; }
+  .ml-sub { font-size: 22px; } .ml-intro { font-size: 17px; }
+  .ml-notice { flex-direction: column; gap: 14px; padding: 26px 22px; border-radius: 26px; text-align: center; }
+  .ml-notice-text { padding-left: 0; border-left: 0; }
+  .ml-notice h3 { font-size: 21px; } .ml-notice p { font-size: 16px; }
+}

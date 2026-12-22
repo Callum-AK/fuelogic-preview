@@ -108,6 +108,12 @@ h1, h2, h3, p { margin: 0; }
 .nav-mobile-extra { display: none; }
 .menu-btn { display: none; }
 
+/* The "Mylogic" tab (added 2026-12-22) made the menu ~62px wider, so the header steps below come in a little earlier /
+   a little tighter: the CTA hides from 1480px (was 1400px) and two extra steps trim the link spacing. */
+@media (max-width: 1640px) {
+  .nav-link { padding-inline: 10px; }
+  .nav-link::after { left: 10px; right: 10px; }
+}
 @media (max-width: 1560px) {
   .mb-inner { gap: 20px; }
   .nav-link { font-size: 14.5px; padding-inline: 9px; }
@@ -116,8 +122,12 @@ h1, h2, h3, p { margin: 0; }
   .sub-toggle { padding-right: 7px; }
   .btn-cta.nav-cta { padding: 11px 18px; font-size: 14px; }
 }
-@media (max-width: 1400px) {
+@media (max-width: 1480px) {
   .nav-cta { display: none; }   /* the CTA stays one tap away in Products & Services → Fuel Bill Analysis and in the hero */
+}
+@media (max-width: 1400px) {
+  .nav-link { padding-inline: 8px; }
+  .nav-link::after { left: 8px; right: 8px; }
 }
 @media (max-width: 1240px) {
   .tb-inner, .mb-inner { width: min(100% - 32px, 1640px); }
@@ -125,6 +135,13 @@ h1, h2, h3, p { margin: 0; }
   .nav-link { font-size: 14px; padding-inline: 7px; }
   .nav-link::after { left: 7px; right: 7px; }
   .sub-toggle { padding-right: 5px; }
+}
+@media (max-width: 1200px) {
+  .mb-inner { gap: 14px; }
+  .brand img { height: 36px; }
+  .nav-link { font-size: 13.5px; padding-inline: 5px; }
+  .nav-link::after { left: 5px; right: 5px; }
+  .sub-toggle { padding: 10px 4px 10px 2px; }
 }
 
 /* ---------- Hero ----------
