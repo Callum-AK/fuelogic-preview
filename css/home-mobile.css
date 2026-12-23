@@ -1,0 +1,114 @@
+/* ==========================================================================
+   Fuelogic homepage — PHONE VERSION (screens up to 767px wide)
+   The user asked (2026-12-23) for the phone layout to be designed as its own version, separate from
+   the computer one, with everything in proportion and well placed. This file is loaded only on phones
+   (the media attribute on its <link> in homepage-new-design.html), so the computer and tablet layouts
+   are untouched. It loads after css/mobile.css (the shared phone file) and overrides homepage-new-design.css; homepage sections are targeted by their ids.
+   ========================================================================== */
+
+/* Headings share their words evenly across lines, so none ends with a single word on its own */
+#hero h1, #what-we-analyse h2, #why-fuelogic h2, #why-fuelogic .sub, #why-fuelogic .tagline,
+#our-approach h2 { text-wrap: balance; }
+
+/* ---------- Hero ---------- */
+#hero .hero-copy { padding: 34px var(--m-pad) 30px; }
+#hero .kicker {
+  padding-left: 36px; font-family: var(--font-body); font-weight: 800;
+  font-size: 13px; line-height: 18px; letter-spacing: .14em; white-space: normal;
+}
+#hero .kicker::before { left: 0; top: 7px; width: 26px; height: 3px; border-radius: 2px; }
+#hero h1 { margin: 14px 0 0; font-size: 36px; line-height: 1.1; letter-spacing: -.01em; }
+#hero .lead { margin-top: 14px; font-size: 17px; line-height: 1.55; opacity: .92; }
+#hero .btn-glow {
+  width: 100%; max-width: none; height: 54px; margin-top: 24px; border-radius: 16px;
+  font-size: 16px; letter-spacing: .02em; box-shadow: 0 8px 22px rgba(0, 182, 138, .35);
+}
+#hero .btn-glow svg { width: 16px; height: 16px; }
+#hero .no-obligation { width: 100%; max-width: none; margin: 10px 0 0; font-size: 14px; line-height: 1.4; opacity: .85; }
+
+/* The three values: one tidy panel, icon on the left, words on the right */
+#hero .values {
+  display: block; height: auto; max-width: none; margin-top: 28px; padding: 4px 16px;
+  border: 1px solid rgba(255, 255, 255, .14); border-radius: 16px; background: rgba(255, 255, 255, .07);
+}
+#hero .value {
+  display: grid; grid-template-columns: 44px 1fr; column-gap: 14px; align-items: center;
+  width: auto; padding: 14px 0; text-align: left;
+}
+#hero .value + .value { border-left: 0; border-top: 1px solid rgba(255, 255, 255, .12); }
+#hero .value .icon {
+  grid-row: 1 / span 2; display: grid; place-items: center; width: 44px; height: 44px;
+  border-radius: 12px; background: rgba(255, 255, 255, .10);
+}
+#hero .value:nth-child(1) img { width: 26px; height: 18px; margin: 0; }
+#hero .value:nth-child(2) img { width: 20px; height: 25px; margin: 0; }
+#hero .value:nth-child(3) img { width: 32px; height: 20px; margin: 0; }
+#hero .value h3 { align-self: end; font-size: 16px; line-height: 1.25; letter-spacing: 0; }
+#hero .value p { align-self: start; margin-top: 2px; font-size: 14px; line-height: 1.4; opacity: .85; }
+#hero .value p br { display: none; }
+
+/* Video: a clean picture with an angled top edge (echoing the computer version's angled bands) */
+#hero .hero-video { height: auto; aspect-ratio: 5 / 4; clip-path: polygon(0 10%, 100% 0, 100% 100%, 0 100%); }
+#hero .band { display: none; }
+
+/* ---------- What We Analyse: a 2 × 2 grid of tiles ---------- */
+#what-we-analyse .analyse-head { padding: 36px var(--m-pad) 20px; }
+#what-we-analyse .analyse-head h2 { font-size: 28px; line-height: 1.15; }
+#what-we-analyse .underline { width: 64px; height: 3px; margin-top: 12px; border-radius: 2px; }
+#what-we-analyse .analyse-band { padding: 20px var(--m-pad) 22px; }
+#what-we-analyse .analyse-band .grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+#what-we-analyse .analyse-item {
+  flex-direction: column; gap: 12px; padding: 18px 16px;
+  border: 1px solid rgba(255, 255, 255, .12) !important; border-radius: 14px; background: rgba(255, 255, 255, .05);
+}
+#what-we-analyse .analyse-item img { width: 40px; }
+#what-we-analyse .analyse-item h3 { margin-top: 0; font-size: 17px; line-height: 1.2; white-space: normal; }
+#what-we-analyse .analyse-item p { margin-top: 5px; font-size: 13.5px; line-height: 1.4; opacity: .85; }
+
+/* ---------- Why Choose Fuelogic: compact cards, icon beside the words ---------- */
+#why-fuelogic { padding: 40px 0 44px; }
+#why-fuelogic .wrap { width: calc(100% - 2 * var(--m-pad)); }
+#why-fuelogic h2 { font-size: 28px; line-height: 1.15; }
+#why-fuelogic .sub { margin-top: 8px; font-size: 16.5px; line-height: 1.4; }
+#why-fuelogic .why-cards { gap: 14px; max-width: none; margin: 26px 0 30px; }
+#why-fuelogic .why-card {
+  display: grid; grid-template-columns: 48px 1fr; column-gap: 16px; align-items: start;
+  padding: 20px 18px; border-radius: 16px;
+}
+#why-fuelogic .why-icon { grid-row: 1 / span 2; width: 48px; height: 48px; margin: 0; border-radius: 14px; }
+#why-fuelogic .why-icon svg { width: 26px; height: 26px; }
+#why-fuelogic .why-card h3 { margin: 2px 0 4px; padding-right: 34px; font-size: 17px; line-height: 1.3; }
+#why-fuelogic .why-card p { font-size: 14.5px; line-height: 1.5; }
+#why-fuelogic .why-num { top: 16px; right: 16px; font-size: 22px; }
+#why-fuelogic .tagline { max-width: 300px; font-size: 20px; line-height: 1.3; }
+#why-fuelogic .tagline::after { width: 64px; height: 3px; margin-top: 12px; border-radius: 2px; }
+
+/* ---------- Our Approach: the five steps as a vertical timeline ---------- */
+#our-approach { padding: 40px 0 36px; }
+#our-approach .wrap { width: calc(100% - 2 * var(--m-pad)); }
+#our-approach .approach-top { gap: 14px; }
+#our-approach .eyebrow { font-size: 13px; letter-spacing: .14em; }
+#our-approach h2 { margin-top: 8px; font-size: 28px; line-height: 1.15; }
+#our-approach h2 br { display: none; }
+#our-approach .approach-top > p { padding: 0; font-size: 16px; line-height: 1.6; }
+#our-approach .steps { grid-template-columns: 1fr; row-gap: 0; margin-top: 26px; text-align: left; }
+#our-approach .steps > div:not(.m-stepline) {
+  position: relative; display: grid; grid-template-columns: 64px 1fr; column-gap: 16px; align-items: center;
+  padding: 10px 0;
+}
+#our-approach .steps img { position: relative; z-index: 1; grid-row: 1 / span 2; width: 64px; margin: 0; transform: none; }
+#our-approach .steps h3 { align-self: end; font-size: 18px; line-height: 1.2; }
+#our-approach .steps p { align-self: start; margin-top: 2px; font-size: 14.5px; line-height: 1.4; }
+#our-approach .steps p br { display: none; }
+/* dotted line linking each step's circle to the next (the circle sits right of the image centre) */
+#our-approach .steps > div:not(.m-stepline):not(:last-child)::after {
+  content: ""; position: absolute; left: 35px; top: 72px; bottom: -12px; width: 2px;
+  background: repeating-linear-gradient(#b9e9da 0 4px, transparent 4px 8px);
+}
+
+/* ---------- Reviews ---------- */
+#reviews .wrap.grid { width: calc(100% - 2 * var(--m-pad)); gap: 16px; padding: 28px 0; }
+#reviews .slides { height: auto; aspect-ratio: 835 / 298; margin: 0; border-radius: 14px; overflow: hidden; }
+#reviews .office { height: auto; aspect-ratio: 1218 / 442; border-radius: 14px; }
+
+/* The green call-to-action band's phone design is shared by every page: css/mobile.css */

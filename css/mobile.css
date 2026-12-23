@@ -1,0 +1,52 @@
+/* ==========================================================================
+   Fuelogic — SHARED PHONE VERSION (screens up to 767px wide), every page
+   The user asked (2026-12-23) for the phone layout to be designed as its own version, separate from the
+   computer one, with everything in proportion and well placed. This file holds the phone design of the
+   parts every page shares: the page-top banner, section headings, buttons and the green call-to-action band.
+   Each page family has its own phone file for its own sections (home-mobile.css, mobile-*.css).
+   All of them load only on phones (media attribute on their <link>), after the page's other stylesheets,
+   so the computer and tablet layouts are untouched.
+   ========================================================================== */
+
+:root { --m-pad: 20px; }
+
+/* Headings share their words evenly across lines, so none ends with a single word on its own */
+h1, h2, .sec-title, .ph-kicker, .cta-over, .cta-title { text-wrap: balance; }
+
+/* ---------- Page-top banner (.page-hero, on every page except the homepage) ---------- */
+.page-hero .wrap { padding: 26px 0 36px; }
+.crumbs { gap: 8px; font-size: 13px; }
+.crumbs svg { width: 10px; height: 10px; }
+.ph-kicker {
+  gap: 10px; margin-top: 22px; font-family: var(--font-body); font-weight: 800;
+  font-size: 13px; line-height: 18px; letter-spacing: .14em; text-transform: uppercase;
+}
+.ph-kicker::before { flex-shrink: 0; width: 26px; height: 3px; border-radius: 2px; }
+.page-hero h1 { margin-top: 14px; font-size: 32px; line-height: 1.12; letter-spacing: -.01em; }
+.page-hero .lead { margin-top: 14px; font-size: 17px; line-height: 1.55; opacity: .92; }
+.page-hero .btn-glow, .page-hero .btn-ghost-light {
+  width: 100%; max-width: none; height: 54px; border-radius: 16px; justify-content: center;
+  font-size: 16px; letter-spacing: .02em;
+}
+.page-hero .btn-glow svg, .page-hero .btn-ghost-light svg { width: 16px; height: 16px; }
+.ph-values { gap: 8px; margin-top: 24px; }
+.ph-values span { padding: 8px 14px; font-size: 14px; }
+.ph-values img { height: 16px; }
+
+/* ---------- Sections and headings ---------- */
+.sec { padding: 48px 0; }
+.eyebrow-blue { font-size: 13px; line-height: 1.4; letter-spacing: .14em; }
+.sec-title { font-size: 28px; line-height: 1.15; }
+.sec-title.center::after { width: 64px; height: 3px; margin-top: 12px; border-radius: 2px; }
+.body-copy p { font-size: 16px; line-height: 1.65; }
+.body-copy p + p { margin-top: 14px; }
+
+/* ---------- Green call-to-action band (.cta-band) ---------- */
+.cta-band .cstage { padding: 36px var(--m-pad) 38px; }
+.cta-band .cta-over { font-size: 13px; line-height: 1.4; letter-spacing: .12em; }
+.cta-band .cta-title { margin-top: 10px; font-size: 26px; line-height: 1.15; }
+.cta-band .cta-text { margin-top: 12px; font-size: 16px; line-height: 1.55; }
+.cta-band .btn-white { width: 100%; max-width: none; height: 56px; margin-top: 24px; border-radius: 16px; font-size: 16.5px; }
+.cta-band .btn-white svg { width: 18px; height: 18px; }
+.cta-band .cta-note { max-width: none; margin-top: 10px; text-align: center; font-size: 14px; }
+.cta-band .pin { width: 240px; height: 206px; right: -96px; top: -14px; opacity: .6; }

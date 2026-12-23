@@ -1,0 +1,8 @@
+/* ==========================================================================
+   Fuelogic Bulk Fuels + Greener Fuels pages — PHONE VERSION (screens up to 767px wide)
+   The user asked (2026-12-23) for the phone layout to be designed as its own version, separate from
+   the computer one, with everything in proportion and well placed. This file is loaded only on phones
+   (the media attribute on its <link>), after css/mobile.css (the shared phone file), on:
+   bulk-fuels, diesel, gas-oil, kerosene, adblue, rdco-forms, greener-fuels, hvo, gtl, carbon-offsetting.
+   The computer and tablet layouts are untouched.
+   ========================================================================== */

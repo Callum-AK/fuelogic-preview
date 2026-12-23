@@ -1,0 +1,9 @@
+/* ==========================================================================
+   Fuelogic forms — PHONE VERSION (screens up to 767px wide)
+   The user asked (2026-12-23) for the phone layout to be designed as its own version, separate from
+   the computer one, with everything in proportion and well placed. This file holds the phone design of
+   the form pages: apply-fuel-card, apply-bulk-fuel, apply-other-services, bulk-fuel-quote,
+   rdco-kerosene-form, rdco-gas-oil-form, fuel-bill-analysis-form and the fuel-bill-analysis info page.
+   It is loaded only on phones (media attribute on its <link>), after css/mobile.css (the shared phone
+   file), so the computer and tablet layouts are untouched.
+   ========================================================================== */

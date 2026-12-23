@@ -1,0 +1,8 @@
+/* ==========================================================================
+   Fuelogic Products & Services pages — PHONE VERSION (screens up to 767px wide)
+   The user asked (2026-12-23) for the phone layout to be designed as its own version, separate from
+   the computer one, with everything in proportion and well placed. This file is loaded only on phones
+   (the media attribute on its <link>) by products-and-services, fuel-solutions, tank-solutions,
+   monitoring-device, additives, insurance and ev-solutions, so the computer and tablet layouts are
+   untouched. It loads after css/mobile.css (the shared phone file) and overrides each page's own CSS.
+   ========================================================================== */

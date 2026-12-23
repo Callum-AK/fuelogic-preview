@@ -17,6 +17,10 @@
   <script src="js/motion.js" defer></script>
   <!-- Homepage intro (pin logo handshake) -->
   <link rel="stylesheet" href="css/intro.css">
+  <!-- Shared phone design (up to 767px wide): css/mobile.css -->
+  <link rel="stylesheet" href="css/mobile.css" media="(max-width: 767px)">
+  <!-- Phone version (up to 767px wide), designed separately from the computer one: see css/home-mobile.css -->
+  <link rel="stylesheet" href="css/home-mobile.css" media="(max-width: 767px)">
   <!-- The menu's "Home" link, the logo and the breadcrumb "Home" link set a one-time flag (js/site-search.js) so the homepage opens without the intro. -->
   <script>(function (r) { var skip = false; try { skip = sessionStorage.getItem('fl-skip-intro') === '1'; sessionStorage.removeItem('fl-skip-intro'); } catch (e) {}
     if (skip) r.classList.add('no-intro'); else r.classList.add('has-intro', 'intro-lock'); })(document.documentElement);</script>
@@ -222,9 +226,9 @@
         <a class="btn-glow" href="fuel-bill-analysis-form.html"><span>Request Your Free Analysis</span><svg viewBox="0 0 60 60" aria-hidden="true"><use href="#i-chevron"/></svg></a>
         <p class="no-obligation">No obligation. Just real savings.</p>
         <div class="values">
-          <div class="value"><div class="icon"><img src="assets/images/new-design/icon-eye.png" alt=""></div><h3>Transparency</h3><p>Clear, honest insights into<br>your fuel spend</p></div>
-          <div class="value"><div class="icon"><img src="assets/images/new-design/icon-shield.png" alt=""></div><h3>Assurance</h3><p>Independent advice you<br>can trust.</p></div>
-          <div class="value"><div class="icon"><img src="assets/images/new-design/icon-handshake.png" alt=""></div><h3>Integrity</h3><p>Always acting in your<br>best interests.</p></div>
+          <div class="value"><div class="icon"><img src="assets/images/new-design/icon-eye.png" alt=""></div><h3>Transparency</h3><p>Clear, honest insights into <br>your fuel spend</p></div>
+          <div class="value"><div class="icon"><img src="assets/images/new-design/icon-shield.png" alt=""></div><h3>Assurance</h3><p>Independent advice you <br>can trust.</p></div>
+          <div class="value"><div class="icon"><img src="assets/images/new-design/icon-handshake.png" alt=""></div><h3>Integrity</h3><p>Always acting in your <br>best interests.</p></div>
           <span class="divider d1"></span><span class="divider d2"></span>
         </div>
       </div>
@@ -288,16 +292,16 @@
       <div class="approach-top">
         <div>
           <p class="eyebrow">Our Approach</p>
-          <h2>A clearer, smarter way<br>to <span>manage your fuel costs.</span></h2>
+          <h2>A clearer, smarter way <br>to <span>manage your fuel costs.</span></h2>
         </div>
         <p>We take the complexity out of fuel. From analysing your existing spend to sourcing and managing the right solution, we help you reduce costs, improve efficiency and gain complete control.</p>
       </div>
       <div class="steps">
-        <div><img src="assets/images/new-design/step-1-analyse.png" alt=""><h3>Analyse</h3><p>Understand your<br>current fuel spend</p></div>
-        <div><img src="assets/images/new-design/step-2-identify.png" alt=""><h3>Identify</h3><p>Find opportunities<br>to save</p></div>
-        <div><img src="assets/images/new-design/step-3-recommend.png" alt=""><h3>Recommend</h3><p>Build the right<br>fuel soltution</p></div>
-        <div><img src="assets/images/new-design/step-4-source.png" alt=""><h3>Source</h3><p>Find the right<br>supply solution</p></div>
-        <div><img src="assets/images/new-design/step-5-manage.png" alt=""><h3>Manage</h3><p>Ongoing fuel<br>cost management</p></div>
+        <div><img src="assets/images/new-design/step-1-analyse.png" alt=""><h3>Analyse</h3><p>Understand your <br>current fuel spend</p></div>
+        <div><img src="assets/images/new-design/step-2-identify.png" alt=""><h3>Identify</h3><p>Find opportunities <br>to save</p></div>
+        <div><img src="assets/images/new-design/step-3-recommend.png" alt=""><h3>Recommend</h3><p>Build the right <br>fuel solution</p></div>
+        <div><img src="assets/images/new-design/step-4-source.png" alt=""><h3>Source</h3><p>Find the right <br>supply solution</p></div>
+        <div><img src="assets/images/new-design/step-5-manage.png" alt=""><h3>Manage</h3><p>Ongoing fuel <br>cost management</p></div>
       </div>
     </div>
   </section>
