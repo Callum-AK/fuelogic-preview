@@ -13,6 +13,9 @@ html { scroll-padding-top: 200px; }   /* question links land below the sticky he
 .faq-side { align-self: start; display: grid; gap: 22px; }
 @media (min-width: 1101px) and (min-height: 960px) { .faq-side { position: sticky; top: 210px; } }   /* stays in view only when it fits */
 
+/* The search box, topic buttons and help card must show at all times (user's request): never hidden by the motion layer */
+.m-on .faq-side > *, .m-on .faq-side > [data-m] { opacity: 1 !important; translate: none !important; transform: none !important; scale: none !important; clip-path: none !important; }
+
 /* ---------- Search ---------- */
 .faq-label { display: block; margin-bottom: 10px; font-weight: 800; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; color: var(--blue); }
 .faq-search-box { position: relative; }

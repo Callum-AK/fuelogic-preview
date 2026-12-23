@@ -49,7 +49,8 @@
       items: [['.portrait img', 'wipe'], ['.careers-band .wrap > *', 'up', 110]]
     },
     'faqs.html': {                        // questions line up, help card and topics step in
-      items: [['.faq-hero-facts > span', 'pop', 110, 450], ['.faq-side > *', 'up', 120], ['.faq-item', 'up', 70], ['.faq-group-ico', 'pop']]
+      // the search box, topic buttons and help card (.faq-side) are left out on purpose: always visible, never animated
+      items: [['.faq-hero-facts > span', 'pop', 110, 450], ['.faq-item', 'up', 70], ['.faq-group-ico', 'pop']]
     },
     'contact-us.html': {                  // ways to reach us line up, office address and hours step in (the form itself stays calm)
       items: [['.cu-hero-facts > span', 'pop', 110, 450], ['.cu-quick > .cu-q', 'up', 110, 150], ['.cu-side > *', 'up', 130, 200], ['.cu-help a', 'left', 90]]

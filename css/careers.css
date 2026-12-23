@@ -124,17 +124,7 @@
   .cr-art-wrap { order: 2; position: relative; z-index: 3; inset: auto; justify-content: center; padding-bottom: 64px; }
   .cr-art { margin: 0 auto; }
 }
-@media (max-width: 600px) {
-  .cr-art-wrap { padding-bottom: 48px; }
-  .cr-art { width: 100%; height: auto; display: grid; gap: 14px; padding-top: 6px; }
-  .cr-art-rings, .cr-art-glow { display: none; }
-  .cr-board { position: relative; left: auto; top: auto; width: auto; translate: none; padding: 18px 12px 10px; }
-  .cr-board-list a { padding: 10px 8px; gap: 12px; }
-  .cr-board-list strong { font-size: 14.5px; }
-  .cr-board-list small { font-size: 12.5px; }
-  .cr-team-chip, .cr-path-chip { position: relative; left: auto; right: auto; top: auto; bottom: auto; width: auto; }
-  .cr-team-chip { order: -1; justify-self: start; }
-}
+/* Phones (up to 767px): the banner art has its own phone design in css/mobile-company.css (Careers section). */
 
 /* ---------- Why join ---------- */
 .cr-why { background: linear-gradient(180deg, #fff 0%, #f6f9fd 100%); }
