@@ -382,6 +382,8 @@
 .faq-label { font-size: 13px; letter-spacing: .14em; }
 .faq-search-box input { height: 52px; border-radius: 14px; }
 .faq-topics button { padding: 10px 12px; font-size: 14.5px; }
+.faq-topics { flex-wrap: wrap; gap: 4px; overflow: visible; }         /* all three topics on screen, none hidden off the edge */
+.faq-topics button { flex: 1 1 auto; justify-content: center; }
 .faq-help h2 { font-size: 22px; }
 .faq-help li a { font-size: 15.5px; }
 

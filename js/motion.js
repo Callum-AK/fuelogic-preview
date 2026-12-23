@@ -373,8 +373,12 @@
       // Clipped variants (wipe / fill) start with zero visible area, so the browser never reports them
       // as on screen — watch their (unclipped) container instead.
       const clipped = /^(wipe|wipe-left|fill)$/.test(variant);
+      // A parent with no box of its own (display: contents, used by the phone layouts to reorder children)
+      // is never reported as on screen, so its children would stay hidden — watch each child instead.
+      const boxless = getComputedStyle(parent).display === 'contents';
       if (trigger === 'now') requestAnimationFrame(() => requestAnimationFrame(fire));
       else if (typeof trigger === 'function') trigger(fire);
+      else if (boxless && !clipped) kids.forEach((el, i) => watch(el, () => { el.classList.add('m-in'); settle(el, base + i * step + 1600); }));
       else watch(kids.length === 1 && !clipped ? kids[0] : parent, fire);
     });
   }
