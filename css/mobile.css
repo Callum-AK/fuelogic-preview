@@ -32,6 +32,16 @@ h1, h2, .sec-title, .ph-kicker, .cta-over, .cta-title { text-wrap: balance; }
 .ph-values { gap: 8px; margin-top: 24px; }
 .ph-values span { padding: 8px 14px; font-size: 14px; }
 .ph-values img { height: 16px; }
+/* The two diagonal blue stripes sit on the banner's right-hand side on every page, as on Products & Services
+   (the user chose that look on 2026-12-23 as the cleaner one), clear of the text. On the computer they're
+   centred on the banner's height, so on taller phone banners they floated mid-way down with a cut-off end
+   showing. Here their centre is pinned 356px from the top (where Products & Services has it) and they're
+   made 1600px long, so they always run off the top-right and the bottom of the banner, however tall it is.
+   The right offsets keep each stripe's centre where Products & Services had it (-300px / -380px at their
+   original 804px / 777px lengths). Pages that hide the stripes on phones still hide them. */
+.page-hero .ph-band.solid, .page-hero .ph-band.light { top: 356px; width: 1600px; }
+.page-hero .ph-band.solid { right: -698px; }
+.page-hero .ph-band.light { right: -791.5px; }
 
 /* ---------- Sections and headings ---------- */
 .sec { padding: 48px 0; }
