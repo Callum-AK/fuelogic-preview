@@ -181,13 +181,9 @@
   border-radius: 14px; font-size: 13px; line-height: 1.3; text-align: center;
 }
 .cr-hero-facts svg { width: 30px; height: 30px; }
-/* Banner: the diagonal colour bands cut across the stacked text at odd angles on a phone, so they give way to a
-   soft green glow in the top corner (the user asked for a cleaner phone banner, 2026-12-23). */
+/* Banner: plain navy gradient like the other company pages on a phone. The diagonal light-blue bands cut across
+   the tall stacked banner here and looked out of place (the user asked for this, 2026-12-23). */
 .cr-hero .ph-band { display: none; }
-.cr-hero::before {
-  content: ""; position: absolute; z-index: 0; right: -140px; top: -120px; width: 420px; height: 420px; border-radius: 50%;
-  background: radial-gradient(circle, rgba(18, 214, 153, .16), rgba(18, 214, 153, 0) 65%); pointer-events: none;
-}
 /* Banner art: one calm column under the text. The board is a single clean card (its colour strip runs edge to
    edge across the top), the team link is its footer bar, the career-path card and rings are left out, nothing floats. */
 .cr-art-wrap { padding-bottom: 40px; }
@@ -222,6 +218,8 @@
 .cr-team-chip .lbl { flex: 1; min-width: 0; font-size: 13.5px; text-align: right; white-space: nowrap; }
 .cr-team-chip .lbl small { color: #078a68; font-size: 11px; }
 @media (prefers-reduced-motion: reduce) { .cr-team-chip { animation: none; } }
+/* Very small phones: three faces (no count bubble) so "Meet your future team" stays on one line */
+@media (max-width: 359px) { .cr-team-chip .faces > :nth-child(n+4) { display: none; } }
 
 /* Why join: photo in proportion, benefits as compact cards with the icon beside the words */
 .cr-why-grid { gap: 28px; }
