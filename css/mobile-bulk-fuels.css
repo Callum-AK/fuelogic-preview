@@ -5,4 +5,457 @@
    (the media attribute on its <link>), after css/mobile.css (the shared phone file), on:
    bulk-fuels, diesel, gas-oil, kerosene, adblue, rdco-forms, greener-fuels, hvo, gtl, carbon-offsetting.
    The computer and tablet layouts are untouched.
+   Sections: 1 shared fuel-page parts (banner, buttons, panels) · 2 Bulk Fuels page · 3 fuel pages
+   (Diesel, Gas Oil, Kerosene, AdBlue) · 4 RDCO Forms · 5 Greener Fuels template · 6 HVO / GTL /
+   Carbon Offsetting.
    ========================================================================== */
+
+/* Headings share their words evenly across lines, so none ends with a single word on its own */
+.bf-body h3, .bf-help h3, .bf-rdco h3, .dz-gauge-title, .ks-compare-head, .gf-sub, .gf-adv h3,
+.hv-dropin h2, .hv-glance h3, .co-project h3, .rd-rule h3, .rd-body h3, .gt-oem h3,
+.eyebrow-blue, .dz-why-kicker { text-wrap: balance; }
+
+/* =========================================================================
+   1. SHARED FUEL-PAGE PARTS (css/bulk-fuels.css): banner, buttons, help + RDCO panels
+   ========================================================================= */
+
+/* ---------- Banner copy ---------- */
+.bf-hero .ph-kicker, .hv-hero .ph-kicker { margin-top: 22px; font-size: 13px; line-height: 18px; letter-spacing: .14em; }
+.bf-hero .ph-kicker::before { width: 26px; height: 3px; }
+.bf-hero h1 { margin-top: 14px; }
+.bf-hero-actions { gap: 12px; margin-top: 26px; }
+.bf-ghost { height: 54px; padding: 0 20px; border-radius: 16px; font-size: 16px; }
+
+/* Key points: a tidy 2 × 2 grid, icon beside the words */
+.bf-trust { gap: 14px 16px; margin-top: 30px; padding: 20px 0 24px; }
+.bf-trust li { gap: 10px; font-size: 14px; line-height: 1.3; }
+.bf-trust .ico { width: 36px; height: 36px; border-radius: 10px; }
+.bf-trust svg { width: 19px; height: 19px; }
+.bf-hero .wrap { padding-bottom: 4px; }
+
+/* ---------- Buttons: main actions full width, 54px tall ---------- */
+.bf-btn.lg { height: 54px; border-radius: 16px; font-size: 16px; }
+
+/* ---------- "Need fuel urgently?" panel: icon beside the heading, words and buttons below ---------- */
+.bf-help { grid-template-columns: 48px 1fr; gap: 12px 14px; padding: 22px 20px; border-radius: 18px; }
+.bf-help-text { display: contents; }
+.bf-help-ico { width: 48px; height: 48px; border-radius: 14px; }
+.bf-help-ico svg { width: 24px; height: 24px; }
+.bf-help h3 { align-self: center; font-size: 20px; line-height: 1.2; }
+.bf-help p { grid-column: 1 / -1; margin-top: 0; font-size: 15px; line-height: 1.5; }
+.bf-help-actions { grid-column: 1 / -1; display: grid; gap: 10px; margin-top: 4px; }
+.bf-help-actions .bf-btn { width: 100%; }
+
+/* =========================================================================
+   2. BULK FUELS PAGE (bulk-fuels.html)
+   ========================================================================= */
+.sec.bf-list { padding: 44px 0 28px; }
+.bf-list-intro { margin-top: 12px; font-size: 16px; }
+
+/* The six fuels: a swipe row with the next card peeking in (scroll-snap) */
+.bf-grid {
+  display: flex; gap: 14px; margin: 24px calc(-1 * var(--gutter)) 0; padding: 4px var(--gutter) 16px;   /* --gutter: the page's own side margin, so the row reaches exactly to the screen edges */
+  overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter);
+  overscroll-behavior-x: contain; scrollbar-width: none;
+}
+.bf-grid::-webkit-scrollbar { display: none; }
+.bf-card { flex: 0 0 84%; scroll-snap-align: start; border-radius: 18px; }
+.js .bf-grid > .bf-card.reveal { opacity: 1; transform: none; }   /* a card waiting off to the side would leave a blank peek */
+.bf-card:hover { transform: none; }
+.bf-name { left: 18px; bottom: 14px; font-size: 24px; }
+.bf-badge { top: 14px; right: 14px; }
+.bf-body { padding: 18px 18px 20px; }
+.bf-body h3 { margin-top: 6px; font-size: 19px; }
+.bf-body p { font-size: 15px; line-height: 1.55; }
+.bf-actions { padding-top: 16px; }
+.bf-actions .bf-btn { height: 46px; padding: 0 10px; font-size: 14.5px; }
+
+.bf-help { margin-top: 20px; }
+
+/* RDCO forms card (same layout as the help panel) */
+.sec.bf-rdco { padding: 0 0 44px; }
+.bf-rdco-card { grid-template-columns: 48px 1fr; gap: 12px 14px; padding: 22px 20px; border-radius: 18px; }
+.bf-rdco-card > div:nth-child(2) { display: contents; }
+.bf-rdco-ico { width: 48px; height: 48px; border-radius: 14px; }
+.bf-rdco-ico svg { width: 24px; height: 24px; }
+.bf-rdco h3 { align-self: center; font-size: 19px; line-height: 1.25; }
+.bf-rdco p { grid-column: 1 / -1; margin-top: 0; font-size: 15px; line-height: 1.5; }
+.bf-rdco-actions { grid-column: 1 / -1; display: grid; gap: 10px; margin-top: 4px; }
+.bf-rdco-actions .bf-btn { width: 100%; height: 50px; border-radius: 14px; }
+
+/* =========================================================================
+   3. FUEL PAGES — Diesel, Gas Oil, Kerosene, AdBlue (css/diesel.css, gas-oil.css, kerosene.css, adblue.css)
+   ========================================================================= */
+
+/* ---------- Banner: photo hero, compact fact card under the copy ---------- */
+.dz-hero .wrap { padding-top: 26px; }
+.dz-hero-grid { gap: 26px; }
+.dz-gauge-card, .go-duty-card, .ks-glance { max-width: none; padding: 18px; border-radius: 18px; }
+
+/* Diesel: the gauge sits beside "Tank full. Fleet moving.", the emergency line below */
+.dz-gauge-card { display: grid; grid-template-columns: 120px 1fr; align-items: center; column-gap: 16px; text-align: left; }
+.dz-gauge { width: 120px; max-width: none; margin: 0; }
+.dz-gauge-title { margin: 0; font-size: 21px; line-height: 1.2; }
+.dz-gauge-card .dz-gauge-line { grid-column: 1 / -1; }
+/* the emergency line card inside each fact card */
+.dz-gauge-line { gap: 12px; margin-top: 14px; padding: 10px 14px 10px 10px; border-radius: 14px; }
+.dz-gauge-line .ico { width: 42px; height: 42px; }
+.dz-gauge-line .ico svg { width: 22px; height: 22px; }
+.dz-gauge-line strong { font-size: 20px; }
+
+/* Gas Oil duty card + Kerosene / AdBlue "at a glance" card */
+.go-duty-card .dz-gauge-line, .ks-glance .dz-gauge-line { margin-top: 16px; }
+.go-bar { margin-top: 14px; }
+.go-bar .lbl { font-size: 15px; }
+.go-duty-save { margin-top: 16px; padding-top: 14px; font-size: 15px; }
+.ks-glance-list { margin-top: 8px; }
+.ks-glance-list > div { flex-wrap: nowrap; align-items: center; padding: 11px 0; }
+.ks-glance-list dt { font-size: 15px; }
+.ks-glance-list dd { text-align: right; font-size: 14px; line-height: 1.3; }
+.ks-glance-list dd strong { font-size: 20px; }
+.ab-glance .ks-glance-list dd strong { font-size: 20px; }
+.ks-aka-label { margin-top: 14px; }
+.ks-aka li { padding: 6px 12px; font-size: 13px; }
+
+/* ---------- Fuel tabs: a full-width swipe row ---------- */
+.dz-fuelnav .wrap { width: 100%; gap: 4px; padding: 10px var(--m-pad); scroll-padding-inline: var(--m-pad); }
+.dz-fuelnav-label { margin-right: 6px; font-size: 12px; }
+
+/* ---------- Text + photo sections ---------- */
+.dz-split, .dz-split.reverse { gap: 34px; }
+.dz-copy .eyebrow-blue, .dz-fame-card .eyebrow-blue, .ks-made-head .eyebrow-blue, .ab-made-head .eyebrow-blue {
+  gap: 10px; font-size: 13px; line-height: 1.4; letter-spacing: .14em;
+}
+.dz-copy .eyebrow-blue::before, .dz-fame-card .eyebrow-blue::before, .ks-made-head .eyebrow-blue::before,
+.ab-made-head .eyebrow-blue::before { width: 26px; }
+.dz-copy .sec-title { margin: 10px 0 16px; }
+.dz-copy .body-copy p { font-size: 16px; line-height: 1.6; }
+.dz-actions { gap: 10px; margin-top: 24px; }
+.dz-photo img { border-radius: 18px; }
+.dz-photo::before { inset: 12px -8px -12px 12px; border-radius: 20px; }
+.dz-split.reverse .dz-photo::before { inset: 12px 12px -12px -8px; }
+.dz-photo figcaption { left: 12px; bottom: 16px; padding: 10px 14px; border-radius: 12px; }
+.dz-photo figcaption strong { font-size: 16px; }
+.dz-photo figcaption span { font-size: 13px; }
+
+/* DERV spelled out: 2 × 2 letter tiles */
+.dz-acronym { gap: 10px; margin-bottom: 36px; }
+.dz-acronym li { padding: 14px 16px; border-radius: 16px; }
+.dz-acronym b { font-size: 38px; }
+.dz-acronym span { font-size: 16px; }
+
+/* ---------- Dark "why" panel: the six points as 2 × 3 tiles ---------- */
+.dz-why-kicker { font-size: 13px; line-height: 1.4; letter-spacing: .14em; }
+.dz-why .sec-title { margin-top: 10px; }
+.dz-why-grid { grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 26px; }
+.dz-why-grid li { flex-direction: column; align-items: flex-start; gap: 12px; padding: 16px 14px; border-radius: 16px; }
+.dz-why-grid li:hover { transform: none; }
+.dz-why-grid .ico { width: 42px; height: 42px; border-radius: 12px; }
+.dz-why-grid svg { width: 22px; height: 22px; }
+.dz-why-grid h3 { font-size: 15px; line-height: 1.3; }
+/* Kerosene uses have a line of text each, so they stay as rows: icon beside the words */
+.dz-why-grid.ks-use-grid { grid-template-columns: 1fr; }
+.ks-use-grid li { flex-direction: row; align-items: center; gap: 14px; padding: 14px 16px; }
+.ks-use-grid h3 { font-size: 16px; }
+.ks-use-grid p { margin-top: 2px; font-size: 14px; line-height: 1.4; }
+.go-entitle-intro, .ks-uses-intro { margin-top: 14px; font-size: 16px; line-height: 1.55; }
+
+/* ---------- Greener alternatives ---------- */
+.dz-alts { gap: 10px; margin-top: 22px; }
+.dz-alt, .go-alts .dz-alt { grid-template-columns: 80px 1fr; gap: 14px; padding: 10px 14px 10px 10px; border-radius: 16px; }
+.dz-alt > img, .go-alts .dz-alt > img { width: 80px; height: 80px; border-radius: 12px; }
+.dz-alt strong { font-size: 18px; }
+.dz-alt small { font-size: 14px; line-height: 1.4; }
+
+/* ---------- Photo band with white cards (Diesel FAME, AdBlue "What does AdBlue do?") ---------- */
+.dz-fame { padding: 40px 0; }
+.dz-fame-grid { gap: 14px; }
+.dz-fame-card { padding: 22px 20px; border-radius: 18px; }
+.dz-fame-card .sec-title { margin: 10px 0 12px; font-size: 28px; }
+.dz-fame-card p:not(.eyebrow-blue) { font-size: 16px; line-height: 1.6; }
+/* figures: number beside its words, one per row */
+.dz-stats { grid-template-columns: 1fr; gap: 10px; margin-top: 18px; }
+.dz-stats > div { display: grid; grid-template-columns: 96px 1fr; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 14px; }
+.dz-stats strong { font-size: 30px; }
+.dz-stats > div > span { margin-top: 0; font-size: 14px; line-height: 1.4; }
+
+/* ---------- Gas Oil ---------- */
+.go-green { padding: 44px 0; }
+.go-green-grid { gap: 24px; }
+.go-spec { padding: 44px 0; }
+.go-spec-head > p:last-child { margin-top: 14px; font-size: 16px; }
+.go-spec-grid { gap: 12px; margin-top: 26px; }
+.go-spec-card { padding: 20px 18px; border-radius: 18px; }
+.go-spec-card:hover { transform: none; }
+.go-spec-stat { margin-top: 12px; font-size: 16px; }
+.go-spec-stat strong { font-size: 34px; }
+.go-spec-card > p:last-child { margin-top: 12px; padding-top: 12px; font-size: 15px; }
+/* tick lists (Gas Oil industries, Kerosene heating): one tidy panel with rows instead of a stack of boxes */
+.go-ind-list { gap: 0; margin-top: 20px; padding: 4px 16px; border: 1px solid #e3e9f2; border-radius: 16px; background: #fff; }
+.go-ind-list li { align-items: center; padding: 12px 0; border: 0; border-radius: 0; background: none; font-size: 15px; }
+.go-ind-list li + li { border-top: 1px solid #eef2f8; }
+.sec.go-industries { padding-bottom: 44px; }
+.go-help, .ks-help { margin-top: 36px; }
+
+/* ---------- Kerosene + AdBlue property cards: 2 × 2 tiles ---------- */
+.ks-compare { margin-top: 44px; }
+.ks-compare-head { font-size: 19px; line-height: 1.3; }
+.ks-compare-grid { grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+.ks-compare-grid li { padding: 16px 14px; border-radius: 16px; }
+.ks-compare-grid li:hover { transform: none; }
+.ks-compare-grid .ico { width: 42px; height: 42px; border-radius: 12px; }
+.ks-compare-grid .ico svg { width: 22px; height: 22px; }
+.ks-compare-grid .dir { top: 14px; right: 14px; width: 26px; height: 26px; }
+.ks-compare-grid .dir svg { width: 14px; height: 14px; }
+.ks-compare-grid h3 { margin-top: 12px; font-size: 16px; line-height: 1.25; }
+.ks-compare-grid p { margin-top: 4px; font-size: 14px; line-height: 1.45; }
+
+/* ---------- "How is it made / how it works" steps: a vertical timeline ---------- */
+.sec.ks-made { padding: 44px 0; }
+.ks-made-head > p:last-child { margin-top: 14px; font-size: 16px; }
+.ks-steps, .ab-steps { grid-template-columns: 1fr; gap: 0; margin-top: 28px; }
+.ks-steps > li {
+  position: relative; display: grid; grid-template-columns: 56px 1fr; grid-template-rows: auto auto 1fr; column-gap: 16px;
+  align-items: start; padding: 0 0 20px; text-align: left;
+}
+.ks-steps > li:last-child { padding-bottom: 0; }
+.ks-step-ico { grid-row: 1 / span 3; width: 56px; height: 56px; }
+.ks-step-ico svg { width: 25px; height: 25px; }
+.ks-step-no { margin-top: 4px; font-size: 12px; }
+.ks-steps h3 { margin-top: 4px; font-size: 18px; line-height: 1.2; }
+.ks-steps p { margin-top: 4px; font-size: 14.5px; line-height: 1.45; }
+/* dotted line linking each step's circle to the next */
+.ks-steps > li:not(:last-child)::after {
+  content: ""; position: absolute; left: 27px; top: 64px; bottom: 6px; width: 2px;
+  background: repeating-linear-gradient(#c9d6ea 0 4px, transparent 4px 8px);
+}
+.ks-fractions { gap: 12px; margin-top: 30px; padding: 18px 16px; border-radius: 16px; }
+.ks-fractions p { text-align: center; font-size: 15px; }
+.ks-fractions li { padding: 7px 12px; font-size: 13.5px; }
+
+/* ---------- AdBlue ---------- */
+.ab-sizes { margin-top: 44px; }
+.ks-made.ab-made { padding-top: 40px; }
+.ab-made-head { gap: 14px; }
+.ab-made-head > div:last-child > p { font-size: 16px; }
+.ab-mix-bar { height: 50px; }
+.ab-mix-bar > span { padding: 0 8px; font-size: 13px; }
+/* Euro 4 → Euro 5: the year sits beside its words again */
+.ab-timeline li { grid-template-columns: auto 1fr; gap: 14px; padding: 14px 0; }
+.ab-year { min-width: 62px; padding: 8px 10px; font-size: 16px; }
+.ab-timeline h3 { font-size: 17px; }
+.dz-fame-card .ab-timeline p { font-size: 15px; }
+/* six advantages: icon beside the words */
+.sec.ab-adv { padding: 44px 0; }
+.ks-compare-grid.ab-adv-grid { grid-template-columns: 1fr; margin-top: 26px; }
+.ab-adv-grid li { display: grid; grid-template-columns: 42px 1fr; column-gap: 14px; padding: 16px; }
+.ab-adv-grid .ico { grid-row: 1 / span 2; }
+.ab-adv-grid h3 { align-self: end; margin-top: 0; }
+.ab-adv-grid p { align-self: start; }
+.ab-help { margin-top: 32px; }
+
+/* =========================================================================
+   4. RDCO FORMS PAGE (rdco-forms.html, css/rdco-forms.css)
+   ========================================================================= */
+.rd-hero .wrap { padding-bottom: 40px; }
+.rd-hero-grid { gap: 28px; }
+.rd-hero .bf-hero-actions .btn-glow { padding: 0 20px; }
+.rd-hmrc { padding: 20px 18px 18px; border-radius: 18px; }
+.rd-hmrc-ico { width: 48px; height: 48px; border-radius: 14px; }
+.rd-hmrc-ico svg { width: 24px; height: 24px; }
+.rd-hmrc-head { gap: 14px; }
+.rd-hmrc-head strong { font-size: 19px; }
+.rd-hmrc > p { margin-top: 14px; font-size: 15px; }
+/* these lists had the browser's default 40px indent, which pushed them off-centre on a phone */
+.rd-hmrc-list, .rd-asks ul, .rd-code-grid { padding: 0; }
+.rd-hmrc-list { margin-top: 16px; }
+.rd-hmrc-list a { gap: 12px; padding: 12px 14px; border-radius: 14px; }
+.rd-hmrc-list b { font-size: 15.5px; }
+.rd-hmrc-list em { font-size: 13.5px; }
+
+.rd-rules .eyebrow-blue, .rd-choose .eyebrow-blue, .rd-codes .eyebrow-blue { margin-bottom: 10px; font-size: 13px; letter-spacing: .14em; }
+.rd-rule-grid, .rd-form-grid { gap: 14px; margin-top: 26px; }
+/* rules: icon beside the tag and heading, words below */
+.rd-rule { grid-template-columns: 48px 1fr; gap: 0 14px; padding: 20px 18px 20px 22px; border-radius: 18px; }
+.rd-rule > div { display: contents; }
+.rd-rule-ico { grid-row: 1 / span 2; align-self: center; width: 48px; height: 48px; border-radius: 14px; }
+.rd-rule-ico svg { width: 24px; height: 24px; }
+.rd-rule-tag { justify-self: start; align-self: end; font-size: 12px; }
+.rd-rule h3 { align-self: start; margin-top: 6px; font-size: 20px; }
+.rd-rule p { grid-column: 1 / -1; margin-top: 12px; font-size: 15.5px; line-height: 1.55; }
+.rd-note { margin-top: 14px; font-size: 14.5px; }
+
+.sec.rd-choose { padding-top: 28px; }
+.rd-card { border-radius: 18px; }
+.rd-card:hover { translate: none; }
+.rd-badge { font-size: 14px; }
+.rd-badge svg { width: 26px; height: 26px; }
+.rd-body { padding: 20px 18px 22px; }
+.rd-tag { font-size: 12.5px; }
+.rd-body h3 { font-size: 22px; }
+.rd-body > p:not(.rd-tag) { margin-top: 10px; font-size: 15.5px; line-height: 1.55; }
+.rd-asks { margin-top: 16px; padding: 14px 16px; border-radius: 14px; }
+.rd-asks h4 { margin: 0; font-size: 12.5px; }
+.rd-asks ul { gap: 8px; margin-top: 10px; }
+.rd-asks li { font-size: 14.5px; }
+.rd-actions { gap: 10px; padding-top: 20px; }
+.rd-actions .bf-btn { height: auto; min-height: 52px; padding: 8px 16px; border-radius: 14px; font-size: 15px; line-height: 1.25; white-space: normal; text-align: center; }
+
+.sec.rd-codes { padding-top: 20px; }
+.rd-codes-lead { margin-top: 12px; font-size: 16px; }
+.rd-code-grid { gap: 10px; margin-top: 24px; }
+.rd-code { gap: 14px; padding: 14px 16px 14px 14px; border-radius: 16px; }
+.rd-code:hover { translate: none; }
+.rd-code-num { width: 44px; height: 44px; border-radius: 13px; font-size: 18px; }
+.rd-code-num svg { width: 22px; height: 22px; padding: 4px; right: -6px; bottom: -6px; }
+.rd-code p { padding-top: 1px; font-size: 14.5px; }
+.rd-code p strong { font-size: 12px; }
+.rd-declare { grid-template-columns: 48px 1fr; gap: 12px 14px; margin-top: 24px; padding: 20px 18px; border-radius: 18px; }
+.rd-declare > div { display: contents; }
+.rd-declare-ico { width: 48px; height: 48px; border-radius: 14px; }
+.rd-declare-ico svg { width: 24px; height: 24px; }
+.rd-declare small { align-self: center; }
+.rd-declare blockquote { grid-column: 1 / -1; margin-top: 0; font-size: 16px; line-height: 1.55; }
+.rd-codes .bf-help { margin-top: 32px; }
+
+/* =========================================================================
+   5. GREENER FUELS TEMPLATE (greener-fuels.html, css/greener-fuels.css; also HVO / GTL / Carbon Offsetting)
+   ========================================================================= */
+.sec.gf-options, .sec.gf-fuel, .sec.gf-carbon { padding: 44px 0; }
+.gf-intro { margin-top: 12px; font-size: 16px; }
+
+/* Option cards: icon beside the words, compact */
+.gf-option-grid { gap: 12px; margin-top: 24px; }
+.gf-option {
+  display: grid; grid-template-columns: 48px 1fr; grid-template-rows: auto auto 1fr; column-gap: 16px; align-items: start;
+  padding: 18px; border-radius: 16px;
+}
+.gf-option:hover { transform: none; }
+.gf-option .ico { grid-row: 1 / span 3; width: 48px; height: 48px; border-radius: 14px; }
+.gf-option .ico svg { width: 24px; height: 24px; }
+.gf-option h3 { margin-top: 2px; font-size: 18px; line-height: 1.25; }
+.gf-option p { margin-top: 4px; font-size: 14.5px; line-height: 1.5; }
+.gf-option .more { margin-top: 0; padding-top: 10px; font-size: 14.5px; }
+
+.gf-greenlogic { gap: 14px; margin-top: 20px; padding: 20px; border-radius: 18px; }
+.gf-gl-logo { width: 170px; }
+.gf-greenlogic p { font-size: 15.5px; line-height: 1.55; }
+.gf-greenlogic .bf-btn, .gf-actions .bf-btn { height: 52px; border-radius: 14px; font-size: 15.5px; }
+
+/* Fuel sections (HVO, GTL) */
+.gf-fuel-head { gap: 16px; }
+.gf-fuel .eyebrow-blue, .hv-why .eyebrow-blue { font-size: 13px; letter-spacing: .14em; }
+.gf-fuel-about p { font-size: 16px; line-height: 1.6; }
+/* the two figures side by side as small tiles */
+.gf-stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+.gf-stat-row span { flex-direction: column; align-items: flex-start; gap: 2px; padding: 12px 14px; font-size: 14px; line-height: 1.3; }
+.gf-stat-row strong { font-size: 20px; line-height: 1.1; }
+.gf-stat-row .gf-partner strong { font-size: 20px; }
+.gf-more-link { margin-top: 16px; font-size: 15.5px; }
+
+/* Product cards (two per fuel): a swipe row with the second card peeking in */
+.gf-products {
+  display: flex; gap: 14px; margin: 26px calc(-1 * var(--gutter)) 0; padding: 4px var(--gutter) 16px;   /* --gutter: see .bf-grid */
+  overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter);
+  overscroll-behavior-x: contain; scrollbar-width: none;
+}
+.gf-products::-webkit-scrollbar { display: none; }
+.gf-product { flex: 0 0 86%; scroll-snap-align: start; border-radius: 18px; }
+.js .gf-products > .gf-product.reveal { opacity: 1; transform: none; }   /* a card waiting off to the side would leave a blank peek */
+.gf-photo { aspect-ratio: 16 / 9; }
+.gf-body { padding: 18px 18px 20px; }
+.gf-body h3 { font-size: 21px; }
+.gf-body p { font-size: 15px; line-height: 1.55; }
+.gf-chips { gap: 6px; margin-top: 12px; }
+.gf-chips li { padding: 5px 10px; font-size: 12.5px; }
+.gf-actions { padding-top: 16px; }
+
+/* Advantages panel */
+.gf-adv { gap: 16px; margin-top: 18px; padding: 22px 20px; border-radius: 18px; }
+.gf-adv h3 { font-size: 21px; }
+.gf-adv-head p { font-size: 15px; }
+.gf-adv-list { gap: 10px; }
+.gf-adv-list li { font-size: 15px; line-height: 1.35; }
+
+/* Carbon offsetting section */
+.gf-carbon-top { gap: 24px; }
+.gf-carbon-top .sec-title { margin: 8px 0 12px; }
+.gf-carbon-media > img { border-radius: 18px; }
+.gf-carbon-media figcaption { left: 12px; right: 12px; bottom: 12px; gap: 10px; padding: 10px 12px; border-radius: 12px; font-size: 13.5px; line-height: 1.35; }
+.gf-carbon-media figcaption img { width: 60px; flex-shrink: 0; }
+.gf-sub { margin-top: 32px; font-size: 22px; }
+
+/* "How it works": a vertical timeline, number left, words right */
+.gf-steps { grid-template-columns: 1fr; gap: 0; margin-top: 22px; }
+.gf-step { position: relative; min-height: 46px; padding: 0 0 22px 62px; text-align: left; }
+.gf-step:last-child { padding-bottom: 0; }
+.gf-step-num { position: absolute; left: 0; top: 0; width: 46px; height: 46px; margin: 0; font-size: 18px; }
+.gf-step h4 { margin: 0; padding-top: 11px; font-size: 17px; line-height: 1.25; }   /* h4 keeps the browser's margins otherwise */
+.gf-step p { max-width: none; margin: 4px 0 0; font-size: 14.5px; line-height: 1.45; }
+.gf-step:not(:last-child)::after {
+  content: ""; position: absolute; left: 22px; top: 54px; bottom: 6px; width: 2px;
+  background: repeating-linear-gradient(#b9e9da 0 4px, transparent 4px 8px);
+}
+
+.gf-carbon-grid { gap: 12px; margin-top: 32px; }
+.gf-panel { padding: 20px 18px; border-radius: 16px; }
+.gf-panel h4 { margin: 0; font-size: 18px; }
+.gf-panel p { font-size: 15px; }
+.gf-faq summary { font-size: 15px; }
+
+/* =========================================================================
+   6. HVO, GTL AND CARBON OFFSETTING PAGES (css/hvo.css, gtl.css, carbon-offsetting.css)
+   ========================================================================= */
+.sec.hv-why, .sec.hv-products { padding: 44px 0; }
+.hv-why-grid { gap: 24px; }
+.hv-why .sec-title { margin: 8px 0 14px; }
+.hv-glance { max-width: none; padding: 20px 18px; border-radius: 18px; }
+.hv-glance h3 { font-size: 20px; }
+.hv-glance ul { gap: 12px; margin-top: 14px; }
+.hv-glance li { font-size: 15px; }
+.hv-glance-stat { margin-top: 18px; padding: 14px 16px; }
+.hv-glance-stat strong { font-size: 26px; }
+
+/* Photo band with the glass card: icon beside the kicker and heading */
+.hv-dropin { padding: 36px 0; }
+.hv-dropin-card { display: grid; grid-template-columns: 48px 1fr; gap: 0 14px; padding: 20px 18px; border-radius: 18px; }
+.hv-dropin-card > div { display: contents; }
+.hv-dropin-ico { grid-row: 1 / span 2; align-self: center; width: 48px; height: 48px; border-radius: 14px; }
+.hv-dropin-ico svg { width: 24px; height: 24px; }
+.hv-dropin-kicker { align-self: end; font-size: 12.5px; }
+.hv-dropin h2 { align-self: start; margin-top: 6px; font-size: 22px; line-height: 1.2; }
+.hv-dropin-card p:last-child { grid-column: 1 / -1; margin-top: 14px; font-size: 15.5px; }
+
+.hv-actions .bf-btn { height: 52px; border-radius: 14px; }
+.sec.hv-more { padding: 40px 0 44px; }
+
+/* GTL */
+.gt-stats div { padding: 12px 14px; font-size: 14px; line-height: 1.3; }
+.gt-stats strong { font-size: 22px; white-space: nowrap; }
+.gt-oem { gap: 14px; margin-top: 18px; padding: 20px 18px; border-radius: 18px; }
+.gt-oem h3 { font-size: 20px; }
+.gt-oem p { font-size: 15px; }
+.gt-oem-list li { padding: 8px 12px; font-size: 14.5px; }
+.sec.gt-faq { padding: 44px 0; }
+.gt-faq-grid { margin-top: 24px; gap: 10px; }
+.gt-faq-col { gap: 10px; }
+.gt-faq summary { font-size: 15px; }
+.gt-faq details p { font-size: 15px; }
+
+/* Carbon offsetting */
+.sec.co-how, .sec.co-projects, .sec.co-standards { padding: 44px 0; }
+.co-how .gf-steps { margin-top: 26px; }
+.co-project-grid { gap: 12px; margin-top: 26px; }
+.co-project { display: grid; grid-template-columns: 48px 1fr; gap: 0 14px; padding: 20px 18px 22px; border-radius: 18px; }
+.co-project-ico { grid-row: 1 / span 2; align-self: center; width: 48px; height: 48px; border-radius: 14px; }
+.co-project-ico svg { width: 24px; height: 24px; }
+.co-project-kind { align-self: end; margin-top: 0; }
+.co-project h3 { align-self: start; margin-top: 6px; font-size: 22px; }
+.co-project p:last-child { grid-column: 1 / -1; margin-top: 12px; font-size: 15.5px; }
+.co-project::after { width: 160px; height: 160px; right: -60px; top: -70px; }
+/* three standards: three small logo tiles in one row */
+.co-logos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 24px; }
+.co-logos li { width: auto; height: 76px; padding: 10px; border-radius: 14px; }
+.co-logos img { max-height: 48px; }
+.gt-faq.co-faq { margin-top: 32px; }
+.co-faq-list { gap: 10px; margin-top: 16px; }

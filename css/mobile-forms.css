@@ -7,3 +7,231 @@
    It is loaded only on phones (media attribute on its <link>), after css/mobile.css (the shared phone
    file), so the computer and tablet layouts are untouched.
    ========================================================================== */
+
+/* ==========================================================================
+   1. SHARED FORM TEMPLATE (every form page: .fbf-hero, .fbf-card, .af-*)
+   ========================================================================== */
+
+/* ---------- Banner: room for the form card to overlap its bottom edge ---------- */
+/* (css/mobile.css shortens every banner, which let the card cover the trust points; this gives them back their space) */
+.fbf-hero .wrap { padding-bottom: 104px; }
+.fbf-hero .lead { max-width: none; }
+.af-trust, .fbf-hero .fba-trust {
+  flex-direction: column; flex-wrap: nowrap; gap: 10px; margin: 22px 0 0; padding: 0;
+}
+.af-trust li, .fbf-hero .fba-trust li { gap: 12px; font-size: 15px; line-height: 1.35; }
+.af-trust svg, .fbf-hero .fba-trust svg { flex-shrink: 0; width: 20px; height: 20px; }
+
+/* ---------- Layout: the card sits 20px from each edge, the sidebar panels follow it ---------- */
+.fbf-sec { margin-top: -72px; padding-bottom: 52px; }
+.fbf-grid { gap: 18px; }
+.fbf-card { padding: 22px 18px 24px; border-radius: 20px; }
+
+/* ---------- Step indicator: small dots joined by a line (the step's own heading names it) ---------- */
+.fbf-stepper, .af-card .fbf-stepper { gap: 0; }
+.fbf-stepper li { position: relative; }
+.fbf-stepper li + li::before {   /* the line from the previous dot to this one, green once that step is done */
+  content: ""; position: absolute; z-index: 0; top: 21px; right: 50%; width: 100%; height: 2px;
+  background: #dbe3ef; transition: background-color .3s;
+}
+.fbf-stepper li.is-done + li::before { background: #12d699; }
+.fbf-stepper button { position: relative; z-index: 1; padding: 0; gap: 8px; }
+.fbf-stepper .dot, .af-card .fbf-stepper .dot { width: 42px; height: 42px; }
+.fbf-stepper .dot svg, .af-card .fbf-stepper .dot svg { width: 19px; height: 19px; }
+.fbf-stepper .is-current .dot { box-shadow: 0 0 0 5px rgba(18, 214, 153, .16); }
+.fbf-stepper small { display: none; }
+.fbf-stepper .txt { font-size: 13px; line-height: 1.2; white-space: nowrap; }
+/* five steps: no labels under the dots (the heading below says "Step 1 of 5 · Your business") */
+.af-card .fbf-stepper .txt { display: none; }
+.fbf-progress { display: none; }   /* the joining line already shows progress */
+.fbf-stepper { margin-bottom: 22px; padding-bottom: 20px; border-bottom: 1px solid #eef2f8; }
+
+/* ---------- Step headings and notes ---------- */
+.fbf-required-note { margin-bottom: 14px; font-size: 14px; }
+.fbf-step legend .num { font-size: 13px; line-height: 1.4; letter-spacing: .14em; text-wrap: balance; }
+.fbf-step legend .title { margin-top: 6px; font-size: 24px; line-height: 1.2; text-wrap: balance; }
+.fbf-hint { font-size: 16px; line-height: 1.55; }
+.af-group { margin-top: 26px; }
+.af-group + .af-group, .af-more + .af-group, .af-group + .af-more { padding-top: 24px; }
+.af-h { align-items: flex-start; gap: 10px; font-size: 19px; line-height: 1.3; text-wrap: balance; }
+.af-h::before { flex-shrink: 0; width: 22px; margin-top: .6em; }   /* the green dash lines up with the first line */
+.af-note { font-size: 15px; line-height: 1.55; }
+.af-sub { margin-top: 22px; font-size: 15.5px; }
+
+/* ---------- Fields: one per row, labels above, 52px boxes with 16px+ text (no zoom on iPhone) ---------- */
+.fbf-fields, .af-group .fbf-fields { grid-template-columns: minmax(0, 1fr); gap: 18px; margin-top: 18px; }
+.fbf-field label, .af-label { margin-bottom: 7px; font-size: 15px; line-height: 1.35; }
+.fbf-field > label:not(.af-check), .af-label { text-wrap: balance; }   /* no lone word or "*" on a second line */
+.fbf-field input:not([type="checkbox"], [type="radio"]), .fbf-field select { height: 52px; font-size: 16.5px; }
+.fbf-field input { text-overflow: ellipsis; }   /* long example text ends with "…" instead of being cut mid-word */
+.fbf-field textarea { min-height: 132px; font-size: 16.5px; }
+.fbf-field input[type="date"] { min-width: 0; appearance: none; -webkit-appearance: none; text-align: left; }
+.af-hint { font-size: 13.5px; line-height: 1.45; }
+
+/* Choice pills (Ltd / PLC / Partnership / Sole Trader, Yes / No, ...): a tidy 2-column grid of equal tiles */
+.af-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.af-choice span {
+  width: 100%; height: 50px; padding: 0 10px 0 14px; gap: 9px; border-radius: 14px; font-size: 15px; white-space: nowrap;
+}
+.af-choice span::before { flex-shrink: 0; width: 18px; height: 18px; }
+
+/* Tick-box rows: the whole row is the tap target */
+.af-checks { gap: 10px; }
+.af-check, .fbf-field label.af-check { gap: 12px; padding: 14px 16px; border-radius: 14px; font-size: 15.5px; line-height: 1.45; }
+.af-check input, .fbf-field .af-check input { width: 22px; height: 22px; margin-top: 0; }
+
+/* Optional sections that open on demand */
+.af-more { border-radius: 16px; }
+.af-more > summary { gap: 14px; padding: 16px; font-size: 16px; line-height: 1.3; }
+.af-more > summary small { margin-top: 2px; font-size: 13.5px; line-height: 1.4; }
+.af-more > summary::before { width: 32px; height: 32px; }
+.af-more-body { padding: 0 16px 20px; }
+.af-h-row { gap: 10px 12px; }
+.af-copy { height: 40px; padding: 0 16px; font-size: 14.5px; }
+
+/* ---------- Fuel card rows (fuel card form) ---------- */
+.af-cards { gap: 12px; }
+.af-cardrow { gap: 14px; padding: 16px; border-radius: 16px; }
+.af-cardrow .fbf-field input, .af-cardrow .fbf-field select { height: 50px; font-size: 16px; }
+.af-add-row { flex-direction: column; align-items: stretch; gap: 8px; margin-top: 14px; }
+.af-add { justify-content: center; width: 100%; height: 50px; border-radius: 14px; }
+.af-add-row small { text-align: center; font-size: 13.5px; }
+
+/* ---------- Monthly volumes table (bulk fuel form): one small card per product ---------- */
+.af-table { border-radius: 16px; }
+.af-trow { gap: 12px 10px; padding: 16px; }
+.af-trow > strong { font-size: 16.5px; }
+.af-trow .fbf-field input { height: 50px; font-size: 16px; }
+
+/* ---------- Declaration and signature ---------- */
+.af-declare { margin-top: 22px; padding: 20px 18px; border-radius: 16px; }
+.af-declare h3 { font-size: 19px; }
+.af-declare p { font-size: 15px; line-height: 1.6; }
+.af-sign { height: 180px; border-radius: 14px; }
+.af-sign-line { left: 18px; right: 18px; bottom: 48px; }
+/* the hint sits under the line; on the narrowest phones it takes two balanced lines instead of being cut off */
+.af-sign-hint { left: 18px; right: 18px; bottom: 10px; display: flex; align-items: flex-end; min-height: 34px; font-size: 13px; line-height: 1.3; text-wrap: balance; }
+.af-sign-clear { top: 10px; right: 10px; height: 36px; }
+.af-sign-typed { padding: 0 18px; font-size: 32px; }
+
+/* ---------- Privacy line, send error ---------- */
+/* one flowing paragraph with the lock beside it (as a flex row, the "Privacy Policy" link split off into its own column) */
+.fbf-privacy { position: relative; display: block; margin-top: 22px; padding-left: 27px; font-size: 14px; line-height: 1.5; }
+.fbf-privacy svg { position: absolute; left: 0; top: 2px; margin: 0; }
+.af-send-err, .fbf-send-err { font-size: 14.5px; }
+
+/* ---------- Back / Continue / Submit: full-width buttons, 54px tall ---------- */
+.fbf-nav { gap: 10px; margin-top: 26px; padding-top: 20px; }
+.fbf-next { flex: 1; height: 54px; padding: 0 18px; border-radius: 16px; font-size: 16px; letter-spacing: .02em; }
+.fbf-next svg { width: 16px; height: 16px; }
+.fbf-back { flex-shrink: 0; height: 54px; padding: 0 18px; border-radius: 16px; font-size: 15.5px; }
+
+/* ---------- Thank-you panel ---------- */
+.fbf-done { padding: 14px 0 4px; }
+.fbf-done-tick { width: 80px; height: 80px; box-shadow: 0 0 0 10px rgba(18, 214, 153, .15); }
+.fbf-done-tick svg { width: 40px; height: 40px; }
+.fbf-done h2 { margin-top: 22px; font-size: 26px; line-height: 1.2; }
+.fbf-done p { font-size: 16px; line-height: 1.6; text-wrap: pretty; }
+.fbf-ref strong, .fbf-done .af-ref strong { white-space: nowrap; }   /* the reference number never breaks in two */
+.fbf-done-actions { gap: 14px; margin-top: 26px; }
+.fbf-done-actions .btn-glow { width: 100%; height: 54px; border-radius: 16px; font-size: 16px; }
+
+/* ---------- Sidebar panels under the form ---------- */
+.fbf-side { gap: 14px; }
+.fbf-panel { padding: 22px 20px; border-radius: 16px; }
+.fbf-panel h2 { font-size: 20px; line-height: 1.25; }
+.fbf-next-steps li { margin-top: 16px; padding-left: 44px; font-size: 14.5px; }
+.fbf-next-steps strong { font-size: 16px; }
+.af-need li, .af-links a, .af-links span { font-size: 15px; }
+.fbf-talk p { font-size: 15px; }
+.fbf-talk a { min-height: 40px; margin-top: 4px; font-size: 16px; }
+/* The three values: one tidy strip (three separate pills were too tight for the words on narrow phones) */
+.fbf-values {
+  gap: 0; padding: 12px 4px; border: 1px solid #e5eaf2; border-radius: 14px; background: #f5f8fc;
+}
+.fbf-values li { max-width: none; gap: 6px; padding: 0 4px; border: 0; border-radius: 0; background: none; font-size: 13px; }
+.fbf-values li + li { border-left: 1px solid #e1e7f0; }
+.fbf-values li::before { width: 7px; height: 7px; }
+
+/* ==========================================================================
+   2. BULK FUEL QUOTE + RDCO FORMS (sidebar photo panel from css/bulk-fuel-quote.css)
+   ========================================================================== */
+.bq-photo { margin: 0 -20px 18px; aspect-ratio: 16 / 9; }   /* edge to edge with the phone panel padding */
+.bq-contact address { font-size: 15px; }
+.bq-hours { font-size: 14.5px; }
+/* RDCO forms: the notes about rebated fuel, and the sidebar text */
+.rf-note { gap: 10px; padding: 12px 14px; font-size: 14.5px; line-height: 1.55; }
+.rf-side-text { font-size: 15px; }
+
+/* ==========================================================================
+   3. FUEL BILL ANALYSIS — the info page (fuel-bill-analysis.html, css/fuel-bill-analysis.css)
+   ========================================================================== */
+
+/* ---------- Banner ---------- */
+.fba-hero .wrap { padding-bottom: 40px; }
+.fba-actions { gap: 12px; margin-top: 26px; }
+.fba-actions .btn-glow, .fba-actions .ps-ghost { height: 54px; border-radius: 16px; font-size: 16px; }
+.fba-hero .fba-trust { flex-direction: column; flex-wrap: nowrap; gap: 10px; margin-top: 24px; }   /* a neat list, not 2 + 1 */
+.fba-hero .fba-trust li { gap: 12px; font-size: 15px; line-height: 1.35; }
+.fba-hero .fba-trust svg { flex-shrink: 0; width: 20px; height: 20px; }
+.fba-photo { height: auto; aspect-ratio: 16 / 10; margin-top: 28px; border-radius: 16px; }
+
+/* ---------- Section heads ---------- */
+.fba-head .eyebrow-blue, .fba-about .eyebrow-blue { gap: 10px; margin-bottom: 12px; font-size: 13px; letter-spacing: .14em; }
+.fba-head .eyebrow-blue::before, .fba-head .eyebrow-blue::after, .fba-about .eyebrow-blue::before { width: 24px; height: 3px; }
+.fba-head .sec-title, .fba-about .sec-title { font-size: 28px; line-height: 1.15; }
+.fba-sub { margin-top: 14px; font-size: 16px; line-height: 1.6; }
+
+/* ---------- What we analyse: a 2 × 2 grid of tiles ---------- */
+.fba-analyse .why-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: none; margin: 28px 0 0; }
+.fba-analyse .why-card { padding: 18px 16px 18px; border-radius: 14px; }
+.fba-analyse .why-icon { width: 44px; height: 44px; margin-bottom: 14px; border-radius: 12px; }
+.fba-analyse .why-icon svg { width: 24px; height: 24px; }
+.fba-analyse .why-num { top: 16px; right: 14px; font-size: 22px; }
+.fba-analyse .why-card h3 { margin: 0 0 6px; padding-right: 0; font-size: 17px; line-height: 1.25; }
+.fba-analyse .why-card p { font-size: 13.5px; line-height: 1.45; }
+
+/* ---------- 3 easy steps: a vertical timeline (icon left, words right, dotted line between) ---------- */
+.fba-steps { gap: 0; max-width: none; margin-top: 28px; }
+.fba-steps > li:not(.m-stepline) {
+  position: relative; display: grid; grid-template-columns: 64px 1fr; column-gap: 16px; align-items: start;
+  padding: 12px 0; text-align: left;
+}
+.fba-step-ico {
+  grid-row: 1 / span 3; width: 64px; height: 64px; margin: 0;
+  box-shadow: 0 0 0 6px #f5f8fc, 0 8px 20px rgba(8, 39, 95, .1);
+}
+.fba-step-ico svg { width: 28px; height: 28px; }
+.fba-step-num { justify-self: start; margin-top: 2px; padding: 3px 10px; font-size: 12px; letter-spacing: .1em; }
+.fba-step h3 { margin-top: 6px; font-size: 18px; line-height: 1.25; }
+.fba-step p { max-width: none; margin: 4px 0 0; font-size: 14.5px; line-height: 1.5; }
+.fba-steps > li:not(.m-stepline):not(:last-child)::before {   /* links this step's icon to the next */
+  content: ""; position: absolute; left: 31px; top: 86px; bottom: -2px; width: 2px;
+  background: repeating-linear-gradient(#b9e9da 0 4px, transparent 4px 8px);
+}
+.fba-steps-cta { margin-top: 26px; }
+.fba-steps-cta .btn-glow { height: 54px; border-radius: 16px; font-size: 16px; }
+
+/* ---------- How it works: photo, then the words ---------- */
+.fba-about-grid { gap: 36px; }
+.fba-about-media { margin: 0 12px 12px 0; }
+.fba-about-media::before { inset: 12px -12px -12px 12px; border-radius: 18px; }
+.fba-about-media img { border-radius: 16px; }
+.fba-badge { left: 12px; right: 12px; bottom: 14px; gap: 12px; padding: 12px 14px 12px 12px; border-radius: 14px; }
+.fba-badge .ico { width: 38px; height: 38px; }
+.fba-badge .ico svg { width: 19px; height: 19px; }
+.fba-badge strong { font-size: 15px; line-height: 1.3; }
+.fba-badge span:last-child { font-size: 13px; line-height: 1.4; }
+.fba-about .sec-title { margin-bottom: 18px; }
+.fba-about .body-copy p { font-size: 16px; }
+/* The three values: one tidy strip, all three on one row (as on the form pages) */
+.fba-values {
+  flex-wrap: nowrap; gap: 0; margin-top: 24px; padding: 12px 4px;
+  border: 1px solid #e5eaf2; border-radius: 14px; background: #f5f8fc;
+}
+.fba-values li {
+  flex: 1 1 0; min-width: 0; justify-content: center; gap: 6px; padding: 0 4px;
+  border: 0; border-radius: 0; background: none; font-size: 13px; white-space: nowrap;
+}
+.fba-values li + li { border-left: 1px solid #e1e7f0; }
+.fba-values li::before { flex-shrink: 0; width: 7px; height: 7px; }

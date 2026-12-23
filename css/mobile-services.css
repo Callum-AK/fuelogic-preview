@@ -5,4 +5,524 @@
    (the media attribute on its <link>) by products-and-services, fuel-solutions, tank-solutions,
    monitoring-device, additives, insurance and ev-solutions, so the computer and tablet layouts are
    untouched. It loads after css/mobile.css (the shared phone file) and overrides each page's own CSS.
+   Same design language as css/home-mobile.css: 20px sides, 28px headings, 13px eyebrows, 16px body,
+   cards with the icon beside the words, 2 × 2 tiles for short items, swipe rows for long sets of cards.
    ========================================================================== */
+
+/* ==========================================================================
+   SHARED — the six product pages (Fuel Solutions, Additives, Monitoring Device, Tank Solutions,
+   EV Solutions, Insurance) share one layout family (prefixes fs- ad- md- tk- ev- in-), plus
+   Products & Services (ps-). Each page's parts are listed together so they read as one set.
+   ========================================================================== */
+
+/* ---------- Page-top banner ---------- */
+/* The three hero facts: one tidy frosted panel, icon on the left, words on the right (as on the homepage) */
+:is(.fs-facts, .ad-facts, .md-facts, .tk-facts, .ev-facts, .in-facts) {
+  display: block; margin-top: 24px; padding: 2px 16px;
+  border: 1px solid rgba(255, 255, 255, .14); border-radius: 16px; background: rgba(255, 255, 255, .07);
+}
+:is(.fs-facts, .ad-facts, .md-facts, .tk-facts, .ev-facts, .in-facts) li {
+  display: flex; align-items: center; gap: 14px; padding: 10px 0;
+  border: 0; border-radius: 0; background: none; font-size: 15.5px; line-height: 1.3;
+}
+:is(.fs-facts, .ad-facts, .md-facts, .tk-facts, .ev-facts, .in-facts) li + li { border-top: 1px solid rgba(255, 255, 255, .12); }
+:is(.fs-facts, .ad-facts, .md-facts, .tk-facts, .ev-facts, .in-facts) svg {
+  flex: none; width: 34px; height: 34px; padding: 8px; border-radius: 10px; background: rgba(255, 255, 255, .1);
+}
+
+/* Hero buttons: full width, one height, one radius */
+:is(.ps-hero-actions, .fs-hero-actions, .ad-hero-actions, .md-hero-actions, .tk-hero-actions, .ev-hero-actions, .in-hero-actions) {
+  gap: 12px; margin-top: 26px;
+}
+:is(.ps-ghost, .fs-ghost, .ad-ghost, .md-ghost, .tk-ghost, .ev-ghost, .in-ghost) {
+  width: 100%; height: 54px; justify-content: center; padding: 0 18px; border-radius: 16px; font-size: 16px;
+}
+
+/* The photo panel under the banner copy: a touch shorter, cards kept inside the frame */
+:is(.fs-visual, .ad-visual, .tk-visual, .ev-visual, .in-visual) { height: 260px; }
+
+/* ---------- Section rhythm ---------- */
+:is(.fs-intro, .fs-products, .fs-card-band, .ad-intro, .ad-what, .ad-defend, .md-intro, .md-does, .md-how,
+    .md-features, .md-portal, .tk-intro, .tk-commercial, .tk-range, .tk-ilogic-sec, .ev-intro, .ev-network,
+    .ev-card-sec, .ev-benefits, .ev-rewards, .ev-waitrose, .in-intro, .in-cover, .in-partner, .in-why,
+    .in-specialists, .ps-intro, .ps-services) { padding: 48px 0; }
+
+/* Eyebrows: small uppercase label with a short green bar */
+:is(.ps-intro, .fs-intro, .fs-products-head, .fs-range-head, .fs-card-band, .ad-intro, .ad-split, .ad-range-head,
+    .md-intro, .md-split, .md-how-head, .tk-intro, .tk-split, .ev-intro, .ev-split, .in-intro, .in-split,
+    .in-cover-head, .in-stories-head) .eyebrow-blue {
+  gap: 10px; margin-bottom: 12px; font-size: 13px; line-height: 18px; letter-spacing: .14em;
+}
+:is(.ps-intro, .fs-intro, .fs-products-head, .fs-range-head, .fs-card-band, .ad-intro, .ad-split, .ad-range-head,
+    .md-intro, .md-split, .md-how-head, .tk-intro, .tk-split, .ev-intro, .ev-split, .in-intro, .in-split,
+    .in-cover-head, .in-stories-head) .eyebrow-blue::before { width: 26px; height: 3px; }
+
+/* Section headings: 28px, words shared evenly across lines */
+:is(.ps-intro, .fs-intro, .fs-products-head, .fs-range-head, .ad-intro, .ad-split, .ad-range-head,
+    .md-intro, .md-split, .md-how-head, .tk-intro, .tk-split, .ev-intro, .ev-net-copy, .ev-split, .in-intro,
+    .in-split, .in-cover-head, .in-stories-head) .sec-title { font-size: 28px; line-height: 1.15; text-wrap: balance; }
+/* the same size for the headings on the navy bands and panels */
+.fs-card-band h2, .ad-defend h3, .md-features h2, .in-why h2, .tk-ilogic-copy h2, .ev-card-copy h2 {
+  font-size: 28px; line-height: 1.15; text-wrap: balance;
+}
+/* small pill labels above a heading */
+:is(.ad-kicker, .md-kicker, .in-kicker, .tk-ilogic-kicker, .ev-card-kicker, .fs-tag, .ad-tag) {
+  gap: 8px; padding: 6px 12px; font-size: 12px; letter-spacing: .12em;
+}
+:is(.ad-kicker, .md-kicker, .in-kicker, .tk-ilogic-kicker, .ev-card-kicker, .fs-tag, .ad-tag) svg { width: 15px; height: 15px; }
+
+/* Body text: 16px / 1.6 everywhere */
+:is(.ps-intro, .fs-intro, .fs-product, .ad-intro, .ad-split, .ad-product, .md-intro, .md-split, .tk-intro, .tk-split,
+    .ev-intro, .ev-split, .in-intro, .in-split) .body-copy p { font-size: 16px; line-height: 1.6; }
+:is(.ps-intro, .fs-intro, .fs-product, .ad-intro, .ad-split, .ad-product, .md-intro, .md-split, .tk-intro, .tk-split,
+    .ev-intro, .ev-split, .in-intro, .in-split) .body-copy p + p { margin-top: 12px; }
+.fs-card-copy > p, .ad-defend-copy > p:not(.ad-kicker), .tk-ilogic-copy > p, .ev-card-copy > p, .ev-net-copy > p {
+  margin-top: 14px; font-size: 16px; line-height: 1.6;
+}
+
+/* ---------- Intro blocks: heading, brand card, then the copy with its green rule ---------- */
+:is(.ps-intro-grid, .fs-intro-grid, .ad-intro-grid, .md-intro-grid, .tk-intro-grid, .ev-intro-grid, .in-intro-grid) { gap: 22px; }
+:is(.ps-intro, .fs-intro, .ad-intro, .md-intro, .tk-intro, .ev-intro, .in-intro) .body-copy { padding: 2px 0 2px 18px; }
+:is(.fs-brand-card, .ad-brand-card, .md-logo-card, .tk-logo-card, .in-brand-card, .ev-greenlogic) {
+  margin-top: 20px; border-radius: 14px; box-shadow: 0 6px 18px rgba(8, 39, 95, .06);
+}
+/* the three points under the intro copy: three small equal tiles in one row, icon above the words */
+:is(.ad-chips, .md-chips, .tk-match, .in-chips) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 20px 0 0; }
+:is(.ad-chips, .md-chips, .tk-match, .in-chips) li {
+  flex-direction: column; justify-content: center; gap: 6px; padding: 12px 6px; border-radius: 14px;
+  text-align: center; font-size: 13px; line-height: 1.3;
+}
+:is(.ad-chips, .md-chips, .tk-match, .in-chips) svg { flex: none; width: 19px; height: 19px; }
+
+/* ---------- Copy + photo blocks ---------- */
+:is(.ad-split, .md-split, .tk-split, .in-split, .ev-split, .ev-net-grid, .fs-card-grid, .ad-defend-grid) { gap: 28px; }
+.tk-split, .ev-net-grid { row-gap: 44px; }   /* room for the badge that hangs below the photo */
+:is(.fs-product-photo, .ad-product-photo, .ad-split-photo, .in-split-photo) img,
+:is(.fs-card-art, .ad-defend-art) img { border-radius: 18px; }
+:is(.tk-split-photo, .ev-net-photo, .ev-split-photo) { border-radius: 18px; }
+
+/* ticked lists */
+:is(.fs-ticks, .ad-ticks) { gap: 9px; margin-top: 20px; }
+:is(.fs-ticks, .ad-ticks) li { gap: 11px; font-size: 15px; line-height: 1.45; }
+:is(.fs-ticks, .ad-ticks) svg { width: 22px; height: 22px; }
+
+/* ---------- Buttons inside the page: full width, 54px, radius 16px ---------- */
+:is(.fs-btn, .ad-btn, .md-btn, .tk-btn, .ev-btn, .in-btn) { height: 54px; padding: 0 18px; border-radius: 16px; font-size: 16px; }
+:is(.fs-actions, .md-actions, .fs-advisor-actions, .ad-advisor-actions, .in-advisor-actions, .tk-help-actions, .ev-help-actions,
+    .tk-ilogic-actions, .ev-card-actions) { display: grid; grid-template-columns: 1fr; gap: 10px; }
+:is(.fs-actions, .md-actions, .fs-advisor-actions, .ad-advisor-actions, .in-advisor-actions, .tk-help-actions, .ev-help-actions,
+    .tk-ilogic-actions, .ev-card-actions) > * { width: 100%; justify-content: center; }
+
+/* ---------- "Speak to an advisor" cards and help bands: icon beside the heading, text and buttons below ---------- */
+:is(.fs-advisor-card, .ad-advisor-card, .in-advisor-card, .tk-help, .ev-help) {
+  grid-template-columns: 52px 1fr; gap: 14px 16px; align-items: center; padding: 22px 20px; border-radius: 18px; text-align: left;
+}
+:is(.fs-advisor-copy, .ad-advisor-copy, .in-advisor-copy, .tk-help-text, .ev-help-text) { display: contents; }
+:is(.fs-advisor-ico, .ad-advisor-ico, .in-advisor-ico, .tk-help-ico, .ev-help-ico) { width: 52px; height: 52px; border-radius: 15px; }
+:is(.fs-advisor-ico, .ad-advisor-ico, .in-advisor-ico, .tk-help-ico, .ev-help-ico) svg { width: 25px; height: 25px; }
+:is(.fs-advisor, .ad-advisor, .in-advisor) h2, :is(.tk-help-text, .ev-help-text) h3 {
+  grid-column: 2; font-size: 19px; line-height: 1.3; text-wrap: balance;
+}
+:is(.fs-advisor, .ad-advisor, .in-advisor) p, :is(.tk-help-text, .ev-help-text) p {
+  grid-column: 1 / -1; margin-top: 0; font-size: 15px; line-height: 1.55;
+}
+:is(.fs-advisor-actions, .ad-advisor-actions, .in-advisor-actions, .tk-help-actions, .ev-help-actions) { grid-column: 1 / -1; margin-top: 4px; }
+.fs-advisor, .ad-advisor { padding: 0 0 48px; }
+.in-advisor { padding: 0 0 48px; }
+
+
+/* ==========================================================================
+   PRODUCTS & SERVICES (products-and-services.html)
+   ========================================================================== */
+/* Quick links: the six service chips, two to a row */
+.ps-jump { gap: 8px; margin-top: 22px; }
+.ps-jump a { gap: 8px; padding: 8px 13px; font-size: 14px; }
+.ps-jump svg { flex: none; width: 16px; height: 16px; }
+
+/* What we offer */
+.ps-intro .eyebrow-blue { display: flex; align-items: center; }
+.ps-intro .eyebrow-blue::before { flex: none; }
+
+/* Our services: the six cards become a swipe row (a peek of the next card shows there's more) */
+.ps-services-intro { margin-top: 16px; font-size: 16px; }
+.ps-grid {
+  display: flex; gap: 14px; margin: 26px calc(-1 * var(--gutter)) 0; padding: 4px var(--gutter) 20px;
+  overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter);
+  overscroll-behavior-x: contain; scrollbar-width: none;
+}
+.ps-grid::-webkit-scrollbar { display: none; }
+.js .ps-grid > .ps-card.reveal { opacity: 1; transform: none; }   /* a card waiting off to the side would leave a blank peek */
+.ps-card { flex: 0 0 82%; scroll-snap-align: start; border-radius: 16px; box-shadow: 0 1px 2px rgba(8, 39, 95, .04), 0 8px 20px rgba(8, 39, 95, .07); }
+.ps-card:hover { transform: none; }
+.ps-ico { left: 18px; top: -24px; width: 48px; height: 48px; border-radius: 14px; }
+.ps-ico svg { width: 24px; height: 24px; }
+.ps-body { padding: 36px 18px 20px; }
+.ps-body h3 { font-size: 19px; }
+.ps-body p { margin-top: 8px; font-size: 14.5px; line-height: 1.55; }
+.ps-more { padding-top: 16px; font-size: 15px; }
+
+/* Partners: three logos a row (two rows of three, nothing left on its own) */
+.ps-partners { padding: 8px 0 48px; }
+.ps-partners .partners { margin-top: 0; padding: 24px 16px; border-radius: 18px; }
+.ps-partners .partners h3 { font-size: 13px; line-height: 1.45; letter-spacing: .12em; text-wrap: balance; }
+.ps-partners .partner-row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 10px; margin-top: 18px; }
+.ps-partners .logo-box { height: 76px; padding: 12px; border-radius: 14px; }
+.ps-partners .logo-box img { max-height: 48px; }
+.ps-partners .logo-box.wide img { max-height: 30px; }
+.ps-partners .partner > span:last-child { margin-top: 8px; font-size: 13.5px; }
+
+
+/* ==========================================================================
+   FUEL SOLUTIONS (fuel-solutions.html)
+   ========================================================================== */
+.fs-cover { right: 5%; bottom: 8%; }
+
+.fs-brand-card { display: flex; flex-wrap: nowrap; gap: 14px; padding: 14px 16px; }
+.fs-brand-card img { flex: none; width: 120px; }
+.fs-brand-text { max-width: none; padding-left: 14px; border-left: 2px solid #e5eaf2; font-size: 13.5px; }
+
+/* Products we offer: a 2 × 2 grid of photo tiles */
+.fs-products-head { gap: 12px; }
+.fs-products-head > p { font-size: 16px; }
+.fs-tiles { grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; }
+.fs-tile a { min-height: 236px; padding: 14px; border-radius: 16px; box-shadow: 0 10px 24px rgba(8, 39, 95, .14); }
+.fs-tile a::before {   /* the shade starts higher on the shorter tiles, so the words stay clear on the bright photos */
+  background: linear-gradient(180deg, rgba(0, 34, 76, 0) 12%, rgba(0, 34, 76, .62) 44%, rgba(0, 28, 64, .95) 100%);
+}
+.fs-tile .ico { width: 38px; height: 38px; margin-bottom: 10px; border-radius: 11px; }
+.fs-tile .ico svg { width: 19px; height: 19px; }
+.fs-tile b { font-size: 18px; }
+.fs-tile-text { margin-top: 4px; font-size: 13px; line-height: 1.4; }
+.fs-tile-more { margin-top: 10px; font-size: 13.5px; }
+
+/* Fuel cards band */
+.fs-card-band .btn-glow { height: 54px; margin-top: 26px; border-radius: 16px; font-size: 15px; }
+.fs-stat { margin: -26px 14px 0; padding: 12px 16px; border-radius: 14px; }
+.fs-stat-num { font-size: 28px; }
+.fs-stat-label { font-size: 12px; }
+
+/* Bulk Fuels, AdBlue, Additives */
+.fs-range { padding: 48px 0 8px; }
+.fs-product { gap: 22px; padding: 36px 0; }
+.fs-product-photo img { aspect-ratio: 16 / 10; }
+.fs-product-photo figcaption { left: 10px; bottom: 10px; gap: 8px; padding: 8px 12px; border-radius: 12px; font-size: 13px; }
+.fs-product-photo figcaption svg { width: 16px; height: 16px; }
+.fs-product h3 { margin-top: 12px; font-size: 24px; line-height: 1.2; text-wrap: balance; }
+.fs-product .body-copy { margin-top: 12px; }
+.fs-chips-label { margin-top: 18px; font-size: 12.5px; }
+.fs-chips { gap: 8px; margin-top: 10px; }
+.fs-chips li > * { gap: 7px; padding: 8px 13px; font-size: 14px; }
+.fs-chips svg { width: 15px; height: 15px; }
+/* AdBlue and additive sizes (three each): three small equal tiles in one row, icon above the size */
+:is(#adblue, #additives) .fs-chips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+:is(#adblue, #additives) .fs-chips li > * {
+  display: flex; flex-direction: column; justify-content: center; gap: 5px; height: 100%; padding: 11px 6px;
+  border-radius: 14px; text-align: center; line-height: 1.25;
+}
+:is(#adblue, #additives) .fs-chips svg { width: 18px; height: 18px; }
+.fs-actions { margin-top: 22px; }
+
+
+/* ==========================================================================
+   ADDITIVES (additives.html)
+   ========================================================================== */
+.ad-dose { width: auto; max-width: 74%; }
+.ad-dose strong { white-space: nowrap; font-size: 13.5px; }
+.ad-dose strong b { font-size: 20px; }
+
+.ad-brand-card { display: flex; flex-wrap: nowrap; gap: 14px; padding: 14px 16px; }
+.ad-brand-mark { flex: none; font-size: 28px; }
+.ad-brand-text { max-width: none; padding-left: 14px; border-left: 2px solid #e5eaf2; font-size: 13.5px; }
+
+/* What are fuel additives */
+.ad-split-photo img { aspect-ratio: 16 / 10; }
+.ad-split-photo figcaption { right: 10px; bottom: 10px; gap: 10px; padding: 8px 12px 8px 8px; border-radius: 12px; }
+.ad-split-photo .ico { width: 32px; height: 32px; border-radius: 10px; }
+.ad-split-photo .ico svg { width: 17px; height: 17px; }
+.ad-split-photo figcaption b { font-size: 14.5px; }
+.ad-split-photo figcaption span:last-child { font-size: 12.5px; }
+.ad-split .body-copy { margin-top: 14px; }
+
+/* Benefits: a 2 × 2 grid of tiles */
+.ad-benefits { margin-top: 40px; }
+.ad-benefits-title { font-size: 22px; }
+.ad-benefit-grid { grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+.ad-benefit-grid li { padding: 16px 14px; border-radius: 14px; font-size: 13.5px; line-height: 1.4; }
+.ad-benefit-grid .ico { width: 40px; height: 40px; margin-bottom: 12px; border-radius: 12px; }
+.ad-benefit-grid .ico svg { width: 20px; height: 20px; }
+.ad-benefit-grid b { margin-bottom: 3px; font-size: 15.5px; line-height: 1.25; }
+
+/* The range: the four jump links as a 2 × 2 grid of tiles */
+.ad-range { padding: 48px 0 8px; }
+.ad-range-nav { grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 24px; }
+.ad-range-nav a { grid-template-columns: 1fr; row-gap: 3px; align-content: start; padding: 14px; border-radius: 14px; }
+.ad-range-nav .ico { grid-row: auto; width: 38px; height: 38px; margin-bottom: 8px; border-radius: 11px; }
+.ad-range-nav .ico svg { width: 19px; height: 19px; }
+.ad-range-nav b { font-size: 15.5px; line-height: 1.25; }
+.ad-range-nav span:last-child { font-size: 13px; line-height: 1.35; }
+
+/* each product */
+.ad-product { gap: 22px; padding: 36px 0; }
+.ad-product-photo img { aspect-ratio: 16 / 10; }
+.ad-product-photo figcaption { left: 10px; bottom: 10px; gap: 8px; padding: 8px 12px; border-radius: 12px; font-size: 13px; }
+.ad-product-photo figcaption svg { width: 16px; height: 16px; }
+.ad-product h3 { margin-top: 12px; font-size: 24px; line-height: 1.2; }
+.ad-product .body-copy { margin-top: 12px; }
+.ad-two li { gap: 12px; padding: 12px 14px; font-size: 15px; }
+.ad-two b { width: 28px; height: 28px; font-size: 14px; }
+
+/* Diesel Defender band */
+.ad-defend { margin-top: 4px; }
+.ad-defend-copy > .ad-sticker { margin-top: 20px; padding: 14px 16px; font-size: 15px; }
+.ad-colour { margin: -26px 14px 0; padding: 12px 14px; border-radius: 14px; }
+.ad-colour-label, .ad-colour-note { font-size: 11.5px; }
+.ad-ratio { gap: 10px; padding: 18px; border-radius: 16px; }
+.ad-ratio-figure b { font-size: 26px; }
+.ad-ratio-figure > span { font-size: 15.5px; }
+
+
+/* ==========================================================================
+   MONITORING DEVICE (monitoring-device.html)
+   ========================================================================== */
+.md-visual { height: 300px; }
+.md-logo-card { padding: 14px 20px; }
+.md-logo-card img { width: 180px; }
+
+/* What is ilogic */
+.md-split .body-copy { margin-top: 14px; }
+.md-points { gap: 10px; margin-top: 20px; }
+.md-points li { gap: 14px; padding: 16px; border-radius: 14px; font-size: 14.5px; line-height: 1.5; }
+.md-points b { font-size: 16.5px; line-height: 1.3; }
+.md-points .ico { width: 40px; height: 40px; border-radius: 12px; }
+.md-points .ico svg { width: 20px; height: 20px; }
+.md-dash { padding: 22px 12px 58px; border-radius: 20px; }
+
+/* How it works: the three steps as a vertical timeline (icon left, words right, dotted connector) */
+.md-steps { gap: 0; margin-top: 26px; }
+.md-steps > li {
+  display: grid; grid-template-columns: 56px 1fr; column-gap: 16px; align-items: start;
+  padding: 0 0 26px; border: 0; border-radius: 0; background: none; box-shadow: none;
+}
+.md-steps > li:last-child { padding-bottom: 0; }
+.md-steps > li:hover { transform: none; box-shadow: none; }
+.md-step-ico { grid-row: 1 / span 3; width: 56px; height: 56px; box-shadow: 0 0 0 5px #fff, 0 8px 18px rgba(13, 85, 165, .22); }
+.md-step-ico svg { width: 26px; height: 26px; }
+.md-step-num { margin-top: 4px; font-size: 12.5px; }
+.md-step h3 { margin-top: 2px; font-size: 20px; }
+.md-step p { margin-top: 4px; font-size: 15px; line-height: 1.5; }
+.md-steps > li:not(:last-child)::after {
+  content: ""; position: absolute; left: 27px; top: 66px; bottom: 6px; width: 2px;
+  background: repeating-linear-gradient(#b9e9da 0 4px, transparent 4px 8px);
+}
+
+/* Key features: a 2 × 2 grid of tiles on the navy band */
+.md-features::after { width: 360px; left: -140px; bottom: -160px; }
+.md-feature-grid { grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 26px; }
+.md-feature { padding: 16px 14px; border-radius: 14px; }
+.md-feature-ico { width: 46px; height: 46px; border-radius: 13px; }
+.md-feature-ico img { width: 28px; height: 28px; }
+.md-stat { margin-top: 12px; font-size: 19px; }
+.md-feature h3 { margin-top: 4px; font-size: 11.5px; letter-spacing: .1em; }
+.md-feature p:last-child { margin-top: 6px; font-size: 13.5px; line-height: 1.45; }
+
+/* Monitor your fuel */
+.md-portal-art { padding: 14px; border-radius: 20px; }
+.md-answer { margin-top: 14px; font-size: 19px; }
+.md-actions { margin-top: 22px; }
+/* the "Need a tank too?" link reads as one sentence (the flex row split it into columns on a phone) */
+.md-related { display: block; margin-top: 18px; font-size: 15px; line-height: 1.5; }
+.md-related svg { display: inline-block; margin-right: 8px; vertical-align: -4px; }
+.md-related .arr { margin: 0 0 0 6px; vertical-align: -3px; }
+
+
+/* ==========================================================================
+   TANK SOLUTIONS (tank-solutions.html)
+   ========================================================================== */
+.tk-logo-card { padding: 14px 20px; }
+.tk-logo-card img { width: 200px; }
+.tk-pay { gap: 14px; margin: 18px 0 0; padding: 16px; border-radius: 14px; }
+.tk-pay-ico { width: 42px; height: 42px; border-radius: 12px; }
+.tk-pay-ico svg { width: 21px; height: 21px; }
+.tk-pay p { font-size: 14.5px; line-height: 1.5; }
+.tk-pay b { font-size: 17px; }
+
+/* Commercial tanks + range */
+.tk-split .body-copy { margin-top: 14px; }
+.tk-split-photo img { aspect-ratio: 16 / 11; }
+.tk-badge { left: 12px; bottom: -18px; gap: 10px; padding: 9px 14px 9px 9px; border-radius: 14px; }
+.tk-range .tk-badge { right: 12px; }
+.tk-badge-ico { width: 36px; height: 36px; border-radius: 11px; }
+.tk-badge-ico svg { width: 19px; height: 19px; }
+.tk-badge b { font-size: 16px; }
+.tk-badge span:last-child { font-size: 12.5px; }
+.tk-points { gap: 10px; margin-top: 20px; }
+.tk-points li { gap: 12px; padding: 12px 14px; border-radius: 14px; font-size: 14.5px; line-height: 1.4; }
+.tk-points .ico { width: 34px; height: 34px; border-radius: 10px; }
+.tk-points .ico svg { width: 18px; height: 18px; }
+
+/* Capacity range: one row per figure, the figure (with its level strip) left, the words right */
+.tk-range-panel { margin-top: 44px; padding: 8px 20px; border-radius: 18px; }
+.tk-sizes { gap: 0; }
+.tk-sizes > div { display: grid; grid-template-columns: 128px 1fr; column-gap: 14px; align-items: center; padding: 14px 0; text-align: left; }
+.tk-sizes > div + div { padding-top: 14px; }
+.tk-sizes dt { padding-bottom: 10px; font-size: 26px; }
+.tk-sizes dt::after { left: 0; width: 72px; height: 5px; margin-left: 0; }
+.tk-sizes dd { margin-top: 0; font-size: 14.5px; line-height: 1.4; }
+
+/* Range cards: compact cards, icon beside the words */
+.tk-card-grid { gap: 12px; margin-top: 40px; }
+.tk-card { display: grid; grid-template-columns: 46px 1fr; column-gap: 14px; align-items: start; padding: 18px 16px; border-radius: 16px; }
+.tk-card:hover { transform: none; }
+.tk-card-ico { grid-row: 1 / span 2; width: 46px; height: 46px; border-radius: 13px; }
+.tk-card-ico svg { width: 23px; height: 23px; }
+.tk-card h3 { margin-top: 0; font-size: 16.5px; }
+.tk-card p { margin-top: 4px; font-size: 14.5px; line-height: 1.5; }
+
+/* ilogic panel */
+.tk-ilogic-panel { gap: 18px; padding: 28px 20px 26px; border-radius: 20px; }
+.tk-ilogic-art { min-height: 220px; }
+.tk-ilogic-copy h2 { margin-top: 14px; }
+.tk-perks { gap: 9px; margin-top: 20px; }
+.tk-perks li { gap: 11px; font-size: 15px; }
+.tk-perks .ico { width: 26px; height: 26px; }
+.tk-perks .ico svg { width: 14px; height: 14px; }
+.tk-ilogic-actions { margin-top: 24px; }
+.tk-ilogic-actions .btn-white { width: 100%; height: 54px; margin: 0; border-radius: 16px; font-size: 16px; }
+.tk-help { margin-top: 40px; }
+
+
+/* ==========================================================================
+   EV SOLUTIONS (ev-solutions.html)
+   ========================================================================== */
+.ev-greenlogic { padding: 12px 18px; }
+.ev-greenlogic img { width: 190px; }
+.ev-intro .body-copy::before { left: -3px; }
+
+/* Shell Recharge network */
+.ev-net-photo img { aspect-ratio: 16 / 10; }
+.ev-badge { left: 12px; bottom: -18px; gap: 10px; padding: 9px 14px 9px 9px; border-radius: 14px; }
+.ev-split-photo .ev-badge { right: 12px; }
+.ev-badge-ico { width: 36px; height: 36px; border-radius: 11px; }
+.ev-badge-ico svg { width: 19px; height: 19px; }
+.ev-badge b { font-size: 16px; }
+.ev-badge span:last-child { font-size: 12.5px; }
+.ev-recharge-logo { width: 150px; margin-bottom: 16px; }
+.ev-app { margin-top: 22px; padding: 16px; border-radius: 14px; }
+.ev-app p { font-size: 15px; line-height: 1.4; }
+.ev-app-badges { gap: 10px; margin-top: 12px; }
+.ev-app-badges img { height: 42px; }
+
+/* Network reach: one row per figure, then the seven networks four to a row (the last three centred) */
+.ev-reach { margin-top: 44px; padding: 8px 16px 22px; border-radius: 18px; }
+.ev-stats { gap: 0; }
+.ev-stats > div { display: grid; grid-template-columns: 116px 1fr; column-gap: 14px; align-items: center; padding: 14px 4px; text-align: left; }
+.ev-stats > div + div { padding-top: 14px; }
+.ev-stats dt { padding-bottom: 10px; font-size: 26px; }
+.ev-stats dt::after { left: 0; width: 64px; margin-left: 0; }
+.ev-stats dd { margin-top: 0; font-size: 14.5px; line-height: 1.4; }
+.ev-logos-title { margin-top: 8px; padding-top: 20px; font-size: 12.5px; }
+.ev-logos { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; }
+.ev-logos li { flex: 0 0 calc((100% - 24px) / 4); height: 58px; padding: 8px; border-radius: 12px; }
+.ev-logos li::after { top: 5px; right: 5px; width: 5px; height: 5px; }
+.ev-logos img { max-height: 30px; }
+
+/* EV card panel */
+.ev-card-panel { gap: 18px; padding: 28px 20px 26px; border-radius: 20px; }
+.ev-card-art img { max-width: 260px; }
+.ev-card-copy h2 { margin-top: 14px; }
+/* the three perks: three small equal tiles in one row, icon above the words */
+.ev-perks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 20px; }
+.ev-perks li {
+  flex-direction: column; justify-content: center; gap: 7px; padding: 12px 6px; border-radius: 14px;
+  text-align: center; font-size: 13px; line-height: 1.3;
+}
+.ev-perks .ico { width: 30px; height: 30px; }
+.ev-perks .ico svg { width: 16px; height: 16px; }
+.ev-card-actions { margin-top: 24px; }
+.ev-card-actions .btn-white { width: 100%; height: 54px; margin: 0; border-radius: 16px; font-size: 16px; }
+
+/* Key benefits: compact cards, icon beside the words */
+.ev-benefit-grid { gap: 12px; margin-top: 26px; }
+.ev-benefit { display: grid; grid-template-columns: 46px 1fr; column-gap: 14px; align-items: start; padding: 18px 16px; border-radius: 16px; }
+.ev-benefit:hover { transform: none; }
+.ev-benefit-ico { grid-row: 1 / span 2; width: 46px; height: 46px; border-radius: 13px; }
+.ev-benefit-ico svg { width: 23px; height: 23px; }
+.ev-benefit h3 { margin-top: 0; font-size: 16.5px; }
+.ev-benefit p { margin-top: 4px; font-size: 14.5px; line-height: 1.5; }
+
+/* Rewards + Waitrose */
+.ev-split .body-copy { margin-top: 14px; }
+.ev-split-photo img { aspect-ratio: 16 / 10; object-fit: cover; }
+.ev-brands { gap: 10px; margin-top: 22px; }
+.ev-brands li { width: calc((100% - 20px) / 3); height: 68px; padding: 10px; border-radius: 14px; }
+.ev-wr-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 22px; }
+.ev-wr-facts > div { padding: 12px 10px 14px; border-radius: 14px; }
+.ev-wr-facts dt { font-size: clamp(17px, 5vw, 19px); letter-spacing: -.01em; }   /* "6 × 22kW" fits on 360px phones */
+.ev-wr-facts dd { font-size: 12.5px; line-height: 1.35; }
+.ev-help { margin-top: 40px; }
+
+
+/* ==========================================================================
+   INSURANCE (insurance.html)
+   ========================================================================== */
+.in-brand-card { padding: 14px 18px; }
+.in-brand-card img { width: 220px; }
+
+/* What we cover */
+.in-cover-head { gap: 18px; }
+.in-filter input { height: 52px; border-radius: 14px; font-size: 16px; }
+.in-cover-grid { gap: 14px; margin-top: 22px; }
+.in-cover-panel { padding: 20px 18px; border-radius: 18px; }
+.in-cover-panel h3 { gap: 4px 12px; font-size: 21px; }
+.in-cover-panel h3 small { font-size: 12.5px; }
+.in-cover-panel .ico { width: 42px; height: 42px; border-radius: 12px; }
+.in-cover-panel .ico svg { width: 21px; height: 21px; }
+.in-cover-list { margin-top: 14px; }
+.in-cover-list li { padding: 8px 0 8px 30px; font-size: 15px; }
+.in-cover-list li::before { top: 9px; width: 20px; height: 20px; }
+.in-more { height: 54px; border-radius: 16px; }
+.in-motor-cta { margin-top: 18px; padding: 16px; border-radius: 14px; }
+.in-motor-cta p { font-size: 15px; }
+
+/* Partnered with Evergreen */
+.in-partner-art { gap: 18px; padding: 26px 16px; border-radius: 18px; }
+.in-pa-logo { height: 70px; }
+.in-split .body-copy { margin-top: 14px; }
+/* the three steps: one compact row each (number, icon and words on one line) */
+.in-steps { grid-template-columns: 1fr; gap: 8px; margin-top: 20px; }
+.in-steps li { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; }
+.in-steps b { flex: none; width: 28px; height: 28px; font-size: 14px; }
+.in-steps span { align-items: center; font-size: 15px; }
+.in-partner .in-btn.lg { height: 54px; margin-top: 22px; font-size: 16px; }
+
+/* Why Evergreen */
+.in-why-grid { gap: 12px; margin-top: 26px; }
+.in-why-card { padding: 16px; border-radius: 16px; font-size: 15px; }
+.in-why-card .ico { width: 46px; height: 46px; border-radius: 13px; }
+.in-why-card .ico svg { width: 23px; height: 23px; }
+.in-why-card b { font-size: 17px; }
+
+/* Our specialists */
+.in-split-photo > img { aspect-ratio: 16 / 10; }
+/* the photo zooms in from 112% as it is revealed (js/motion.js "wipe"): clip it to its frame so the
+   zoomed photo never pushes the page wider than the screen */
+.in-specialists .in-split-photo { overflow: clip; border-radius: 18px; }
+.in-split-photo .in-badge { padding: 8px 12px 8px 8px; border-radius: 12px; }
+
+/* Giving back: the five stories become a swipe row (a peek of the next card shows there's more) */
+.in-stories { padding: 48px 0 40px; }
+.in-stories-head .sec-title { text-wrap: balance; }
+.in-eg-inline { width: 92px; vertical-align: -9px; }
+.in-story-grid {
+  display: flex; gap: 14px; margin: 24px calc(-1 * var(--gutter)) 0; padding: 4px var(--gutter) 20px;
+  overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter);
+  overscroll-behavior-x: contain; scrollbar-width: none;
+}
+.in-story-grid::-webkit-scrollbar { display: none; }.in-story, .in-story:nth-child(4), .in-story:last-child { flex: 0 0 82%; flex-direction: column; scroll-snap-align: start; border-radius: 16px; }
+.in-story:hover { transform: none; }
+.in-story > img, .in-story:last-child > img { width: 100%; aspect-ratio: 16 / 10; }
+.in-story > div { padding: 16px 16px 20px; }
+.in-tag { padding: 4px 10px; font-size: 11.5px; }
+.in-story time { font-size: 12.5px; }
+.in-story h3 { margin-top: 10px; font-size: 17px; text-wrap: balance; }
+.in-story h3 + p { margin-top: 6px; font-size: 14.5px; line-height: 1.55; }

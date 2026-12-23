@@ -1,0 +1,325 @@
+/* ==========================================================================
+   Fuelogic fuel card pages — PHONE VERSION (screens up to 767px wide)
+   The user asked (2026-12-23) for the phone layout to be designed as its own version, separate from
+   the computer one, with everything in proportion and well placed. This file is loaded only on phones
+   (the media attribute on its <link>) by fuel-cards, shell-card, uk-fuels, esso-card-connect,
+   fastfuel-texaco, keyfuels, pay-as-you-go, prime-card, supermarket, shell-electric, site-locator and
+   apply, so the computer and tablet layouts are untouched. It loads after css/mobile.css (the shared
+   phone file) and overrides fuel-cards.css, shell-card.css, uk-fuels.css and each page's own CSS.
+   ========================================================================== */
+
+/* ==========================================================================
+   1. SHARED PARTS (every page in this file)
+   ========================================================================== */
+
+/* Short paragraphs don't end with a single word on its own line */
+.fc-list-intro, .fc-help p, .sl-intro, .sc-block p, .ap-body > p, .fc-step p, .sl-steps p, .ap-steps p { text-wrap: pretty; }
+
+/* ---------- Banner buttons: both full width, the same height ---------- */
+.fc-hero-actions { gap: 12px; margin-top: 26px; }
+.fc-hero-actions .btn-glow { width: 100%; padding: 0 20px; }
+.fc-ghost { width: 100%; height: 54px; justify-content: center; border-radius: 16px; font-size: 16px; }
+
+/* ---------- Page buttons ---------- */
+.fc-btn { height: 46px; border-radius: 13px; font-size: 15px; }
+.fc-btn.lg { height: 52px; border-radius: 16px; font-size: 16px; }
+
+/* ---------- Help band: icon beside the heading, words and buttons full width ---------- */
+.sec .fc-help {
+  grid-template-columns: 48px minmax(0, 1fr); gap: 14px; align-items: center; justify-items: stretch;
+  margin-top: 32px; padding: 22px 18px 20px; border-radius: 18px; text-align: left;
+}
+.fc-help-ico { width: 48px; height: 48px; border-radius: 14px; }
+.fc-help-ico svg { width: 24px; height: 24px; }
+.fc-help-text { display: contents; }
+.fc-help h3 { grid-column: 2; font-size: 18.5px; line-height: 1.25; }
+.fc-help p { grid-column: 1 / -1; margin-top: 0; font-size: 15px; line-height: 1.55; }
+.sec .fc-help-actions { grid-column: 1 / -1; display: grid; justify-content: stretch; gap: 10px; margin-top: 4px; }
+.sec .fc-help-actions .fc-btn { width: 100%; }
+
+/* ---------- Network pages: banner photo strip under the words ---------- */
+.sc-hero .sc-visual { height: 240px; }
+.sc-hero .sc-stack { width: 236px; }
+.sc-hero .uf-stack { width: 240px; }
+
+/* ---------- Network pages: the card panel ---------- */
+.sc-section { padding-top: 40px; }
+.sc-compare { row-gap: 20px; margin-top: 26px; }
+.sc-section .uf-panel { margin-top: 26px; }
+.sc-panel { border-radius: 20px; }
+.sc-panel > * { padding: 20px 18px; }
+
+/* Panel header: the card art beside its tag and name, then the key facts and buttons full width */
+.sc-head { grid-template-columns: 112px minmax(0, 1fr); gap: 0 16px; align-items: center; padding-top: 22px; padding-bottom: 20px; }
+.sc-head .sc-art { grid-column: 1; grid-row: 1 / span 2; max-width: none; }
+.sc-art img { transform: rotate(-4deg); filter: drop-shadow(0 10px 14px rgba(8, 39, 95, .24)); }
+.sc-meta { display: contents; }
+.sc-meta .sc-tag {
+  grid-column: 2; grid-row: 1; justify-self: start; align-self: end;
+  padding: 5px 10px; border-radius: 8px; font-size: 11px; line-height: 1.3;   /* a long tag wraps as a neat label */
+}
+.sc-meta h2 { grid-column: 2; grid-row: 2; align-self: start; margin-top: 8px; font-size: 20px; line-height: 1.2; text-wrap: balance; }
+.sc-facts { grid-column: 1 / -1; gap: 8px; margin: 18px 0 18px; }
+.sc-facts li { gap: 12px; font-size: 15px; }
+.sc-facts .ico, .sc-option .ico { width: 32px; height: 32px; border-radius: 9px; }
+.sc-facts svg, .sc-option svg { width: 17px; height: 17px; }
+.sc-actions { grid-column: 1 / -1; }
+
+/* Key figures: side by side */
+.sc-stats { flex-direction: row; gap: 10px; }
+.sc-stats > div { min-width: 0; padding: 14px 14px 13px; border-radius: 14px; }
+.sc-stats strong { font-size: 26px; }
+.sc-stats span { margin-top: 5px; font-size: 13px; line-height: 1.35; }
+
+.uf-head .uf-stats { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }
+.uf-stats strong { font-size: 28px; }
+.uf-stats .uf-stat-alt { flex-direction: column; align-items: flex-start; justify-content: center; gap: 8px; }
+.uf-stat-alt .ico { width: 34px; height: 34px; }
+.uf-stat-alt .ico svg { width: 18px; height: 18px; }
+.uf-stat-alt span:last-child { font-size: 14px; line-height: 1.35; }
+
+/* Detail blocks */
+.sc-block h3 { margin-bottom: 12px; font-size: 13px; letter-spacing: .14em; }
+.sc-block p { font-size: 15.5px; line-height: 1.6; }
+.sc-block p + p { margin-top: 10px; }
+.sc-note { margin-top: 12px; font-size: 13.5px !important; line-height: 1.5 !important; }
+.sc-option { margin-top: 12px; font-size: 14.5px !important; }
+
+/* Site brand tiles: four to a row, smaller tiles */
+.sc-brands, .uf-brands .sc-brands { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.sc-brands li, .uf-brands .sc-brands li { height: 58px; padding: 8px; border-radius: 12px; }
+.sc-brands img { max-height: 34px; }
+.sc-brands li.wide img, .uf-brands .sc-brands li.wide img { max-height: 26px; }
+.sc-brands .star { top: 1px; right: 6px; font-size: 17px; }
+
+/* Features: a compact ticked list */
+.sc-features, .uf-features .sc-features { grid-template-columns: 1fr; gap: 9px; }
+.sc-features li { padding-left: 30px; font-size: 15px; line-height: 1.4; }
+.sc-features li::before { top: 0; width: 20px; height: 20px; background-size: 12px; }
+
+/* Further information */
+.sc-further dl, .uf-further dl { grid-template-columns: 1fr; gap: 10px; }
+.sc-further dl > div { padding: 12px 14px; border-radius: 12px; }
+.sc-further dt { font-size: 14.5px; }
+.sc-further dd { font-size: 15px; }
+
+/* ---------- Three steps (Site Locator and Apply): a vertical timeline, icon left, words right ---------- */
+.sl-steps, .ap-steps { gap: 0; max-width: none; margin-top: 28px; padding: 0; text-align: left; }
+.sl-steps > li, .ap-steps > li {
+  position: relative; display: grid; grid-template-columns: 60px minmax(0, 1fr); column-gap: 16px; align-items: start;
+  padding-bottom: 24px;
+}
+.sl-steps > li:last-child, .ap-steps > li:last-child { padding-bottom: 0; }
+.sl-step-ico, .ap-step-ico { grid-column: 1; grid-row: 1 / span 3; width: 60px; height: 60px; }
+.sl-step-ico svg, .ap-step-ico svg { width: 26px; height: 26px; }
+.sl-step-num, .ap-step-num { grid-column: 2; margin-top: 2px; font-size: 12.5px; letter-spacing: .14em; }
+.sl-steps h3, .ap-steps h3 { grid-column: 2; margin-top: 2px; font-size: 19px; line-height: 1.25; }
+.sl-steps p, .ap-steps p { grid-column: 2; max-width: none; margin-top: 4px; font-size: 15px; line-height: 1.55; }
+/* dotted line from each step's circle down to the next */
+.sl-steps > li:not(:last-child)::after, .ap-steps > li:not(:last-child)::after {
+  content: ""; position: absolute; left: 29px; top: 68px; bottom: 6px; width: 2px;
+  background: repeating-linear-gradient(#c5d3ea 0 4px, transparent 4px 8px);
+}
+
+/* ==========================================================================
+   2. FUEL CARDS PAGE (fuel-cards.html)
+   ========================================================================== */
+
+/* Banner: the fan of three cards comes back, small, under the buttons */
+.fc-hero:not(.sc-hero) { display: flex; flex-direction: column; }
+.fc-hero:not(.sc-hero) .wrap { padding-bottom: 6px; }
+.fc-hero .fc-fan {
+  display: block; order: 2; position: relative; z-index: 1; right: auto; top: auto; transform: none;
+  width: 300px; height: 168px; margin: 0 auto 26px;
+}
+.fc-hero .fc-fan img { width: 182px; border-radius: 10px; box-shadow: 0 16px 30px rgba(0, 0, 0, .35), 0 4px 10px rgba(0, 0, 0, .2); }
+.fc-hero .fc-fan .c1 { left: 0; top: 42px; }
+.fc-hero .fc-fan .c2 { left: 58px; top: 20px; }
+.fc-hero .fc-fan .c3 { left: 116px; top: 6px; }
+
+/* Intro: partner logos as a tidy 3 × 2 grid of smaller tiles */
+.fc-intro-grid { gap: 18px; }
+.fc-intro .partners { margin-top: 32px; padding: 22px 14px 20px; border-radius: 18px; }
+.partners h3 { font-size: 13px; letter-spacing: .14em; }
+.partner-row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 10px; margin-top: 18px; }
+.logo-box { height: 78px; padding: 12px; border-radius: 14px; }
+.logo-box img { max-height: 50px; }
+.logo-box.wide img { max-height: 30px; }
+.partner > span:last-child { margin-top: 8px; font-size: 13.5px; }
+
+/* Full list of cards: each card is one compact row (card art left, name and buttons right) */
+.fc-list-intro { margin-top: 14px; font-size: 16px; }
+#card-list .fc-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 24px; }
+#card-list .fc-card { display: grid; grid-template-columns: 118px minmax(0, 1fr); border-radius: 16px; }
+#card-list .fc-art { padding: 12px 10px 12px 12px; border-bottom: 0; border-right: 1px solid #edf1f7; }
+#card-list .fc-art img { max-width: none; filter: drop-shadow(0 6px 10px rgba(8, 39, 95, .22)); }
+#card-list .fc-badge { top: 7px; left: 7px; right: auto; padding: 4px 7px; font-size: 9.5px; letter-spacing: .08em; }
+#card-list .fc-body { justify-content: center; gap: 10px; padding: 12px 14px 12px 14px; }
+#card-list .fc-body h3 { font-size: 16px; line-height: 1.25; }
+#card-list .fc-actions { gap: 8px; margin-top: 0; }
+#card-list .fc-actions .fc-btn { height: 38px; padding: 0 6px; border-radius: 10px; font-size: 13.5px; letter-spacing: .01em; }
+
+/* Save money: the three steps as a vertical timeline */
+.fc-steps .sec-title { margin-top: 8px; }
+.fc-step-grid { gap: 0; max-width: none; margin-top: 28px; }
+.fc-step-grid > li:not(.m-stepline) {
+  display: grid; grid-template-columns: 60px minmax(0, 1fr); column-gap: 16px; align-items: start;
+  padding: 0 0 24px; text-align: left; background: none; border: 0; border-radius: 0; box-shadow: none;
+}
+.fc-step-grid > li:last-child { padding-bottom: 0; }
+.fc-step-ico { grid-column: 1; grid-row: 1 / span 3; width: 60px; height: 60px; margin: 0; }
+.fc-step-ico img { width: 34px; }
+.fc-step-num { grid-column: 2; justify-self: start; margin-top: 2px; padding: 5px 10px; font-size: 11px; }
+.fc-step h3 { grid-column: 2; margin-top: 8px; font-size: 19px; line-height: 1.25; }
+.fc-step p { grid-column: 2; margin-top: 4px; font-size: 15px; line-height: 1.55; }
+.fc-step-grid > li:not(.m-stepline):not(:last-child)::after {
+  content: ""; position: absolute; left: 29px; top: 68px; bottom: 6px; width: 2px;
+  background: repeating-linear-gradient(#c5d3ea 0 4px, transparent 4px 8px);
+}
+.fc-steps-cta { margin-top: 30px; }
+.fc-steps-cta .btn-glow { width: 100%; height: 54px; border-radius: 16px; font-size: 16px; }
+.fc-steps-cta .btn-glow svg { width: 16px; height: 16px; }
+.fc-steps-cta p { margin-top: 10px; font-size: 14px; }
+
+/* ==========================================================================
+   3. SHELL CARD PAGE (shell-card.html): two card panels
+   ========================================================================== */
+
+/* Ten brands fill two rows of four and a row of two double tiles; the two-brand card gets two halves */
+.sc-compare .sc-brands > li:nth-child(4n + 1):nth-last-child(2),
+.sc-compare .sc-brands > li:nth-child(4n + 2):last-child { grid-column: span 2; }
+.sc-compare .sc-brands > li:nth-child(4n + 1):nth-last-child(2) img,
+.sc-compare .sc-brands > li:nth-child(4n + 2):last-child img { max-height: 30px; }
+.sc-compare .sc-brands > li.wide:nth-child(4n + 2):last-child img { max-height: 22px; }
+
+/* ==========================================================================
+   4. SINGLE-CARD NETWORK PAGES (uk-fuels, esso-card-connect, fastfuel-texaco, keyfuels,
+      pay-as-you-go, prime-card, supermarket, shell-electric) — differences from the shared panel
+   ========================================================================== */
+
+/* Esso Card Connect and Supermarket: three brands sit in one even row of larger tiles */
+.es-brands .sc-brands, .sm-brands .sc-brands { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.es-brands .sc-brands li, .sm-brands .sc-brands li { height: 70px; }
+.es-brands .sc-brands img, .sm-brands .sc-brands li img { max-height: 38px; }
+
+/* Pay as you GO: the "New" flag sits on the card's top-left corner, clear of the tag beside it */
+.pg-new { top: -8px; left: -6px; right: auto; padding: 4px 8px; font-size: 10px; }
+.uf-stats .pg-go { padding: 12px 14px; border-radius: 14px; }
+.pg-go img { max-width: 150px; }
+.pg-info { gap: 8px; }
+.pg-info li { gap: 12px; padding: 12px 14px; border-radius: 12px; font-size: 14.5px; line-height: 1.4; }
+.pg-info .ico { width: 34px; height: 34px; border-radius: 10px; }
+.pg-info .ico svg { width: 18px; height: 18px; }
+
+/* Prime Card: highlights strip a little tighter, card name in proportion with the art beside it,
+   and the 143 / 867 / 2,244 site split as three small figures in a row above the bar */
+.pc-highlights li { padding: 14px 14px 15px; gap: 9px; }
+.pc-highlights .ico { width: 36px; height: 36px; }
+.pc-highlights .ico svg { width: 18px; height: 18px; }
+.pc-highlights strong { font-size: 21px; }
+.pc-head .sc-meta h2 { font-size: 24px; }
+.pc-split { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
+.pc-split-item { display: block; padding: 14px 10px 11px; border-radius: 12px; }
+.pc-split-item::before { left: 10px; width: 26px; }
+.pc-split-item strong { font-size: 21px; }
+.pc-split-item > span { margin-top: 3px; font-size: 12.5px; line-height: 1.3; }
+
+/* Shell Electric: a slightly taller photo strip so the "Charging" badge sits clear of the card */
+.se-hero .sc-visual { height: 270px; }
+/* seven networks: a row of four, then three centred (no lone tile) */
+.se-brands .sc-brands li { flex-basis: calc((100% - 24px) / 4); height: 60px; }
+.se-brands .sc-brands img { max-height: 32px; }
+.se-points li { padding-left: 32px; font-size: 15px; }
+.se-more { margin-top: 16px; font-size: 15px; }
+.se-legend { margin-top: 12px; font-size: 13.5px !important; line-height: 1.45; }
+/* "Charging made simple": the three steps as a vertical timeline joined by a green dotted cable */
+.se-how { margin-top: 44px; }
+.se-steps { gap: 0; max-width: none; margin-top: 28px; }
+.se-step {
+  display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 16px; align-items: start;
+  padding-bottom: 24px; text-align: left;
+}
+.se-step:last-child { padding-bottom: 0; }
+.se-step-ico { grid-column: 1; grid-row: 1 / span 3; width: 56px; height: 56px; margin: 0; border-radius: 16px; box-shadow: 0 0 0 6px var(--bg-soft), 0 10px 20px rgba(8, 39, 95, .18); }
+.se-step-ico svg { width: 24px; height: 24px; }
+.se-step-no { grid-column: 2; margin-top: 2px; font-size: 12.5px; }
+.se-step h3 { grid-column: 2; margin-top: 2px; font-size: 19px; }
+.se-step p { grid-column: 2; max-width: none; margin: 4px 0 0; font-size: 15px; line-height: 1.55; text-wrap: pretty; }
+.se-step:not(:last-child)::after {
+  content: ""; position: absolute; left: 27px; top: 68px; bottom: 6px; width: 2px;
+  background: repeating-linear-gradient(#9fe3cc 0 4px, transparent 4px 8px);
+}
+
+/* Keyfuels and Fastfuel: the widest logos keep their double tiles */
+.kf-brands .sc-brands li.span2 img, .ff-brands .sc-brands li.span2 img { max-width: 78%; max-height: 26px; }
+.kf-brands .sc-brands li.wide.span2 img { max-height: 22px; }
+
+/* ==========================================================================
+   5. SITE LOCATOR PAGE (site-locator.html)
+   ========================================================================== */
+
+/* Banner: the three things the locator does as one row of small tiles, and a smaller UK map */
+.sl-hero-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 24px; padding: 0; }
+.sl-hero-facts li {
+  flex-direction: column; justify-content: center; gap: 6px; height: auto; padding: 12px 6px 11px;
+  border-radius: 14px; text-align: center; font-size: 13.5px; line-height: 1.25;
+}
+.sl-hero-facts svg { width: 20px; height: 20px; }
+.sl-hero .btn-glow.sl-go { margin-top: 22px; }
+.sl-uk-wrap { padding-bottom: 34px; }
+.sl-uk { width: min(236px, 70%); }
+.sl-uk-cap { margin-top: 10px; }
+
+/* The live map: section heading in the shared phone style, the map a comfortable screen-high window */
+.sl-map-sec .eyebrow-blue, .sl-networks .eyebrow-blue { margin-bottom: 8px; font-size: 13px; letter-spacing: .14em; }
+.sl-intro { margin-top: 14px; font-size: 15.5px; line-height: 1.6; }
+.sl-frame { margin-top: 24px; border-radius: 16px; }
+.sl-map { height: 500px; }
+.sl-loading { font-size: 15.5px; }
+.sl-note { margin-top: 14px; font-size: 14px; }
+
+/* Six networks: a 3 × 2 grid of compact logo tiles */
+.sl-networks { padding-top: 36px; }
+.sl-net-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 24px; }
+.sl-net-grid a { padding: 14px 6px 12px; border-radius: 16px; }
+.sl-net-logo { height: 44px; }
+.sl-net-logo img { max-width: 76px; max-height: 40px; }
+.sl-net-logo img[src$="logo-ukfuels.png"] { max-width: 88px; }
+.sl-net-grid strong { margin-top: 10px; font-size: 14.5px; line-height: 1.2; }
+.sl-net-grid small { margin-top: 3px; font-size: 12px; line-height: 1.3; }
+
+/* ==========================================================================
+   6. APPLY PAGE (apply.html)
+   ========================================================================== */
+
+/* Banner: the three shortcuts as one even row of tiles (no lone pill on a second line) */
+.ap-jump { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 24px; padding: 0; }
+.ap-jump a {
+  display: flex; flex-direction: column; justify-content: center; gap: 6px; height: 100%; padding: 12px 6px 11px;
+  border-radius: 14px; text-align: center; font-size: 14px; line-height: 1.25;
+}
+.ap-hero .wrap { padding-bottom: 36px; }
+
+/* The three applications: shorter photos, tighter type, buttons full width */
+.ap-options .eyebrow-blue { margin-bottom: 8px; font-size: 13px; letter-spacing: .14em; }
+.ap-grid { gap: 20px; margin-top: 26px; }
+.ap-card { border-radius: 20px; }
+.ap-photo { aspect-ratio: 16 / 10; }
+.ap-badge { left: 14px; bottom: 12px; padding: 7px 14px 7px 8px; font-size: 15px; }
+.ap-badge svg { width: 26px; height: 26px; padding: 5px; }
+.ap-body { padding: 20px 18px 22px; }
+.ap-tag { font-size: 12.5px; letter-spacing: .12em; line-height: 1.4; }
+.ap-body h3 { margin-top: 6px; font-size: 24px; }
+.ap-body > p:not(.ap-tag) { margin-top: 10px; font-size: 15.5px; line-height: 1.6; }
+/* the brand / product chips stay on one line and swipe sideways, instead of leaving one chip alone on a second line */
+.ap-chips {
+  flex-wrap: nowrap; gap: 6px; margin: 16px -18px 0; padding: 2px 18px; overflow-x: auto;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain;
+}
+.ap-chips::-webkit-scrollbar { display: none; }
+.ap-chips li { flex: none; }
+.ap-chips a, .ap-chips span { height: 32px; padding: 0 12px; font-size: 13.5px; white-space: nowrap; }
+.ap-actions { display: grid; gap: 10px; padding-top: 22px; }
+
+/* Applying is simple: timeline (shared, section 1); the help band follows closer */
+.ap-how .fc-help { margin-top: 36px; }
