@@ -72,15 +72,20 @@
 @keyframes ecoStageOut { to { transform: scale(1.12); } }
 
 /* ---------- Page underneath fades in as the intro opens ---------- */
-.has-eco-intro .site-header, .has-eco-intro main { animation: ecoPageIn .9s cubic-bezier(.2, .8, .2, 1) 2.8s both; }
+/* The header only fades (no transform): a transform on the header, even a finished one held by `both`, turns it into
+   the containing block for the fixed phone menu panel, squashing the menu to the header's height. */
+.has-eco-intro main { animation: ecoPageIn .9s cubic-bezier(.2, .8, .2, 1) 2.8s both; }
+.has-eco-intro .site-header { animation: ecoFadeIn .9s cubic-bezier(.2, .8, .2, 1) 2.8s both; }
 @keyframes ecoPageIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes ecoFadeIn { from { opacity: 0; } to { opacity: 1; } }
 .eco-lock, .eco-lock body { overflow: hidden; }
 .eco-done .site-header, .eco-done main { animation: none !important; opacity: 1; transform: none; }
 
 /* skipped (click / key / scroll) */
 .eco-intro.is-skipped { animation: ecoOut .3s ease forwards; }
 .eco-intro.is-skipped .eco-stage { animation: ecoStageOut .3s ease forwards; }
-.has-eco-intro.eco-skipped .site-header, .has-eco-intro.eco-skipped main { animation: ecoPageIn .45s ease both; }
+.has-eco-intro.eco-skipped main { animation: ecoPageIn .45s ease both; }
+.has-eco-intro.eco-skipped .site-header { animation: ecoFadeIn .45s ease both; }
 
 /* reduced motion: the finished seedling, briefly, then a plain fade */
 @media (prefers-reduced-motion: reduce) {

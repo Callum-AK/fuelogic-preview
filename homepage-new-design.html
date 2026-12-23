@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="css/motion.css">
   <script src="js/motion.js" defer></script>
   <!-- Homepage intro (pin logo handshake) -->
-  <link rel="stylesheet" href="css/intro.css">
+  <link rel="stylesheet" href="css/intro.css?v=20261223a">
   <!-- Shared phone design (up to 767px wide): css/mobile.css -->
   <link rel="stylesheet" href="css/mobile.css?v=2026-12-23b" media="(max-width: 767px)">
   <!-- Phone version (up to 767px wide), designed separately from the computer one: see css/home-mobile.css -->
@@ -24,7 +24,7 @@
   <!-- The menu's "Home" link, the logo and the breadcrumb "Home" link set a one-time flag (js/site-search.js) so the homepage opens without the intro. -->
   <script>(function (r) { var skip = false; try { skip = sessionStorage.getItem('fl-skip-intro') === '1'; sessionStorage.removeItem('fl-skip-intro'); } catch (e) {}
     if (skip) r.classList.add('no-intro'); else r.classList.add('has-intro', 'intro-lock'); })(document.documentElement);</script>
-  <script src="js/intro.js" defer></script>
+  <script src="js/intro.js?v=20261223a" defer></script>
 </head>
 <body>
 <script>document.documentElement.classList.add('js');</script>

@@ -80,8 +80,12 @@
 @keyframes stageOut  { to { opacity: 0; transform: scale(1.14) translateY(-8px); } }
 
 /* Homepage eases in underneath as the intro opens (only when the intro script is running) */
-.has-intro .site-header, .has-intro main { animation: pageIn .9s cubic-bezier(.2, .8, .2, 1) 2.95s both; }
+/* The header only fades (no transform): a transform on the header makes it the containing block for the
+   fixed phone menu panel, squashing the open menu to the header's height. */
+.has-intro main { animation: pageIn .9s cubic-bezier(.2, .8, .2, 1) 2.95s both; }
+.has-intro .site-header { animation: pageFadeIn .9s cubic-bezier(.2, .8, .2, 1) 2.95s both; }
 @keyframes pageIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes pageFadeIn { from { opacity: 0; } to { opacity: 1; } }
 .intro-lock, .intro-lock body { overflow: hidden; }
 .no-intro .intro { display: none; }   /* arrived from the menu's "Home" link: no intro */
 .intro-done .site-header, .intro-done main { animation: none !important; opacity: 1; transform: none; }
@@ -89,7 +93,8 @@
 /* Skipped (click / key / scroll): fade out quickly */
 .intro.is-skipped { animation: introOut .3s ease forwards; }
 .intro.is-skipped .intro-stage { animation: stageOut .3s ease forwards; }
-.has-intro.intro-skipped .site-header, .has-intro.intro-skipped main { animation: pageIn .45s ease both; }
+.has-intro.intro-skipped main { animation: pageIn .45s ease both; }
+.has-intro.intro-skipped .site-header { animation: pageFadeIn .45s ease both; }
 
 /* Reduced motion: just show the finished pin briefly and fade */
 @media (prefers-reduced-motion: reduce) {

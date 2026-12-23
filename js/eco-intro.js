@@ -39,4 +39,7 @@
   // Timers as well, because animation events only fire on drawn frames (a background tab would stall).
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   setTimeout(() => finish(true), reduced ? 1400 : 3750);
+  // Once the page has faded in (2.8s + 0.9s), drop the page-in animation so nothing keeps a transform
+  // (a held transform on an ancestor traps position:fixed children such as menus and pop-ups).
+  setTimeout(() => root.classList.add('eco-done'), reduced ? 1400 : 3800);
 })();

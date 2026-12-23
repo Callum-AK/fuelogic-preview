@@ -41,6 +41,9 @@
   // so a backgrounded tab could otherwise leave the intro (or a hidden page) in place.
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   setTimeout(() => finish(true), reduced ? 1400 : 3900);     // natural end (page fade-in done by 3.85s)
+  // Always drop the page-in animation once it has run: a held transform on the header traps the fixed
+  // phone menu panel inside the header (the menu opened as a 41px strip with only the search box).
+  setTimeout(() => root.classList.add('intro-done'), reduced ? 1400 : 3900);
   // Once the intro starts fading (2.9s), let clicks through to the page, so the banner's
   // "Request Your Free Analysis" button works straight away instead of only skipping the intro.
   setTimeout(() => {
